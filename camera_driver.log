@@ -1,0 +1,714 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-29-17-49-04-126487-ubuntu-17988
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [18018]
+[component_container-1] [0m[INFO] [1795945744.890472997] [depth_cam.camera_container]: Load Library: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/lib/liborbbec_camera.so[0m
+[component_container-1] [0m[INFO] [1795945745.135550802] [depth_cam.camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [0m[INFO] [1795945745.135725943] [depth_cam.camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [11/29 17:49:05.173450][info][18018][Context.cpp:68] Context created with config: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/share/orbbec_camera/config/OrbbecSDKConfig_v1.0.xml
+[component_container-1] [11/29 17:49:05.174686][info][18018][Context.cpp:73] Work directory=/home/ubuntu/Pavan/Testing, SDK version=v1.10.15-20241012-bb4e350
+[component_container-1] [11/29 17:49:05.174831][info][18018][LinuxPal.cpp:32] createObPal: create LinuxPal!
+[component_container-1] [11/29 17:49:05.274749][warning][18018][OpenNIDeviceInfo.cpp:186] New openni device matched.
+[component_container-1] [11/29 17:49:05.275260][info][18018][LinuxPal.cpp:166] Create PollingDeviceWatcher!
+[component_container-1] [11/29 17:49:05.275395][info][18018][DeviceManager.cpp:15] Current found device(s): (1)
+[component_container-1] [11/29 17:49:05.275406][info][18018][DeviceManager.cpp:24] 	- Name: SV1301S_U3, PID: 0x0614, SN/ID: , Connection: USB2.0
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/depth_cam/depth_cam' in container '/depth_cam/camera_container'
+[component_container-1] [0m[INFO] [1795945745.379956748] [depth_cam.depth_cam]: Connecting to the default device[0m
+[component_container-1] [0m[INFO] [1795945745.604945919] [depth_cam.depth_cam]: Select device cost 225 ms[0m
+[component_container-1] [0m[INFO] [1795945745.605115652] [depth_cam.depth_cam]: Try to connect device via USB2.0[0m
+[component_container-1] [0m[INFO] [1795945745.605310121] [depth_cam.depth_cam]: OBCameraNode: use_intra_process: OFF[0m
+[component_container-1] [0m[INFO] [1795945745.609515616] [depth_cam.depth_cam]: current time domain: system[0m
+[component_container-1] [0m[INFO] [1795945745.634140251] [depth_cam.depth_cam]: Setting LDP to OFF[0m
+[component_container-1] [0m[INFO] [1795945745.637391928] [depth_cam.depth_cam]: Setting depth mirror to OFF[0m
+[component_container-1] [0m[INFO] [1795945745.639031462] [depth_cam.depth_cam]: Setting ir mirror to OFF[0m
+[component_container-1] [0m[INFO] [1795945745.639146666] [depth_cam.depth_cam]: Setting depth soft filter to ON[0m
+[component_container-1] [0m[INFO] [1795945745.639201835] [depth_cam.depth_cam]: Setting color auto exposure to ON[0m
+[component_container-1] [0m[INFO] [1795945745.641062272] [depth_cam.depth_cam]: Setting color auto white balance to ON[0m
+[component_container-1] [0m[INFO] [1795945745.642117694] [depth_cam.depth_cam]: default_soft_filter_max_diff: 16[0m
+[component_container-1] [0m[INFO] [1795945745.642193824] [depth_cam.depth_cam]: default_soft_filter_speckle_size: 480[0m
+[component_container-1] [0m[INFO] [1795945745.643363713] [depth_cam.depth_cam]:  stream color is enabled - width: 640, height: 480, fps: 30, Format: OB_FORMAT_MJPG[0m
+[component_container-1] [0m[INFO] [1795945745.644076470] [depth_cam.depth_cam]:  stream depth is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y11[0m
+[component_container-1] [0m[INFO] [1795945745.644582500] [depth_cam.depth_cam]:  stream ir is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y10[0m
+[component_container-1] [0m[INFO] [1795945745.707306393] [depth_cam.depth_cam]: Publish diagnostics every 1 seconds[0m
+[component_container-1] [0m[INFO] [1795945745.714047736] [depth_cam.depth_cam]: Enable color stream[0m
+[component_container-1] [0m[INFO] [1795945745.714269406] [depth_cam.depth_cam]: Stream color width: 640 height: 480 fps: 30 format: MJPG[0m
+[component_container-1] [0m[INFO] [1795945745.714329184] [depth_cam.depth_cam]: Enable depth stream[0m
+[component_container-1] [0m[INFO] [1795945745.714364737] [depth_cam.depth_cam]: Stream depth width: 640 height: 400 fps: 10 format: Y11[0m
+[component_container-1] [0m[INFO] [1795945745.714387138] [depth_cam.depth_cam]: Enable ir stream[0m
+[component_container-1] [0m[INFO] [1795945745.714408834] [depth_cam.depth_cam]: Stream ir width: 640 height: 400 fps: 10 format: Y10[0m
+[component_container-1] [0m[INFO] [1795945746.205374389] [depth_cam.depth_cam]: Disable frame sync[0m
+[component_container-1] [0m[INFO] [1795945746.205579483] [depth_cam.depth_cam]: Device SV1301S_U3 connected[0m
+[component_container-1] [0m[INFO] [1795945746.205606683] [depth_cam.depth_cam]: Serial number: AY2755200W6[0m
+[component_container-1] [0m[INFO] [1795945746.205629468] [depth_cam.depth_cam]: Firmware version: RD3013[0m
+[component_container-1] [0m[INFO] [1795945746.205650333] [depth_cam.depth_cam]: Hardware version: [0m
+[component_container-1] [0m[INFO] [1795945746.205664189] [depth_cam.depth_cam]: device unique id: 1-2.1.2-11[0m
+[component_container-1] [0m[INFO] [1795945746.205685534] [depth_cam.depth_cam]: Current node pid: 18018[0m
+[component_container-1] [0m[INFO] [1795945746.205698302] [depth_cam.depth_cam]: usb connect type: USB2.0[0m
+[component_container-1] [0m[INFO] [1795945746.205708926] [depth_cam.depth_cam]: Start device cost 925 ms[0m
+[component_container-1] [0m[INFO] [1795945746.205720095] [depth_cam.depth_cam]: Initialize device cost 600 ms[0m
+[component_container-1] [0m[INFO] [1795945746.423666731] [depth_cam.depth_cam]: Publishing static transform from ir to depth[0m
+[component_container-1] [0m[INFO] [1795945746.423786670] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1795945746.423813935] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[component_container-1] [0m[INFO] [1795945746.423840752] [depth_cam.depth_cam]: Publishing static transform from color to depth[0m
+[component_container-1] [0m[INFO] [1795945746.423867537] [depth_cam.depth_cam]: Translation 10.0241, -0.155069, 0.628042[0m
+[component_container-1] [0m[INFO] [1795945746.423890065] [depth_cam.depth_cam]: Rotation -0.000897703, 0.000498148, -8.75925e-06, 0.999999[0m
+[component_container-1] [0m[INFO] [1795945746.423910866] [depth_cam.depth_cam]: Publishing static transform from depth to depth[0m
+[component_container-1] [0m[INFO] [1795945746.423949683] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1795945746.423970100] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[component_container-1] [0m[INFO] [1795945757.463013937] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[component_container-1] [33m[WARN] [1795945757.471811820] [depth_cam.depth_cam]: Do destroy ~OBCameraNode[0m
+[component_container-1] [33m[WARN] [1795945757.471849613] [depth_cam.depth_cam]: Stop tf thread[0m
+[component_container-1] [33m[WARN] [1795945757.471858157] [depth_cam.depth_cam]: Stop color frame thread[0m
+[component_container-1] [0m[INFO] [1795945757.472385692] [depth_cam.depth_cam]: Color frame thread exit![0m
+[component_container-1] [33m[WARN] [1795945757.472464574] [depth_cam.depth_cam]: stop streams[0m
+[component_container-1] [33m[WARN] [1795945758.384171770] [depth_cam.depth_cam]: Destroy ~OBCameraNode DONE[0m
+[INFO] [component_container-1]: process has finished cleanly [pid 18018]
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-29-18-10-42-759518-ubuntu-20748
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [20779]
+[component_container-1] [0m[INFO] [1795947043.635757326] [depth_cam.camera_container]: Load Library: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/lib/liborbbec_camera.so[0m
+[component_container-1] [0m[INFO] [1795947043.853328777] [depth_cam.camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [0m[INFO] [1795947043.854674963] [depth_cam.camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [11/29 18:10:43.878149][info][20779][Context.cpp:68] Context created with config: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/share/orbbec_camera/config/OrbbecSDKConfig_v1.0.xml
+[component_container-1] [11/29 18:10:43.878202][info][20779][Context.cpp:73] Work directory=/home/ubuntu/Pavan/Testing, SDK version=v1.10.15-20241012-bb4e350
+[component_container-1] [11/29 18:10:43.878230][info][20779][LinuxPal.cpp:32] createObPal: create LinuxPal!
+[component_container-1] [11/29 18:10:43.978579][warning][20779][OpenNIDeviceInfo.cpp:186] New openni device matched.
+[component_container-1] [11/29 18:10:43.978869][info][20779][LinuxPal.cpp:166] Create PollingDeviceWatcher!
+[component_container-1] [11/29 18:10:43.978983][info][20779][DeviceManager.cpp:15] Current found device(s): (1)
+[component_container-1] [11/29 18:10:43.978998][info][20779][DeviceManager.cpp:24] 	- Name: SV1301S_U3, PID: 0x0614, SN/ID: , Connection: USB2.0
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/depth_cam/depth_cam' in container '/depth_cam/camera_container'
+[component_container-1] [0m[INFO] [1795947044.082679731] [depth_cam.depth_cam]: Connecting to the default device[0m
+[component_container-1] [0m[INFO] [1795947044.307178822] [depth_cam.depth_cam]: Select device cost 224 ms[0m
+[component_container-1] [0m[INFO] [1795947044.307377933] [depth_cam.depth_cam]: Try to connect device via USB2.0[0m
+[component_container-1] [0m[INFO] [1795947044.307683158] [depth_cam.depth_cam]: OBCameraNode: use_intra_process: OFF[0m
+[component_container-1] [0m[INFO] [1795947044.314801908] [depth_cam.depth_cam]: current time domain: system[0m
+[component_container-1] [0m[INFO] [1795947044.338937732] [depth_cam.depth_cam]: Setting LDP to OFF[0m
+[component_container-1] [0m[INFO] [1795947044.342095494] [depth_cam.depth_cam]: Setting depth mirror to OFF[0m
+[component_container-1] [0m[INFO] [1795947044.343799515] [depth_cam.depth_cam]: Setting ir mirror to OFF[0m
+[component_container-1] [0m[INFO] [1795947044.343956928] [depth_cam.depth_cam]: Setting depth soft filter to ON[0m
+[component_container-1] [0m[INFO] [1795947044.344062436] [depth_cam.depth_cam]: Setting color auto exposure to ON[0m
+[component_container-1] [0m[INFO] [1795947044.345981183] [depth_cam.depth_cam]: Setting color auto white balance to ON[0m
+[component_container-1] [0m[INFO] [1795947044.347360490] [depth_cam.depth_cam]: default_soft_filter_max_diff: 16[0m
+[component_container-1] [0m[INFO] [1795947044.347533808] [depth_cam.depth_cam]: default_soft_filter_speckle_size: 480[0m
+[component_container-1] [0m[INFO] [1795947044.348587217] [depth_cam.depth_cam]:  stream color is enabled - width: 640, height: 480, fps: 30, Format: OB_FORMAT_MJPG[0m
+[component_container-1] [0m[INFO] [1795947044.349219876] [depth_cam.depth_cam]:  stream depth is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y11[0m
+[component_container-1] [0m[INFO] [1795947044.349880121] [depth_cam.depth_cam]:  stream ir is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y10[0m
+[component_container-1] [0m[INFO] [1795947044.404576705] [depth_cam.depth_cam]: Publish diagnostics every 1 seconds[0m
+[component_container-1] [0m[INFO] [1795947044.408096399] [depth_cam.depth_cam]: Enable color stream[0m
+[component_container-1] [0m[INFO] [1795947044.408192786] [depth_cam.depth_cam]: Stream color width: 640 height: 480 fps: 30 format: MJPG[0m
+[component_container-1] [0m[INFO] [1795947044.408247348] [depth_cam.depth_cam]: Enable depth stream[0m
+[component_container-1] [0m[INFO] [1795947044.408290261] [depth_cam.depth_cam]: Stream depth width: 640 height: 400 fps: 10 format: Y11[0m
+[component_container-1] [0m[INFO] [1795947044.408325430] [depth_cam.depth_cam]: Enable ir stream[0m
+[component_container-1] [0m[INFO] [1795947044.408361591] [depth_cam.depth_cam]: Stream ir width: 640 height: 400 fps: 10 format: Y10[0m
+[component_container-1] [0m[INFO] [1795947044.898451422] [depth_cam.depth_cam]: Disable frame sync[0m
+[component_container-1] [0m[INFO] [1795947044.898634979] [depth_cam.depth_cam]: Device SV1301S_U3 connected[0m
+[component_container-1] [0m[INFO] [1795947044.898664324] [depth_cam.depth_cam]: Serial number: AY2755200W6[0m
+[component_container-1] [0m[INFO] [1795947044.898689029] [depth_cam.depth_cam]: Firmware version: RD3013[0m
+[component_container-1] [0m[INFO] [1795947044.898711974] [depth_cam.depth_cam]: Hardware version: [0m
+[component_container-1] [0m[INFO] [1795947044.898729350] [depth_cam.depth_cam]: device unique id: 1-2.1.2-11[0m
+[component_container-1] [0m[INFO] [1795947044.898754055] [depth_cam.depth_cam]: Current node pid: 20779[0m
+[component_container-1] [0m[INFO] [1795947044.898770088] [depth_cam.depth_cam]: usb connect type: USB2.0[0m
+[component_container-1] [0m[INFO] [1795947044.898783944] [depth_cam.depth_cam]: Start device cost 916 ms[0m
+[component_container-1] [0m[INFO] [1795947044.898799112] [depth_cam.depth_cam]: Initialize device cost 591 ms[0m
+[component_container-1] [0m[INFO] [1795947045.114188384] [depth_cam.depth_cam]: Publishing static transform from ir to depth[0m
+[component_container-1] [0m[INFO] [1795947045.114318884] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1795947045.114351205] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[component_container-1] [0m[INFO] [1795947045.114379846] [depth_cam.depth_cam]: Publishing static transform from color to depth[0m
+[component_container-1] [0m[INFO] [1795947045.114410951] [depth_cam.depth_cam]: Translation 10.0241, -0.155069, 0.628042[0m
+[component_container-1] [0m[INFO] [1795947045.114438152] [depth_cam.depth_cam]: Rotation -0.000897703, 0.000498148, -8.75925e-06, 0.999999[0m
+[component_container-1] [0m[INFO] [1795947045.114463336] [depth_cam.depth_cam]: Publishing static transform from depth to depth[0m
+[component_container-1] [0m[INFO] [1795947045.114487657] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1795947045.114509834] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[component_container-1] [0m[INFO] [1795947063.342897792] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[component_container-1] [0m[INFO] [1795947063.345457936] [depth_cam.depth_cam]: Color frame thread exit![0m
+[component_container-1] [33m[WARN] [1795947063.349200965] [depth_cam.depth_cam]: Do destroy ~OBCameraNode[0m
+[component_container-1] [33m[WARN] [1795947063.349228229] [depth_cam.depth_cam]: Stop tf thread[0m
+[component_container-1] [33m[WARN] [1795947063.349235814] [depth_cam.depth_cam]: Stop color frame thread[0m
+[component_container-1] [33m[WARN] [1795947063.349244838] [depth_cam.depth_cam]: stop streams[0m
+[component_container-1] [33m[WARN] [1795947064.255978250] [depth_cam.depth_cam]: Destroy ~OBCameraNode DONE[0m
+[INFO] [component_container-1]: process has finished cleanly [pid 20779]
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-29-18-13-21-332181-ubuntu-21017
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [21037]
+[component_container-1] [0m[INFO] [1795947202.061163229] [depth_cam.camera_container]: Load Library: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/lib/liborbbec_camera.so[0m
+[component_container-1] [0m[INFO] [1795947202.249952607] [depth_cam.camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [0m[INFO] [1795947202.251656276] [depth_cam.camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [11/29 18:13:22.287385][info][21037][Context.cpp:68] Context created with config: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/share/orbbec_camera/config/OrbbecSDKConfig_v1.0.xml
+[component_container-1] [11/29 18:13:22.289108][info][21037][Context.cpp:73] Work directory=/home/ubuntu/Pavan/Testing, SDK version=v1.10.15-20241012-bb4e350
+[component_container-1] [11/29 18:13:22.290198][info][21037][LinuxPal.cpp:32] createObPal: create LinuxPal!
+[component_container-1] [11/29 18:13:22.386821][warning][21037][OpenNIDeviceInfo.cpp:186] New openni device matched.
+[component_container-1] [11/29 18:13:22.387076][info][21037][LinuxPal.cpp:166] Create PollingDeviceWatcher!
+[component_container-1] [11/29 18:13:22.387189][info][21037][DeviceManager.cpp:15] Current found device(s): (1)
+[component_container-1] [11/29 18:13:22.387201][info][21037][DeviceManager.cpp:24] 	- Name: SV1301S_U3, PID: 0x0614, SN/ID: , Connection: USB2.0
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/depth_cam/depth_cam' in container '/depth_cam/camera_container'
+[component_container-1] [0m[INFO] [1795947202.491570614] [depth_cam.depth_cam]: Connecting to the default device[0m
+[component_container-1] [0m[INFO] [1795947202.721332666] [depth_cam.depth_cam]: Select device cost 229 ms[0m
+[component_container-1] [0m[INFO] [1795947202.721881559] [depth_cam.depth_cam]: Try to connect device via USB2.0[0m
+[component_container-1] [0m[INFO] [1795947202.722258495] [depth_cam.depth_cam]: OBCameraNode: use_intra_process: OFF[0m
+[component_container-1] [0m[INFO] [1795947202.729633037] [depth_cam.depth_cam]: current time domain: system[0m
+[component_container-1] [0m[INFO] [1795947202.795043174] [depth_cam.depth_cam]: Setting LDP to OFF[0m
+[component_container-1] [0m[INFO] [1795947202.811217768] [depth_cam.depth_cam]: Setting depth mirror to OFF[0m
+[component_container-1] [0m[INFO] [1795947202.813630383] [depth_cam.depth_cam]: Setting ir mirror to OFF[0m
+[component_container-1] [0m[INFO] [1795947202.813838722] [depth_cam.depth_cam]: Setting depth soft filter to ON[0m
+[component_container-1] [0m[INFO] [1795947202.813895999] [depth_cam.depth_cam]: Setting color auto exposure to ON[0m
+[component_container-1] [0m[INFO] [1795947202.817031512] [depth_cam.depth_cam]: Setting color auto white balance to ON[0m
+[component_container-1] [0m[INFO] [1795947202.818312296] [depth_cam.depth_cam]: default_soft_filter_max_diff: 16[0m
+[component_container-1] [0m[INFO] [1795947202.818467422] [depth_cam.depth_cam]: default_soft_filter_speckle_size: 480[0m
+[component_container-1] [0m[INFO] [1795947202.819495453] [depth_cam.depth_cam]:  stream color is enabled - width: 640, height: 480, fps: 30, Format: OB_FORMAT_MJPG[0m
+[component_container-1] [0m[INFO] [1795947202.820159603] [depth_cam.depth_cam]:  stream depth is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y11[0m
+[component_container-1] [0m[INFO] [1795947202.820658131] [depth_cam.depth_cam]:  stream ir is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y10[0m
+[component_container-1] [0m[INFO] [1795947202.978863011] [depth_cam.depth_cam]: Publish diagnostics every 1 seconds[0m
+[component_container-1] [0m[INFO] [1795947202.987701204] [depth_cam.depth_cam]: Enable color stream[0m
+[component_container-1] [0m[INFO] [1795947202.989315598] [depth_cam.depth_cam]: Stream color width: 640 height: 480 fps: 30 format: MJPG[0m
+[component_container-1] [0m[INFO] [1795947202.990570527] [depth_cam.depth_cam]: Enable depth stream[0m
+[component_container-1] [0m[INFO] [1795947202.991445447] [depth_cam.depth_cam]: Stream depth width: 640 height: 400 fps: 10 format: Y11[0m
+[component_container-1] [0m[INFO] [1795947202.992218390] [depth_cam.depth_cam]: Enable ir stream[0m
+[component_container-1] [0m[INFO] [1795947202.992262580] [depth_cam.depth_cam]: Stream ir width: 640 height: 400 fps: 10 format: Y10[0m
+[component_container-1] [0m[INFO] [1795947203.483538606] [depth_cam.depth_cam]: Disable frame sync[0m
+[component_container-1] [0m[INFO] [1795947203.483723619] [depth_cam.depth_cam]: Device SV1301S_U3 connected[0m
+[component_container-1] [0m[INFO] [1795947203.483756256] [depth_cam.depth_cam]: Serial number: AY2755200W6[0m
+[component_container-1] [0m[INFO] [1795947203.483779263] [depth_cam.depth_cam]: Firmware version: RD3013[0m
+[component_container-1] [0m[INFO] [1795947203.483801246] [depth_cam.depth_cam]: Hardware version: [0m
+[component_container-1] [0m[INFO] [1795947203.483815389] [depth_cam.depth_cam]: device unique id: 1-2.1.2-11[0m
+[component_container-1] [0m[INFO] [1795947203.483837595] [depth_cam.depth_cam]: Current node pid: 21037[0m
+[component_container-1] [0m[INFO] [1795947203.483913815] [depth_cam.depth_cam]: usb connect type: USB2.0[0m
+[component_container-1] [0m[INFO] [1795947203.483941973] [depth_cam.depth_cam]: Start device cost 1092 ms[0m
+[component_container-1] [0m[INFO] [1795947203.483960852] [depth_cam.depth_cam]: Initialize device cost 762 ms[0m
+[component_container-1] [0m[INFO] [1795947203.702554171] [depth_cam.depth_cam]: Publishing static transform from ir to depth[0m
+[component_container-1] [0m[INFO] [1795947203.702692627] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1795947203.702722065] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[component_container-1] [0m[INFO] [1795947203.702751087] [depth_cam.depth_cam]: Publishing static transform from color to depth[0m
+[component_container-1] [0m[INFO] [1795947203.702779053] [depth_cam.depth_cam]: Translation 10.0241, -0.155069, 0.628042[0m
+[component_container-1] [0m[INFO] [1795947203.702801324] [depth_cam.depth_cam]: Rotation -0.000897703, 0.000498148, -8.75925e-06, 0.999999[0m
+[component_container-1] [0m[INFO] [1795947203.702821514] [depth_cam.depth_cam]: Publishing static transform from depth to depth[0m
+[component_container-1] [0m[INFO] [1795947203.702840233] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1795947203.702941091] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[component_container-1] [0m[INFO] [1795947542.450650514] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[component_container-1] [33m[WARN] [1795947542.464092322] [depth_cam.depth_cam]: Do destroy ~OBCameraNode[0m
+[component_container-1] [33m[WARN] [1795947542.464156353] [depth_cam.depth_cam]: Stop tf thread[0m
+[component_container-1] [33m[WARN] [1795947542.464167521] [depth_cam.depth_cam]: Stop color frame thread[0m
+[component_container-1] [0m[INFO] [1795947542.464208224] [depth_cam.depth_cam]: Color frame thread exit![0m
+[component_container-1] [33m[WARN] [1795947542.464507608] [depth_cam.depth_cam]: stop streams[0m
+[component_container-1] [33m[WARN] [1795947543.373174330] [depth_cam.depth_cam]: Destroy ~OBCameraNode DONE[0m
+[INFO] [component_container-1]: process has finished cleanly [pid 21037]
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-29-20-02-16-402043-ubuntu-24730
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [24765]
+[component_container-1] [0m[INFO] [1795953737.108947760] [depth_cam.camera_container]: Load Library: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/lib/liborbbec_camera.so[0m
+[component_container-1] [0m[INFO] [1795953737.318974016] [depth_cam.camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [0m[INFO] [1795953737.320548058] [depth_cam.camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [11/29 20:02:17.351870][info][24765][Context.cpp:68] Context created with config: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/share/orbbec_camera/config/OrbbecSDKConfig_v1.0.xml
+[component_container-1] [11/29 20:02:17.353149][info][24765][Context.cpp:73] Work directory=/home/ubuntu/Pavan/Testing, SDK version=v1.10.15-20241012-bb4e350
+[component_container-1] [11/29 20:02:17.353198][info][24765][LinuxPal.cpp:32] createObPal: create LinuxPal!
+[component_container-1] [11/29 20:02:17.446716][warning][24765][OpenNIDeviceInfo.cpp:186] New openni device matched.
+[component_container-1] [11/29 20:02:17.446990][info][24765][LinuxPal.cpp:166] Create PollingDeviceWatcher!
+[component_container-1] [11/29 20:02:17.447095][info][24765][DeviceManager.cpp:15] Current found device(s): (1)
+[component_container-1] [11/29 20:02:17.447106][info][24765][DeviceManager.cpp:24] 	- Name: SV1301S_U3, PID: 0x0614, SN/ID: , Connection: USB2.0
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/depth_cam/depth_cam' in container '/depth_cam/camera_container'
+[component_container-1] [0m[INFO] [1795953737.551703638] [depth_cam.depth_cam]: Connecting to the default device[0m
+[component_container-1] [0m[INFO] [1795953737.781251354] [depth_cam.depth_cam]: Select device cost 229 ms[0m
+[component_container-1] [0m[INFO] [1795953737.781576267] [depth_cam.depth_cam]: Try to connect device via USB2.0[0m
+[component_container-1] [0m[INFO] [1795953737.781943355] [depth_cam.depth_cam]: OBCameraNode: use_intra_process: OFF[0m
+[component_container-1] [0m[INFO] [1795953737.789742493] [depth_cam.depth_cam]: current time domain: system[0m
+[component_container-1] [0m[INFO] [1795953737.855924739] [depth_cam.depth_cam]: Setting LDP to OFF[0m
+[component_container-1] [0m[INFO] [1795953737.859803221] [depth_cam.depth_cam]: Setting depth mirror to OFF[0m
+[component_container-1] [0m[INFO] [1795953737.862812622] [depth_cam.depth_cam]: Setting ir mirror to OFF[0m
+[component_container-1] [0m[INFO] [1795953737.862994822] [depth_cam.depth_cam]: Setting depth soft filter to ON[0m
+[component_container-1] [0m[INFO] [1795953737.863055107] [depth_cam.depth_cam]: Setting color auto exposure to ON[0m
+[component_container-1] [0m[INFO] [1795953737.865296799] [depth_cam.depth_cam]: Setting color auto white balance to ON[0m
+[component_container-1] [0m[INFO] [1795953737.866931253] [depth_cam.depth_cam]: default_soft_filter_max_diff: 16[0m
+[component_container-1] [0m[INFO] [1795953737.867050128] [depth_cam.depth_cam]: default_soft_filter_speckle_size: 480[0m
+[component_container-1] [0m[INFO] [1795953737.868178525] [depth_cam.depth_cam]:  stream color is enabled - width: 640, height: 480, fps: 30, Format: OB_FORMAT_MJPG[0m
+[component_container-1] [0m[INFO] [1795953737.869307179] [depth_cam.depth_cam]:  stream depth is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y11[0m
+[component_container-1] [0m[INFO] [1795953737.870045162] [depth_cam.depth_cam]:  stream ir is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y10[0m
+[component_container-1] [0m[INFO] [1795953737.968709823] [depth_cam.depth_cam]: Publish diagnostics every 1 seconds[0m
+[component_container-1] [0m[INFO] [1795953737.973231124] [depth_cam.depth_cam]: Enable color stream[0m
+[component_container-1] [0m[INFO] [1795953737.973371021] [depth_cam.depth_cam]: Stream color width: 640 height: 480 fps: 30 format: MJPG[0m
+[component_container-1] [0m[INFO] [1795953737.973425835] [depth_cam.depth_cam]: Enable depth stream[0m
+[component_container-1] [0m[INFO] [1795953737.973464521] [depth_cam.depth_cam]: Stream depth width: 640 height: 400 fps: 10 format: Y11[0m
+[component_container-1] [0m[INFO] [1795953737.973495880] [depth_cam.depth_cam]: Enable ir stream[0m
+[component_container-1] [0m[INFO] [1795953737.973524902] [depth_cam.depth_cam]: Stream ir width: 640 height: 400 fps: 10 format: Y10[0m
+[component_container-1] [0m[INFO] [1795953738.465671650] [depth_cam.depth_cam]: Disable frame sync[0m
+[component_container-1] [0m[INFO] [1795953738.465865561] [depth_cam.depth_cam]: Device SV1301S_U3 connected[0m
+[component_container-1] [0m[INFO] [1795953738.465897368] [depth_cam.depth_cam]: Serial number: AY2755200W6[0m
+[component_container-1] [0m[INFO] [1795953738.465922807] [depth_cam.depth_cam]: Firmware version: RD3013[0m
+[component_container-1] [0m[INFO] [1795953738.465947253] [depth_cam.depth_cam]: Hardware version: [0m
+[component_container-1] [0m[INFO] [1795953738.465965173] [depth_cam.depth_cam]: device unique id: 1-2.1.2-11[0m
+[component_container-1] [0m[INFO] [1795953738.465991347] [depth_cam.depth_cam]: Current node pid: 24765[0m
+[component_container-1] [0m[INFO] [1795953738.466008051] [depth_cam.depth_cam]: usb connect type: USB2.0[0m
+[component_container-1] [0m[INFO] [1795953738.466022450] [depth_cam.depth_cam]: Start device cost 1014 ms[0m
+[component_container-1] [0m[INFO] [1795953738.466038065] [depth_cam.depth_cam]: Initialize device cost 684 ms[0m
+[component_container-1] [0m[INFO] [1795953738.681809788] [depth_cam.depth_cam]: Publishing static transform from ir to depth[0m
+[component_container-1] [0m[INFO] [1795953738.681948118] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1795953738.681982325] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[component_container-1] [0m[INFO] [1795953738.682013683] [depth_cam.depth_cam]: Publishing static transform from color to depth[0m
+[component_container-1] [0m[INFO] [1795953738.682041266] [depth_cam.depth_cam]: Translation 10.0241, -0.155069, 0.628042[0m
+[component_container-1] [0m[INFO] [1795953738.682064529] [depth_cam.depth_cam]: Rotation -0.000897703, 0.000498148, -8.75925e-06, 0.999999[0m
+[component_container-1] [0m[INFO] [1795953738.682086704] [depth_cam.depth_cam]: Publishing static transform from depth to depth[0m
+[component_container-1] [0m[INFO] [1795953738.682105391] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1795953738.682232169] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[component_container-1] [0m[INFO] [1795953885.865700922] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[component_container-1] [0m[INFO] [1795953885.877638479] [depth_cam.depth_cam]: Color frame thread exit![0m
+[component_container-1] [33m[WARN] [1795953885.878975082] [depth_cam.depth_cam]: Do destroy ~OBCameraNode[0m
+[component_container-1] [33m[WARN] [1795953885.879002825] [depth_cam.depth_cam]: Stop tf thread[0m
+[component_container-1] [33m[WARN] [1795953885.879010729] [depth_cam.depth_cam]: Stop color frame thread[0m
+[component_container-1] [33m[WARN] [1795953885.879017545] [depth_cam.depth_cam]: stop streams[0m
+[component_container-1] [33m[WARN] [1795953886.782159213] [depth_cam.depth_cam]: Destroy ~OBCameraNode DONE[0m
+[INFO] [component_container-1]: process has finished cleanly [pid 24765]
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-29-20-04-47-939929-ubuntu-24966
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [25008]
+[component_container-1] [0m[INFO] [1795953888.985825848] [depth_cam.camera_container]: Load Library: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/lib/liborbbec_camera.so[0m
+[component_container-1] [0m[INFO] [1795953889.183858548] [depth_cam.camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [0m[INFO] [1795953889.185327212] [depth_cam.camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [11/29 20:04:49.211771][info][25008][Context.cpp:68] Context created with config: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/share/orbbec_camera/config/OrbbecSDKConfig_v1.0.xml
+[component_container-1] [11/29 20:04:49.213090][info][25008][Context.cpp:73] Work directory=/home/ubuntu/Pavan/Testing, SDK version=v1.10.15-20241012-bb4e350
+[component_container-1] [11/29 20:04:49.213837][info][25008][LinuxPal.cpp:32] createObPal: create LinuxPal!
+[component_container-1] [11/29 20:04:49.234492][warning][25008][OpenNIDeviceInfo.cpp:186] New openni device matched.
+[component_container-1] [11/29 20:04:49.234708][info][25008][LinuxPal.cpp:166] Create PollingDeviceWatcher!
+[component_container-1] [11/29 20:04:49.234797][info][25008][DeviceManager.cpp:15] Current found device(s): (1)
+[component_container-1] [11/29 20:04:49.234808][info][25008][DeviceManager.cpp:24] 	- Name: SV1301S_U3, PID: 0x0614, SN/ID: , Connection: USB2.0
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/depth_cam/depth_cam' in container '/depth_cam/camera_container'
+[component_container-1] [0m[INFO] [1795953889.339031524] [depth_cam.depth_cam]: Connecting to the default device[0m
+[component_container-1] [0m[INFO] [1795953889.564065217] [depth_cam.depth_cam]: Select device cost 225 ms[0m
+[component_container-1] [0m[INFO] [1795953889.564252059] [depth_cam.depth_cam]: Try to connect device via USB2.0[0m
+[component_container-1] [0m[INFO] [1795953889.564543668] [depth_cam.depth_cam]: OBCameraNode: use_intra_process: OFF[0m
+[component_container-1] [0m[INFO] [1795953889.571533813] [depth_cam.depth_cam]: current time domain: system[0m
+[component_container-1] [0m[INFO] [1795953889.644503723] [depth_cam.depth_cam]: Setting LDP to OFF[0m
+[component_container-1] [0m[INFO] [1795953889.659465202] [depth_cam.depth_cam]: Setting depth mirror to OFF[0m
+[component_container-1] [0m[INFO] [1795953889.663783836] [depth_cam.depth_cam]: Setting ir mirror to OFF[0m
+[component_container-1] [0m[INFO] [1795953889.665336498] [depth_cam.depth_cam]: Setting depth soft filter to ON[0m
+[component_container-1] [0m[INFO] [1795953889.666297784] [depth_cam.depth_cam]: Setting color auto exposure to ON[0m
+[component_container-1] [0m[INFO] [1795953889.668503867] [depth_cam.depth_cam]: Setting color auto white balance to ON[0m
+[component_container-1] [0m[INFO] [1795953889.670461862] [depth_cam.depth_cam]: default_soft_filter_max_diff: 16[0m
+[component_container-1] [0m[INFO] [1795953889.670592994] [depth_cam.depth_cam]: default_soft_filter_speckle_size: 480[0m
+[component_container-1] [0m[INFO] [1795953889.671914654] [depth_cam.depth_cam]:  stream color is enabled - width: 640, height: 480, fps: 30, Format: OB_FORMAT_MJPG[0m
+[component_container-1] [0m[INFO] [1795953889.672751303] [depth_cam.depth_cam]:  stream depth is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y11[0m
+[component_container-1] [0m[INFO] [1795953889.673261977] [depth_cam.depth_cam]:  stream ir is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y10[0m
+[component_container-1] [0m[INFO] [1795953889.774364143] [depth_cam.depth_cam]: Publish diagnostics every 1 seconds[0m
+[component_container-1] [0m[INFO] [1795953889.778133192] [depth_cam.depth_cam]: Enable color stream[0m
+[component_container-1] [0m[INFO] [1795953889.778230630] [depth_cam.depth_cam]: Stream color width: 640 height: 480 fps: 30 format: MJPG[0m
+[component_container-1] [0m[INFO] [1795953889.778266501] [depth_cam.depth_cam]: Enable depth stream[0m
+[component_container-1] [0m[INFO] [1795953889.778295716] [depth_cam.depth_cam]: Stream depth width: 640 height: 400 fps: 10 format: Y11[0m
+[component_container-1] [0m[INFO] [1795953889.778316003] [depth_cam.depth_cam]: Enable ir stream[0m
+[component_container-1] [0m[INFO] [1795953889.778336387] [depth_cam.depth_cam]: Stream ir width: 640 height: 400 fps: 10 format: Y10[0m
+[component_container-1] [0m[INFO] [1795953890.270598613] [depth_cam.depth_cam]: Disable frame sync[0m
+[component_container-1] [0m[INFO] [1795953890.270766384] [depth_cam.depth_cam]: Device SV1301S_U3 connected[0m
+[component_container-1] [0m[INFO] [1795953890.270795919] [depth_cam.depth_cam]: Serial number: AY2755200W6[0m
+[component_container-1] [0m[INFO] [1795953890.270846766] [depth_cam.depth_cam]: Firmware version: RD3013[0m
+[component_container-1] [0m[INFO] [1795953890.270880045] [depth_cam.depth_cam]: Hardware version: [0m
+[component_container-1] [0m[INFO] [1795953890.270899693] [depth_cam.depth_cam]: device unique id: 1-2.1.2-11[0m
+[component_container-1] [0m[INFO] [1795953890.270924140] [depth_cam.depth_cam]: Current node pid: 25008[0m
+[component_container-1] [0m[INFO] [1795953890.270940683] [depth_cam.depth_cam]: usb connect type: USB2.0[0m
+[component_container-1] [0m[INFO] [1795953890.270956011] [depth_cam.depth_cam]: Start device cost 1032 ms[0m
+[component_container-1] [0m[INFO] [1795953890.270971947] [depth_cam.depth_cam]: Initialize device cost 706 ms[0m
+[component_container-1] [0m[INFO] [1795953890.487872634] [depth_cam.depth_cam]: Publishing static transform from ir to depth[0m
+[component_container-1] [0m[INFO] [1795953890.487990359] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1795953890.488018999] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[component_container-1] [0m[INFO] [1795953890.488050774] [depth_cam.depth_cam]: Publishing static transform from color to depth[0m
+[component_container-1] [0m[INFO] [1795953890.488079605] [depth_cam.depth_cam]: Translation 10.0241, -0.155069, 0.628042[0m
+[component_container-1] [0m[INFO] [1795953890.488103028] [depth_cam.depth_cam]: Rotation -0.000897703, 0.000498148, -8.75925e-06, 0.999999[0m
+[component_container-1] [0m[INFO] [1795953890.488125428] [depth_cam.depth_cam]: Publishing static transform from depth to depth[0m
+[component_container-1] [0m[INFO] [1795953890.488145331] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1795953890.488281295] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[component_container-1] [0m[INFO] [1795953918.152652059] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[component_container-1] [33m[WARN] [1795953918.162548009] [depth_cam.depth_cam]: Do destroy ~OBCameraNode[0m
+[component_container-1] [33m[WARN] [1795953918.162586120] [depth_cam.depth_cam]: Stop tf thread[0m
+[component_container-1] [33m[WARN] [1795953918.162593672] [depth_cam.depth_cam]: Stop color frame thread[0m
+[component_container-1] [0m[INFO] [1795953918.162629959] [depth_cam.depth_cam]: Color frame thread exit![0m
+[component_container-1] [33m[WARN] [1795953918.162704709] [depth_cam.depth_cam]: stop streams[0m
+[component_container-1] [33m[WARN] [1795953919.085602371] [depth_cam.depth_cam]: Destroy ~OBCameraNode DONE[0m
+[INFO] [component_container-1]: process has finished cleanly [pid 25008]
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-29-20-06-24-675437-ubuntu-25228
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [25261]
+[component_container-1] [0m[INFO] [1795953985.727316928] [depth_cam.camera_container]: Load Library: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/lib/liborbbec_camera.so[0m
+[component_container-1] [0m[INFO] [1795953986.009186618] [depth_cam.camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [0m[INFO] [1795953986.009343863] [depth_cam.camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [11/29 20:06:26.037504][info][25261][Context.cpp:68] Context created with config: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/share/orbbec_camera/config/OrbbecSDKConfig_v1.0.xml
+[component_container-1] [11/29 20:06:26.038788][info][25261][Context.cpp:73] Work directory=/home/ubuntu/Pavan/Testing, SDK version=v1.10.15-20241012-bb4e350
+[component_container-1] [11/29 20:06:26.039458][info][25261][LinuxPal.cpp:32] createObPal: create LinuxPal!
+[component_container-1] [11/29 20:06:26.142770][warning][25261][OpenNIDeviceInfo.cpp:186] New openni device matched.
+[component_container-1] [11/29 20:06:26.143020][info][25261][LinuxPal.cpp:166] Create PollingDeviceWatcher!
+[component_container-1] [11/29 20:06:26.143115][info][25261][DeviceManager.cpp:15] Current found device(s): (1)
+[component_container-1] [11/29 20:06:26.143125][info][25261][DeviceManager.cpp:24] 	- Name: SV1301S_U3, PID: 0x0614, SN/ID: , Connection: USB2.0
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/depth_cam/depth_cam' in container '/depth_cam/camera_container'
+[component_container-1] [0m[INFO] [1795953986.247757455] [depth_cam.depth_cam]: Connecting to the default device[0m
+[component_container-1] [0m[INFO] [1795953986.477199117] [depth_cam.depth_cam]: Select device cost 229 ms[0m
+[component_container-1] [0m[INFO] [1795953986.477351530] [depth_cam.depth_cam]: Try to connect device via USB2.0[0m
+[component_container-1] [0m[INFO] [1795953986.477573798] [depth_cam.depth_cam]: OBCameraNode: use_intra_process: OFF[0m
+[component_container-1] [0m[INFO] [1795953986.485017116] [depth_cam.depth_cam]: current time domain: system[0m
+[component_container-1] [0m[INFO] [1795953986.554438963] [depth_cam.depth_cam]: Setting LDP to OFF[0m
+[component_container-1] [0m[INFO] [1795953986.560352325] [depth_cam.depth_cam]: Setting depth mirror to OFF[0m
+[component_container-1] [0m[INFO] [1795953986.562068230] [depth_cam.depth_cam]: Setting ir mirror to OFF[0m
+[component_container-1] [0m[INFO] [1795953986.562264994] [depth_cam.depth_cam]: Setting depth soft filter to ON[0m
+[component_container-1] [0m[INFO] [1795953986.562339713] [depth_cam.depth_cam]: Setting color auto exposure to ON[0m
+[component_container-1] [0m[INFO] [1795953986.564158847] [depth_cam.depth_cam]: Setting color auto white balance to ON[0m
+[component_container-1] [0m[INFO] [1795953986.565475110] [depth_cam.depth_cam]: default_soft_filter_max_diff: 16[0m
+[component_container-1] [0m[INFO] [1795953986.565586948] [depth_cam.depth_cam]: default_soft_filter_speckle_size: 480[0m
+[component_container-1] [0m[INFO] [1795953986.566651441] [depth_cam.depth_cam]:  stream color is enabled - width: 640, height: 480, fps: 30, Format: OB_FORMAT_MJPG[0m
+[component_container-1] [0m[INFO] [1795953986.567315364] [depth_cam.depth_cam]:  stream depth is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y11[0m
+[component_container-1] [0m[INFO] [1795953986.567826299] [depth_cam.depth_cam]:  stream ir is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y10[0m
+[component_container-1] [0m[INFO] [1795953986.663500203] [depth_cam.depth_cam]: Publish diagnostics every 1 seconds[0m
+[component_container-1] [0m[INFO] [1795953986.667950137] [depth_cam.depth_cam]: Enable color stream[0m
+[component_container-1] [0m[INFO] [1795953986.668049367] [depth_cam.depth_cam]: Stream color width: 640 height: 480 fps: 30 format: MJPG[0m
+[component_container-1] [0m[INFO] [1795953986.668083190] [depth_cam.depth_cam]: Enable depth stream[0m
+[component_container-1] [0m[INFO] [1795953986.668107894] [depth_cam.depth_cam]: Stream depth width: 640 height: 400 fps: 10 format: Y11[0m
+[component_container-1] [0m[INFO] [1795953986.668128661] [depth_cam.depth_cam]: Enable ir stream[0m
+[component_container-1] [0m[INFO] [1795953986.668147477] [depth_cam.depth_cam]: Stream ir width: 640 height: 400 fps: 10 format: Y10[0m
+[component_container-1] [0m[INFO] [1795953987.160055225] [depth_cam.depth_cam]: Disable frame sync[0m
+[component_container-1] [0m[INFO] [1795953987.160239478] [depth_cam.depth_cam]: Device SV1301S_U3 connected[0m
+[component_container-1] [0m[INFO] [1795953987.160268853] [depth_cam.depth_cam]: Serial number: AY2755200W6[0m
+[component_container-1] [0m[INFO] [1795953987.160291861] [depth_cam.depth_cam]: Firmware version: RD3013[0m
+[component_container-1] [0m[INFO] [1795953987.160313300] [depth_cam.depth_cam]: Hardware version: [0m
+[component_container-1] [0m[INFO] [1795953987.160329140] [depth_cam.depth_cam]: device unique id: 1-2.1.2-11[0m
+[component_container-1] [0m[INFO] [1795953987.160353299] [depth_cam.depth_cam]: Current node pid: 25261[0m
+[component_container-1] [0m[INFO] [1795953987.160367955] [depth_cam.depth_cam]: usb connect type: USB2.0[0m
+[component_container-1] [0m[INFO] [1795953987.160380915] [depth_cam.depth_cam]: Start device cost 1012 ms[0m
+[component_container-1] [0m[INFO] [1795953987.160394835] [depth_cam.depth_cam]: Initialize device cost 683 ms[0m
+[component_container-1] [0m[INFO] [1795953987.375392686] [depth_cam.depth_cam]: Publishing static transform from ir to depth[0m
+[component_container-1] [0m[INFO] [1795953987.375704904] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1795953987.375736680] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[component_container-1] [0m[INFO] [1795953987.375768903] [depth_cam.depth_cam]: Publishing static transform from color to depth[0m
+[component_container-1] [0m[INFO] [1795953987.375793319] [depth_cam.depth_cam]: Translation 10.0241, -0.155069, 0.628042[0m
+[component_container-1] [0m[INFO] [1795953987.375814502] [depth_cam.depth_cam]: Rotation -0.000897703, 0.000498148, -8.75925e-06, 0.999999[0m
+[component_container-1] [0m[INFO] [1795953987.375835366] [depth_cam.depth_cam]: Publishing static transform from depth to depth[0m
+[component_container-1] [0m[INFO] [1795953987.375854150] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1795953987.375982243] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[component_container-1] [0m[INFO] [1795954650.275753742] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[component_container-1] [33m[WARN] [1795954650.292896347] [depth_cam.depth_cam]: Do destroy ~OBCameraNode[0m
+[component_container-1] [33m[WARN] [1795954650.292955067] [depth_cam.depth_cam]: Stop tf thread[0m
+[component_container-1] [33m[WARN] [1795954650.292966172] [depth_cam.depth_cam]: Stop color frame thread[0m
+[component_container-1] [0m[INFO] [1795954650.293018268] [depth_cam.depth_cam]: Color frame thread exit![0m
+[component_container-1] [33m[WARN] [1795954650.293241087] [depth_cam.depth_cam]: stop streams[0m
+[component_container-1] [33m[WARN] [1795954651.203275702] [depth_cam.depth_cam]: Destroy ~OBCameraNode DONE[0m
+[INFO] [component_container-1]: process has finished cleanly [pid 25261]
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-29-20-25-52-642658-ubuntu-26148
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [26181]
+[component_container-1] [0m[INFO] [1795955153.542220811] [depth_cam.camera_container]: Load Library: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/lib/liborbbec_camera.so[0m
+[component_container-1] [0m[INFO] [1795955153.889864927] [depth_cam.camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [0m[INFO] [1795955153.894700187] [depth_cam.camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [11/29 20:25:53.940741][info][26181][Context.cpp:68] Context created with config: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/share/orbbec_camera/config/OrbbecSDKConfig_v1.0.xml
+[component_container-1] [11/29 20:25:53.940801][info][26181][Context.cpp:73] Work directory=/home/ubuntu/Pavan/Testing, SDK version=v1.10.15-20241012-bb4e350
+[component_container-1] [11/29 20:25:53.940826][info][26181][LinuxPal.cpp:32] createObPal: create LinuxPal!
+[component_container-1] [11/29 20:25:54.042033][warning][26181][OpenNIDeviceInfo.cpp:186] New openni device matched.
+[component_container-1] [11/29 20:25:54.042581][info][26181][LinuxPal.cpp:166] Create PollingDeviceWatcher!
+[component_container-1] [11/29 20:25:54.042735][info][26181][DeviceManager.cpp:15] Current found device(s): (1)
+[component_container-1] [11/29 20:25:54.042748][info][26181][DeviceManager.cpp:24] 	- Name: SV1301S_U3, PID: 0x0614, SN/ID: , Connection: USB2.0
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/depth_cam/depth_cam' in container '/depth_cam/camera_container'
+[component_container-1] [0m[INFO] [1795955154.148695955] [depth_cam.depth_cam]: Connecting to the default device[0m
+[component_container-1] [0m[INFO] [1795955154.377171907] [depth_cam.depth_cam]: Select device cost 228 ms[0m
+[component_container-1] [0m[INFO] [1795955154.377334278] [depth_cam.depth_cam]: Try to connect device via USB2.0[0m
+[component_container-1] [0m[INFO] [1795955154.377574091] [depth_cam.depth_cam]: OBCameraNode: use_intra_process: OFF[0m
+[component_container-1] [0m[INFO] [1795955154.383069620] [depth_cam.depth_cam]: current time domain: system[0m
+[component_container-1] [0m[INFO] [1795955154.464092609] [depth_cam.depth_cam]: Setting LDP to OFF[0m
+[component_container-1] [0m[INFO] [1795955154.470585533] [depth_cam.depth_cam]: Setting depth mirror to OFF[0m
+[component_container-1] [0m[INFO] [1795955154.472371615] [depth_cam.depth_cam]: Setting ir mirror to OFF[0m
+[component_container-1] [0m[INFO] [1795955154.472536355] [depth_cam.depth_cam]: Setting depth soft filter to ON[0m
+[component_container-1] [0m[INFO] [1795955154.472593156] [depth_cam.depth_cam]: Setting color auto exposure to ON[0m
+[component_container-1] [0m[INFO] [1795955154.474777421] [depth_cam.depth_cam]: Setting color auto white balance to ON[0m
+[component_container-1] [0m[INFO] [1795955154.476078854] [depth_cam.depth_cam]: default_soft_filter_max_diff: 16[0m
+[component_container-1] [0m[INFO] [1795955154.476204425] [depth_cam.depth_cam]: default_soft_filter_speckle_size: 480[0m
+[component_container-1] [0m[INFO] [1795955154.478577046] [depth_cam.depth_cam]:  stream color is enabled - width: 640, height: 480, fps: 30, Format: OB_FORMAT_MJPG[0m
+[component_container-1] [0m[INFO] [1795955154.479409510] [depth_cam.depth_cam]:  stream depth is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y11[0m
+[component_container-1] [0m[INFO] [1795955154.479940304] [depth_cam.depth_cam]:  stream ir is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y10[0m
+[component_container-1] [0m[INFO] [1795955154.676207353] [depth_cam.depth_cam]: Publish diagnostics every 1 seconds[0m
+[component_container-1] [0m[INFO] [1795955154.681152439] [depth_cam.depth_cam]: Enable color stream[0m
+[component_container-1] [0m[INFO] [1795955154.681249913] [depth_cam.depth_cam]: Stream color width: 640 height: 480 fps: 30 format: MJPG[0m
+[component_container-1] [0m[INFO] [1795955154.681283162] [depth_cam.depth_cam]: Enable depth stream[0m
+[component_container-1] [0m[INFO] [1795955154.681306842] [depth_cam.depth_cam]: Stream depth width: 640 height: 400 fps: 10 format: Y11[0m
+[component_container-1] [0m[INFO] [1795955154.681324955] [depth_cam.depth_cam]: Enable ir stream[0m
+[component_container-1] [0m[INFO] [1795955154.681342043] [depth_cam.depth_cam]: Stream ir width: 640 height: 400 fps: 10 format: Y10[0m
+[component_container-1] [0m[INFO] [1795955155.174825816] [depth_cam.depth_cam]: Disable frame sync[0m
+[component_container-1] [0m[INFO] [1795955155.175010523] [depth_cam.depth_cam]: Device SV1301S_U3 connected[0m
+[component_container-1] [0m[INFO] [1795955155.175092029] [depth_cam.depth_cam]: Serial number: AY2755200W6[0m
+[component_container-1] [0m[INFO] [1795955155.175122493] [depth_cam.depth_cam]: Firmware version: RD3013[0m
+[component_container-1] [0m[INFO] [1795955155.175145022] [depth_cam.depth_cam]: Hardware version: [0m
+[component_container-1] [0m[INFO] [1795955155.175157982] [depth_cam.depth_cam]: device unique id: 1-2.1.2-11[0m
+[component_container-1] [0m[INFO] [1795955155.175178558] [depth_cam.depth_cam]: Current node pid: 26181[0m
+[component_container-1] [0m[INFO] [1795955155.175190431] [depth_cam.depth_cam]: usb connect type: USB2.0[0m
+[component_container-1] [0m[INFO] [1795955155.175201439] [depth_cam.depth_cam]: Start device cost 1126 ms[0m
+[component_container-1] [0m[INFO] [1795955155.175213183] [depth_cam.depth_cam]: Initialize device cost 797 ms[0m
+[component_container-1] [0m[INFO] [1795955155.399722822] [depth_cam.depth_cam]: Publishing static transform from ir to depth[0m
+[component_container-1] [0m[INFO] [1795955155.401324484] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1795955155.402139668] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[component_container-1] [0m[INFO] [1795955155.402199893] [depth_cam.depth_cam]: Publishing static transform from color to depth[0m
+[component_container-1] [0m[INFO] [1795955155.402228790] [depth_cam.depth_cam]: Translation 10.0241, -0.155069, 0.628042[0m
+[component_container-1] [0m[INFO] [1795955155.402250582] [depth_cam.depth_cam]: Rotation -0.000897703, 0.000498148, -8.75925e-06, 0.999999[0m
+[component_container-1] [0m[INFO] [1795955155.402272598] [depth_cam.depth_cam]: Publishing static transform from depth to depth[0m
+[component_container-1] [0m[INFO] [1795955155.402291319] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1795955155.402404889] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[component_container-1] [0m[INFO] [1795955723.671871949] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[component_container-1] [0m[INFO] [1795955723.689259678] [depth_cam.depth_cam]: Color frame thread exit![0m
+[component_container-1] [33m[WARN] [1795955723.695363568] [depth_cam.depth_cam]: Do destroy ~OBCameraNode[0m
+[component_container-1] [33m[WARN] [1795955723.695414356] [depth_cam.depth_cam]: Stop tf thread[0m
+[component_container-1] [33m[WARN] [1795955723.695426069] [depth_cam.depth_cam]: Stop color frame thread[0m
+[component_container-1] [33m[WARN] [1795955723.695438806] [depth_cam.depth_cam]: stop streams[0m
+[component_container-1] [33m[WARN] [1795955724.599660112] [depth_cam.depth_cam]: Destroy ~OBCameraNode DONE[0m
+[INFO] [component_container-1]: process has finished cleanly [pid 26181]
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-29-20-40-01-742511-ubuntu-27037
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [27070]
+[component_container-1] [0m[INFO] [1795956002.753394410] [depth_cam.camera_container]: Load Library: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/lib/liborbbec_camera.so[0m
+[component_container-1] [0m[INFO] [1795956003.076351650] [depth_cam.camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [0m[INFO] [1795956003.082636339] [depth_cam.camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [11/29 20:40:03.127979][info][27070][Context.cpp:68] Context created with config: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/share/orbbec_camera/config/OrbbecSDKConfig_v1.0.xml
+[component_container-1] [11/29 20:40:03.128714][info][27070][Context.cpp:73] Work directory=/home/ubuntu/Pavan/Testing, SDK version=v1.10.15-20241012-bb4e350
+[component_container-1] [11/29 20:40:03.128793][info][27070][LinuxPal.cpp:32] createObPal: create LinuxPal!
+[component_container-1] [11/29 20:40:03.235041][warning][27070][OpenNIDeviceInfo.cpp:186] New openni device matched.
+[component_container-1] [11/29 20:40:03.235320][info][27070][LinuxPal.cpp:166] Create PollingDeviceWatcher!
+[component_container-1] [11/29 20:40:03.235420][info][27070][DeviceManager.cpp:15] Current found device(s): (1)
+[component_container-1] [11/29 20:40:03.235431][info][27070][DeviceManager.cpp:24] 	- Name: SV1301S_U3, PID: 0x0614, SN/ID: , Connection: USB2.0
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/depth_cam/depth_cam' in container '/depth_cam/camera_container'
+[component_container-1] [0m[INFO] [1795956003.350547973] [depth_cam.depth_cam]: Connecting to the default device[0m
+[component_container-1] [0m[INFO] [1795956003.586287387] [depth_cam.depth_cam]: Select device cost 235 ms[0m
+[component_container-1] [0m[INFO] [1795956003.586445572] [depth_cam.depth_cam]: Try to connect device via USB2.0[0m
+[component_container-1] [0m[INFO] [1795956003.586700339] [depth_cam.depth_cam]: OBCameraNode: use_intra_process: OFF[0m
+[component_container-1] [0m[INFO] [1795956003.591534414] [depth_cam.depth_cam]: current time domain: system[0m
+[component_container-1] [0m[INFO] [1795956003.682856086] [depth_cam.depth_cam]: Setting LDP to OFF[0m
+[component_container-1] [0m[INFO] [1795956003.691233313] [depth_cam.depth_cam]: Setting depth mirror to OFF[0m
+[component_container-1] [0m[INFO] [1795956003.694629832] [depth_cam.depth_cam]: Setting ir mirror to OFF[0m
+[component_container-1] [0m[INFO] [1795956003.697105177] [depth_cam.depth_cam]: Setting depth soft filter to ON[0m
+[component_container-1] [0m[INFO] [1795956003.697282851] [depth_cam.depth_cam]: Setting color auto exposure to ON[0m
+[component_container-1] [0m[INFO] [1795956003.700564323] [depth_cam.depth_cam]: Setting color auto white balance to ON[0m
+[component_container-1] [0m[INFO] [1795956003.704395556] [depth_cam.depth_cam]: default_soft_filter_max_diff: 16[0m
+[component_container-1] [0m[INFO] [1795956003.704524843] [depth_cam.depth_cam]: default_soft_filter_speckle_size: 480[0m
+[component_container-1] [0m[INFO] [1795956003.708190338] [depth_cam.depth_cam]:  stream color is enabled - width: 640, height: 480, fps: 30, Format: OB_FORMAT_MJPG[0m
+[component_container-1] [0m[INFO] [1795956003.711258678] [depth_cam.depth_cam]:  stream depth is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y11[0m
+[component_container-1] [0m[INFO] [1795956003.711859897] [depth_cam.depth_cam]:  stream ir is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y10[0m
+[component_container-1] [0m[INFO] [1795956003.941105074] [depth_cam.depth_cam]: Publish diagnostics every 1 seconds[0m
+[component_container-1] [0m[INFO] [1795956003.948939229] [depth_cam.depth_cam]: Enable color stream[0m
+[component_container-1] [0m[INFO] [1795956003.949044676] [depth_cam.depth_cam]: Stream color width: 640 height: 480 fps: 30 format: MJPG[0m
+[component_container-1] [0m[INFO] [1795956003.949078694] [depth_cam.depth_cam]: Enable depth stream[0m
+[component_container-1] [0m[INFO] [1795956003.949101735] [depth_cam.depth_cam]: Stream depth width: 640 height: 400 fps: 10 format: Y11[0m
+[component_container-1] [0m[INFO] [1795956003.949121384] [depth_cam.depth_cam]: Enable ir stream[0m
+[component_container-1] [0m[INFO] [1795956003.949143081] [depth_cam.depth_cam]: Stream ir width: 640 height: 400 fps: 10 format: Y10[0m
+[component_container-1] [0m[INFO] [1795956004.442365146] [depth_cam.depth_cam]: Disable frame sync[0m
+[component_container-1] [0m[INFO] [1795956004.442798291] [depth_cam.depth_cam]: Device SV1301S_U3 connected[0m
+[component_container-1] [0m[INFO] [1795956004.442848726] [depth_cam.depth_cam]: Serial number: AY2755200W6[0m
+[component_container-1] [0m[INFO] [1795956004.442882552] [depth_cam.depth_cam]: Firmware version: RD3013[0m
+[component_container-1] [0m[INFO] [1795956004.442909914] [depth_cam.depth_cam]: Hardware version: [0m
+[component_container-1] [0m[INFO] [1795956004.442929467] [depth_cam.depth_cam]: device unique id: 1-2.1.2-11[0m
+[component_container-1] [0m[INFO] [1795956004.442957084] [depth_cam.depth_cam]: Current node pid: 27070[0m
+[component_container-1] [0m[INFO] [1795956004.442975454] [depth_cam.depth_cam]: usb connect type: USB2.0[0m
+[component_container-1] [0m[INFO] [1795956004.442992799] [depth_cam.depth_cam]: Start device cost 1193 ms[0m
+[component_container-1] [0m[INFO] [1795956004.443009984] [depth_cam.depth_cam]: Initialize device cost 856 ms[0m
+[component_container-1] [0m[INFO] [1795956004.660591363] [depth_cam.depth_cam]: Publishing static transform from ir to depth[0m
+[component_container-1] [0m[INFO] [1795956004.662427790] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1795956004.663712378] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[component_container-1] [0m[INFO] [1795956004.664861597] [depth_cam.depth_cam]: Publishing static transform from color to depth[0m
+[component_container-1] [0m[INFO] [1795956004.664959267] [depth_cam.depth_cam]: Translation 10.0241, -0.155069, 0.628042[0m
+[component_container-1] [0m[INFO] [1795956004.664988228] [depth_cam.depth_cam]: Rotation -0.000897703, 0.000498148, -8.75925e-06, 0.999999[0m
+[component_container-1] [0m[INFO] [1795956004.665017670] [depth_cam.depth_cam]: Publishing static transform from depth to depth[0m
+[component_container-1] [0m[INFO] [1795956004.665039719] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1795956004.665163054] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[component_container-1] [0m[INFO] [1795956324.829205769] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[component_container-1] [0m[INFO] [1795956324.844838507] [depth_cam.depth_cam]: Color frame thread exit![0m
+[component_container-1] [33m[WARN] [1795956324.854672123] [depth_cam.depth_cam]: Do destroy ~OBCameraNode[0m
+[component_container-1] [33m[WARN] [1795956324.854725502] [depth_cam.depth_cam]: Stop tf thread[0m
+[component_container-1] [33m[WARN] [1795956324.854738142] [depth_cam.depth_cam]: Stop color frame thread[0m
+[component_container-1] [33m[WARN] [1795956324.854752031] [depth_cam.depth_cam]: stop streams[0m
+[component_container-1] [33m[WARN] [1795956325.762871418] [depth_cam.depth_cam]: Destroy ~OBCameraNode DONE[0m
+[INFO] [component_container-1]: process has finished cleanly [pid 27070]
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-12-01-14-45-37-996527-ubuntu-9899
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [9932]
+[component_container-1] [0m[INFO] [1796107538.735955862] [depth_cam.camera_container]: Load Library: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/lib/liborbbec_camera.so[0m
+[component_container-1] [0m[INFO] [1796107538.935569934] [depth_cam.camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [0m[INFO] [1796107538.936980706] [depth_cam.camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [12/01 14:45:38.957705][info][9932][Context.cpp:68] Context created with config: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/share/orbbec_camera/config/OrbbecSDKConfig_v1.0.xml
+[component_container-1] [12/01 14:45:38.959343][info][9932][Context.cpp:73] Work directory=/home/ubuntu/Pavan/Testing, SDK version=v1.10.15-20241012-bb4e350
+[component_container-1] [12/01 14:45:38.960144][info][9932][LinuxPal.cpp:32] createObPal: create LinuxPal!
+[component_container-1] [12/01 14:45:39.055729][warning][9932][OpenNIDeviceInfo.cpp:186] New openni device matched.
+[component_container-1] [12/01 14:45:39.056051][info][9932][LinuxPal.cpp:166] Create PollingDeviceWatcher!
+[component_container-1] [12/01 14:45:39.056195][info][9932][DeviceManager.cpp:15] Current found device(s): (1)
+[component_container-1] [12/01 14:45:39.056216][info][9932][DeviceManager.cpp:24] 	- Name: SV1301S_U3, PID: 0x0614, SN/ID: , Connection: USB2.0
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/depth_cam/depth_cam' in container '/depth_cam/camera_container'
+[component_container-1] [0m[INFO] [1796107539.161556434] [depth_cam.depth_cam]: Connecting to the default device[0m
+[component_container-1] [0m[INFO] [1796107539.386124519] [depth_cam.depth_cam]: Select device cost 224 ms[0m
+[component_container-1] [0m[INFO] [1796107539.386304186] [depth_cam.depth_cam]: Try to connect device via USB2.0[0m
+[component_container-1] [0m[INFO] [1796107539.386552551] [depth_cam.depth_cam]: OBCameraNode: use_intra_process: OFF[0m
+[component_container-1] [0m[INFO] [1796107539.393786624] [depth_cam.depth_cam]: current time domain: system[0m
+[component_container-1] [0m[INFO] [1796107539.420217603] [depth_cam.depth_cam]: Setting LDP to OFF[0m
+[component_container-1] [0m[INFO] [1796107539.423436718] [depth_cam.depth_cam]: Setting depth mirror to OFF[0m
+[component_container-1] [0m[INFO] [1796107539.425129229] [depth_cam.depth_cam]: Setting ir mirror to OFF[0m
+[component_container-1] [0m[INFO] [1796107539.425300512] [depth_cam.depth_cam]: Setting depth soft filter to ON[0m
+[component_container-1] [0m[INFO] [1796107539.425404792] [depth_cam.depth_cam]: Setting color auto exposure to ON[0m
+[component_container-1] [0m[INFO] [1796107539.427245644] [depth_cam.depth_cam]: Setting color auto white balance to ON[0m
+[component_container-1] [0m[INFO] [1796107539.428529770] [depth_cam.depth_cam]: default_soft_filter_max_diff: 16[0m
+[component_container-1] [0m[INFO] [1796107539.428604933] [depth_cam.depth_cam]: default_soft_filter_speckle_size: 480[0m
+[component_container-1] [0m[INFO] [1796107539.430044279] [depth_cam.depth_cam]:  stream color is enabled - width: 640, height: 480, fps: 30, Format: OB_FORMAT_MJPG[0m
+[component_container-1] [0m[INFO] [1796107539.431081608] [depth_cam.depth_cam]:  stream depth is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y11[0m
+[component_container-1] [0m[INFO] [1796107539.431935239] [depth_cam.depth_cam]:  stream ir is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y10[0m
+[component_container-1] [0m[INFO] [1796107539.520933199] [depth_cam.depth_cam]: Publish diagnostics every 1 seconds[0m
+[component_container-1] [0m[INFO] [1796107539.524317645] [depth_cam.depth_cam]: Enable color stream[0m
+[component_container-1] [0m[INFO] [1796107539.524413734] [depth_cam.depth_cam]: Stream color width: 640 height: 480 fps: 30 format: MJPG[0m
+[component_container-1] [0m[INFO] [1796107539.524450275] [depth_cam.depth_cam]: Enable depth stream[0m
+[component_container-1] [0m[INFO] [1796107539.524475233] [depth_cam.depth_cam]: Stream depth width: 640 height: 400 fps: 10 format: Y11[0m
+[component_container-1] [0m[INFO] [1796107539.524494560] [depth_cam.depth_cam]: Enable ir stream[0m
+[component_container-1] [0m[INFO] [1796107539.524513918] [depth_cam.depth_cam]: Stream ir width: 640 height: 400 fps: 10 format: Y10[0m
+[component_container-1] [0m[INFO] [1796107540.016756669] [depth_cam.depth_cam]: Disable frame sync[0m
+[component_container-1] [0m[INFO] [1796107540.016953518] [depth_cam.depth_cam]: Device SV1301S_U3 connected[0m
+[component_container-1] [0m[INFO] [1796107540.016984811] [depth_cam.depth_cam]: Serial number: AY2755200W6[0m
+[component_container-1] [0m[INFO] [1796107540.017007114] [depth_cam.depth_cam]: Firmware version: RD3013[0m
+[component_container-1] [0m[INFO] [1796107540.017029640] [depth_cam.depth_cam]: Hardware version: [0m
+[component_container-1] [0m[INFO] [1796107540.017045319] [depth_cam.depth_cam]: device unique id: 1-2.1.2-11[0m
+[component_container-1] [0m[INFO] [1796107540.017070789] [depth_cam.depth_cam]: Current node pid: 9932[0m
+[component_container-1] [0m[INFO] [1796107540.017085508] [depth_cam.depth_cam]: usb connect type: USB2.0[0m
+[component_container-1] [0m[INFO] [1796107540.017099459] [depth_cam.depth_cam]: Start device cost 955 ms[0m
+[component_container-1] [0m[INFO] [1796107540.017113858] [depth_cam.depth_cam]: Initialize device cost 630 ms[0m
+[component_container-1] [0m[INFO] [1796107540.232650520] [depth_cam.depth_cam]: Publishing static transform from ir to depth[0m
+[component_container-1] [0m[INFO] [1796107540.232761712] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1796107540.232785550] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[component_container-1] [0m[INFO] [1796107540.232809580] [depth_cam.depth_cam]: Publishing static transform from color to depth[0m
+[component_container-1] [0m[INFO] [1796107540.232835306] [depth_cam.depth_cam]: Translation 10.0241, -0.155069, 0.628042[0m
+[component_container-1] [0m[INFO] [1796107540.232855593] [depth_cam.depth_cam]: Rotation -0.000897703, 0.000498148, -8.75925e-06, 0.999999[0m
+[component_container-1] [0m[INFO] [1796107540.232876455] [depth_cam.depth_cam]: Publishing static transform from depth to depth[0m
+[component_container-1] [0m[INFO] [1796107540.232895974] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1796107540.232913189] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[component_container-1] [0m[INFO] [1796107574.116029128] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[component_container-1] [33m[WARN] [1796107574.124916062] [depth_cam.depth_cam]: Do destroy ~OBCameraNode[0m
+[component_container-1] [33m[WARN] [1796107574.124957979] [depth_cam.depth_cam]: Stop tf thread[0m
+[component_container-1] [33m[WARN] [1796107574.124965627] [depth_cam.depth_cam]: Stop color frame thread[0m
+[component_container-1] [0m[INFO] [1796107574.125002488] [depth_cam.depth_cam]: Color frame thread exit![0m
+[component_container-1] [33m[WARN] [1796107574.125268905] [depth_cam.depth_cam]: stop streams[0m
+[component_container-1] [33m[WARN] [1796107575.040476278] [depth_cam.depth_cam]: Destroy ~OBCameraNode DONE[0m
+[INFO] [component_container-1]: process has finished cleanly [pid 9932]
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-12-01-14-46-31-394637-ubuntu-10105
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [10135]
+[component_container-1] [0m[INFO] [1796107592.133261817] [depth_cam.camera_container]: Load Library: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/lib/liborbbec_camera.so[0m
+[component_container-1] [0m[INFO] [1796107592.344794722] [depth_cam.camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [0m[INFO] [1796107592.346504107] [depth_cam.camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [12/01 14:46:32.368232][info][10135][Context.cpp:68] Context created with config: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/share/orbbec_camera/config/OrbbecSDKConfig_v1.0.xml
+[component_container-1] [12/01 14:46:32.369576][info][10135][Context.cpp:73] Work directory=/home/ubuntu/Pavan/Testing, SDK version=v1.10.15-20241012-bb4e350
+[component_container-1] [12/01 14:46:32.371228][info][10135][LinuxPal.cpp:32] createObPal: create LinuxPal!
+[component_container-1] [12/01 14:46:32.471702][warning][10135][OpenNIDeviceInfo.cpp:186] New openni device matched.
+[component_container-1] [12/01 14:46:32.471924][info][10135][LinuxPal.cpp:166] Create PollingDeviceWatcher!
+[component_container-1] [12/01 14:46:32.472013][info][10135][DeviceManager.cpp:15] Current found device(s): (1)
+[component_container-1] [12/01 14:46:32.472023][info][10135][DeviceManager.cpp:24] 	- Name: SV1301S_U3, PID: 0x0614, SN/ID: , Connection: USB2.0
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/depth_cam/depth_cam' in container '/depth_cam/camera_container'
+[component_container-1] [0m[INFO] [1796107592.576532200] [depth_cam.depth_cam]: Connecting to the default device[0m
+[component_container-1] [0m[INFO] [1796107592.807839780] [depth_cam.depth_cam]: Select device cost 231 ms[0m
+[component_container-1] [0m[INFO] [1796107592.808007132] [depth_cam.depth_cam]: Try to connect device via USB2.0[0m
+[component_container-1] [0m[INFO] [1796107592.808246736] [depth_cam.depth_cam]: OBCameraNode: use_intra_process: OFF[0m
+[component_container-1] [0m[INFO] [1796107592.813036924] [depth_cam.depth_cam]: current time domain: system[0m
+[component_container-1] [0m[INFO] [1796107592.881995694] [depth_cam.depth_cam]: Setting LDP to OFF[0m
+[component_container-1] [0m[INFO] [1796107592.891392977] [depth_cam.depth_cam]: Setting depth mirror to OFF[0m
+[component_container-1] [0m[INFO] [1796107592.896143840] [depth_cam.depth_cam]: Setting ir mirror to OFF[0m
+[component_container-1] [0m[INFO] [1796107592.897655347] [depth_cam.depth_cam]: Setting depth soft filter to ON[0m
+[component_container-1] [0m[INFO] [1796107592.898519047] [depth_cam.depth_cam]: Setting color auto exposure to ON[0m
+[component_container-1] [0m[INFO] [1796107592.907817295] [depth_cam.depth_cam]: Setting color auto white balance to ON[0m
+[component_container-1] [0m[INFO] [1796107592.910924081] [depth_cam.depth_cam]: default_soft_filter_max_diff: 16[0m
+[component_container-1] [0m[INFO] [1796107592.912148275] [depth_cam.depth_cam]: default_soft_filter_speckle_size: 480[0m
+[component_container-1] [0m[INFO] [1796107592.913861980] [depth_cam.depth_cam]:  stream color is enabled - width: 640, height: 480, fps: 30, Format: OB_FORMAT_MJPG[0m
+[component_container-1] [0m[INFO] [1796107592.917822930] [depth_cam.depth_cam]:  stream depth is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y11[0m
+[component_container-1] [0m[INFO] [1796107592.923001835] [depth_cam.depth_cam]:  stream ir is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y10[0m
+[component_container-1] [0m[INFO] [1796107593.094452686] [depth_cam.depth_cam]: Publish diagnostics every 1 seconds[0m
+[component_container-1] [0m[INFO] [1796107593.099903707] [depth_cam.depth_cam]: Enable color stream[0m
+[component_container-1] [0m[INFO] [1796107593.099999447] [depth_cam.depth_cam]: Stream color width: 640 height: 480 fps: 30 format: MJPG[0m
+[component_container-1] [0m[INFO] [1796107593.100040117] [depth_cam.depth_cam]: Enable depth stream[0m
+[component_container-1] [0m[INFO] [1796107593.100068691] [depth_cam.depth_cam]: Stream depth width: 640 height: 400 fps: 10 format: Y11[0m
+[component_container-1] [0m[INFO] [1796107593.100090194] [depth_cam.depth_cam]: Enable ir stream[0m
+[component_container-1] [0m[INFO] [1796107593.100110545] [depth_cam.depth_cam]: Stream ir width: 640 height: 400 fps: 10 format: Y10[0m
+[component_container-1] [0m[INFO] [1796107593.595308424] [depth_cam.depth_cam]: Disable frame sync[0m
+[component_container-1] [0m[INFO] [1796107593.595469663] [depth_cam.depth_cam]: Device SV1301S_U3 connected[0m
+[component_container-1] [0m[INFO] [1796107593.595502718] [depth_cam.depth_cam]: Serial number: AY2755200W6[0m
+[component_container-1] [0m[INFO] [1796107593.595524029] [depth_cam.depth_cam]: Firmware version: RD3013[0m
+[component_container-1] [0m[INFO] [1796107593.595544188] [depth_cam.depth_cam]: Hardware version: [0m
+[component_container-1] [0m[INFO] [1796107593.595557403] [depth_cam.depth_cam]: device unique id: 1-2.1.2-11[0m
+[component_container-1] [0m[INFO] [1796107593.595580122] [depth_cam.depth_cam]: Current node pid: 10135[0m
+[component_container-1] [0m[INFO] [1796107593.595592985] [depth_cam.depth_cam]: usb connect type: USB2.0[0m
+[component_container-1] [0m[INFO] [1796107593.595604921] [depth_cam.depth_cam]: Start device cost 1119 ms[0m
+[component_container-1] [0m[INFO] [1796107593.595618168] [depth_cam.depth_cam]: Initialize device cost 787 ms[0m
+[component_container-1] [0m[INFO] [1796107593.812470608] [depth_cam.depth_cam]: Publishing static transform from ir to depth[0m
+[component_container-1] [0m[INFO] [1796107593.813916679] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1796107593.813958533] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[component_container-1] [0m[INFO] [1796107593.814000386] [depth_cam.depth_cam]: Publishing static transform from color to depth[0m
+[component_container-1] [0m[INFO] [1796107593.814026561] [depth_cam.depth_cam]: Translation 10.0241, -0.155069, 0.628042[0m
+[component_container-1] [0m[INFO] [1796107593.814046784] [depth_cam.depth_cam]: Rotation -0.000897703, 0.000498148, -8.75925e-06, 0.999999[0m
+[component_container-1] [0m[INFO] [1796107593.814068959] [depth_cam.depth_cam]: Publishing static transform from depth to depth[0m
+[component_container-1] [0m[INFO] [1796107593.814087582] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1796107593.814214008] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[component_container-1] [0m[INFO] [1796107757.192927008] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[component_container-1] [33m[WARN] [1796107757.208117207] [depth_cam.depth_cam]: Do destroy ~OBCameraNode[0m
+[component_container-1] [33m[WARN] [1796107757.208170871] [depth_cam.depth_cam]: Stop tf thread[0m
+[component_container-1] [33m[WARN] [1796107757.208182743] [depth_cam.depth_cam]: Stop color frame thread[0m
+[component_container-1] [0m[INFO] [1796107757.208230647] [depth_cam.depth_cam]: Color frame thread exit![0m
+[component_container-1] [33m[WARN] [1796107757.208381144] [depth_cam.depth_cam]: stop streams[0m
+[component_container-1] [33m[WARN] [1796107758.122093384] [depth_cam.depth_cam]: Destroy ~OBCameraNode DONE[0m
+[INFO] [component_container-1]: process has finished cleanly [pid 10135]
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-12-01-14-59-56-263674-ubuntu-12012
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [12045]
+[component_container-1] [0m[INFO] [1796108397.046332006] [depth_cam.camera_container]: Load Library: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/lib/liborbbec_camera.so[0m
+[component_container-1] [0m[INFO] [1796108397.272991867] [depth_cam.camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [0m[INFO] [1796108397.273134556] [depth_cam.camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<orbbec_camera::OBCameraNodeDriver>[0m
+[component_container-1] [12/01 14:59:57.308966][info][12045][Context.cpp:68] Context created with config: /home/ubuntu/third_party_ros2/orbbec_ws/install/orbbec_camera/share/orbbec_camera/config/OrbbecSDKConfig_v1.0.xml
+[component_container-1] [12/01 14:59:57.309010][info][12045][Context.cpp:73] Work directory=/home/ubuntu/Pavan/Testing, SDK version=v1.10.15-20241012-bb4e350
+[component_container-1] [12/01 14:59:57.309034][info][12045][LinuxPal.cpp:32] createObPal: create LinuxPal!
+[component_container-1] [12/01 14:59:57.407651][warning][12045][OpenNIDeviceInfo.cpp:186] New openni device matched.
+[component_container-1] [12/01 14:59:57.408160][info][12045][LinuxPal.cpp:166] Create PollingDeviceWatcher!
+[component_container-1] [12/01 14:59:57.408286][info][12045][DeviceManager.cpp:15] Current found device(s): (1)
+[component_container-1] [12/01 14:59:57.408296][info][12045][DeviceManager.cpp:24] 	- Name: SV1301S_U3, PID: 0x0614, SN/ID: , Connection: USB2.0
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/depth_cam/depth_cam' in container '/depth_cam/camera_container'
+[component_container-1] [0m[INFO] [1796108397.514829744] [depth_cam.depth_cam]: Connecting to the default device[0m
+[component_container-1] [0m[INFO] [1796108397.738871797] [depth_cam.depth_cam]: Select device cost 224 ms[0m
+[component_container-1] [0m[INFO] [1796108397.739025462] [depth_cam.depth_cam]: Try to connect device via USB2.0[0m
+[component_container-1] [0m[INFO] [1796108397.739208983] [depth_cam.depth_cam]: OBCameraNode: use_intra_process: OFF[0m
+[component_container-1] [0m[INFO] [1796108397.743480306] [depth_cam.depth_cam]: current time domain: system[0m
+[component_container-1] [0m[INFO] [1796108397.820303158] [depth_cam.depth_cam]: Setting LDP to OFF[0m
+[component_container-1] [0m[INFO] [1796108397.826287004] [depth_cam.depth_cam]: Setting depth mirror to OFF[0m
+[component_container-1] [0m[INFO] [1796108397.829236239] [depth_cam.depth_cam]: Setting ir mirror to OFF[0m
+[component_container-1] [0m[INFO] [1796108397.829409680] [depth_cam.depth_cam]: Setting depth soft filter to ON[0m
+[component_container-1] [0m[INFO] [1796108397.829618321] [depth_cam.depth_cam]: Setting color auto exposure to ON[0m
+[component_container-1] [0m[INFO] [1796108397.832495843] [depth_cam.depth_cam]: Setting color auto white balance to ON[0m
+[component_container-1] [0m[INFO] [1796108397.834360047] [depth_cam.depth_cam]: default_soft_filter_max_diff: 16[0m
+[component_container-1] [0m[INFO] [1796108397.834477904] [depth_cam.depth_cam]: default_soft_filter_speckle_size: 480[0m
+[component_container-1] [0m[INFO] [1796108397.835549462] [depth_cam.depth_cam]:  stream color is enabled - width: 640, height: 480, fps: 30, Format: OB_FORMAT_MJPG[0m
+[component_container-1] [0m[INFO] [1796108397.836183258] [depth_cam.depth_cam]:  stream depth is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y11[0m
+[component_container-1] [0m[INFO] [1796108397.836661437] [depth_cam.depth_cam]:  stream ir is enabled - width: 640, height: 400, fps: 10, Format: OB_FORMAT_Y10[0m
+[component_container-1] [0m[INFO] [1796108397.969801061] [depth_cam.depth_cam]: Publish diagnostics every 1 seconds[0m
+[component_container-1] [0m[INFO] [1796108397.974441698] [depth_cam.depth_cam]: Enable color stream[0m
+[component_container-1] [0m[INFO] [1796108397.974535875] [depth_cam.depth_cam]: Stream color width: 640 height: 480 fps: 30 format: MJPG[0m
+[component_container-1] [0m[INFO] [1796108397.974571747] [depth_cam.depth_cam]: Enable depth stream[0m
+[component_container-1] [0m[INFO] [1796108397.974596547] [depth_cam.depth_cam]: Stream depth width: 640 height: 400 fps: 10 format: Y11[0m
+[component_container-1] [0m[INFO] [1796108397.974617507] [depth_cam.depth_cam]: Enable ir stream[0m
+[component_container-1] [0m[INFO] [1796108397.974638147] [depth_cam.depth_cam]: Stream ir width: 640 height: 400 fps: 10 format: Y10[0m
+[component_container-1] [0m[INFO] [1796108398.465277603] [depth_cam.depth_cam]: Disable frame sync[0m
+[component_container-1] [0m[INFO] [1796108398.466660428] [depth_cam.depth_cam]: Device SV1301S_U3 connected[0m
+[component_container-1] [0m[INFO] [1796108398.466709836] [depth_cam.depth_cam]: Serial number: AY2755200W6[0m
+[component_container-1] [0m[INFO] [1796108398.466737517] [depth_cam.depth_cam]: Firmware version: RD3013[0m
+[component_container-1] [0m[INFO] [1796108398.466762317] [depth_cam.depth_cam]: Hardware version: [0m
+[component_container-1] [0m[INFO] [1796108398.466778861] [depth_cam.depth_cam]: device unique id: 1-2.1.2-11[0m
+[component_container-1] [0m[INFO] [1796108398.466802381] [depth_cam.depth_cam]: Current node pid: 12045[0m
+[component_container-1] [0m[INFO] [1796108398.466816685] [depth_cam.depth_cam]: usb connect type: USB2.0[0m
+[component_container-1] [0m[INFO] [1796108398.466829421] [depth_cam.depth_cam]: Start device cost 1052 ms[0m
+[component_container-1] [0m[INFO] [1796108398.466842733] [depth_cam.depth_cam]: Initialize device cost 727 ms[0m
+[component_container-1] [0m[INFO] [1796108398.685807174] [depth_cam.depth_cam]: Publishing static transform from ir to depth[0m
+[component_container-1] [0m[INFO] [1796108398.687206351] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1796108398.687245007] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[component_container-1] [0m[INFO] [1796108398.687281999] [depth_cam.depth_cam]: Publishing static transform from color to depth[0m
+[component_container-1] [0m[INFO] [1796108398.687309072] [depth_cam.depth_cam]: Translation 10.0241, -0.155069, 0.628042[0m
+[component_container-1] [0m[INFO] [1796108398.687330544] [depth_cam.depth_cam]: Rotation -0.000897703, 0.000498148, -8.75925e-06, 0.999999[0m
+[component_container-1] [0m[INFO] [1796108398.687350960] [depth_cam.depth_cam]: Publishing static transform from depth to depth[0m
+[component_container-1] [0m[INFO] [1796108398.687366544] [depth_cam.depth_cam]: Translation 0, 0, 0[0m
+[component_container-1] [0m[INFO] [1796108398.687473681] [depth_cam.depth_cam]: Rotation 0, 0, 0, 1[0m
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[component_container-1] [0m[INFO] [1796108734.562715124] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[component_container-1] [33m[WARN] [1796108734.578226098] [depth_cam.depth_cam]: Do destroy ~OBCameraNode[0m
+[component_container-1] [33m[WARN] [1796108734.578277619] [depth_cam.depth_cam]: Stop tf thread[0m
+[component_container-1] [33m[WARN] [1796108734.578290291] [depth_cam.depth_cam]: Stop color frame thread[0m
+[component_container-1] [0m[INFO] [1796108734.578347573] [depth_cam.depth_cam]: Color frame thread exit![0m
+[component_container-1] [33m[WARN] [1796108734.578449272] [depth_cam.depth_cam]: stop streams[0m
+[component_container-1] [33m[WARN] [1796108735.485064511] [depth_cam.depth_cam]: Destroy ~OBCameraNode DONE[0m
+[INFO] [component_container-1]: process has finished cleanly [pid 12045]
