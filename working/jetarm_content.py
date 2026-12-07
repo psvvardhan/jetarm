@@ -30,6 +30,7 @@ INTENTS = [
         ],
     ),
     ("agenda", ["present todays agenda", "present the agenda", "what is the agenda"]),
+    ("next_award", ["next award", "present next award"]),
     ("fun_awards", ["presenting fun awards", "present fun awards", "fun awards"]),
     ("face_greet", ["hi jet arm", "hi jetarm"]),
     ("hello", ["hello", "hi", "hey"]),

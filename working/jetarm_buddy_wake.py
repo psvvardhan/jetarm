@@ -1055,6 +1055,7 @@ class Buddy:
         self.reset_needed = threading.Event()  # tells the mic loop to flush its buffers
         self.mute_until = 0.0
         self.mic_muted = False  # set by the x key: the mic is ignored
+        self.awards_queue = None  # None = no show running; else awards not yet presented
 
     # |         self.answering = threading.Event()     # set while a game waits for the player's answer
     # |         self.answer_q = queue.Queue()          # moves heard by the mic or typed on the keyboard
@@ -1109,6 +1110,8 @@ class Buddy:
                 self._face_greet()
             elif intent == "fun_awards":
                 self._present_awards()
+            elif intent == "next_award":
+                self._next_award()
             # ===== [OFF] other actions - kept for later (remove the leading '#| ' to switch them on) =====
             # |             elif intent == "joke":
             # |                 self._tell_joke()
@@ -1211,29 +1214,40 @@ class Buddy:
             t.join()
 
     def _present_awards(self):
-        """'presenting fun awards': announce each award and winner from awards_show.yaml."""
+        """'presenting fun awards': open the show; each 'next award' presents one award."""
         import yaml  # PyYAML, only needed for the awards show
 
         show = yaml.safe_load(AWARDS_FILE.read_text(encoding="utf-8"))
+        self.awards_queue = list(show["awards"])
         self._speak_and_do(f"Welcome to {show['show_title']}!", "wave")
         self._speak_and_do(show["cohost_intro"], "wave")
-        for award in show["awards"]:
-            self._speak_and_do(f"Our award is for {award['category']}.")
-            self._speak_and_do(
-                award["intro"], AWARD_GESTURES.get(award.get("intro_gesture"))
-            )
-            self._speak_and_do(
-                award["suspense_phrase"],
-                AWARD_GESTURES.get(award.get("suspense_gesture")),
-            )
-            time.sleep(AWARD_PAUSE)
-            self._speak_and_do(
-                f"{award['winner']}!", AWARD_GESTURES.get(award.get("reveal_gesture"))
-            )
-            self._speak_and_do(
-                award["outro"], AWARD_GESTURES.get(award.get("outro_gesture"))
-            )
-            time.sleep(0.5)
+        self._speak_and_do("Say next award when you are ready for the first one.")
+
+    def _next_award(self):
+        """'next award': present the next award from the running show."""
+        if self.awards_queue is None:
+            self._speak_and_do("There is no show running. Say presenting fun awards to start.")
+            return
+        if not self.awards_queue:
+            self.awards_queue = None
+            self._speak_and_do("That was the last award. Thank you all for coming!", "wave")
+            return
+        award = self.awards_queue.pop(0)
+        self._speak_and_do(f"Our award is for {award['category']}.")
+        self._speak_and_do(
+            award["intro"], AWARD_GESTURES.get(award.get("intro_gesture"))
+        )
+        self._speak_and_do(
+            award["suspense_phrase"],
+            AWARD_GESTURES.get(award.get("suspense_gesture")),
+        )
+        time.sleep(AWARD_PAUSE)
+        self._speak_and_do(
+            f"{award['winner']}!", AWARD_GESTURES.get(award.get("reveal_gesture"))
+        )
+        self._speak_and_do(
+            award["outro"], AWARD_GESTURES.get(award.get("outro_gesture"))
+        )
 
     def _sleep(self):
         """Sleep command: wave goodbye, sink to the off pose, then only the wake word works."""
@@ -1584,6 +1598,7 @@ ALL_INTENTS = [  # order matters for --test intents: wake first, sleep last
     "guests",
     "agenda",
     "fun_awards",
+    "next_award",
     "sleep",
 ]
 
@@ -1622,6 +1637,8 @@ def run_self_check():
         "present todays agenda": "agenda",
         "presenting fun awards": "fun_awards",
         "present fun awards": "fun_awards",
+        "next award": "next_award",
+        "present next award": "next_award",
         "tell me a joke": None,
         "sing a song": None,
         "make some noise": None,  # switched off
@@ -1648,7 +1665,7 @@ def run_self_check():
         check(f"{hour:02d}:00", period_for(hour) == expected, f"-> {period_for(hour)}")
 
     print("Every intent has answers")
-    special = {"greet", "face_greet", "fun_awards"}
+    special = {"greet", "face_greet", "fun_awards", "next_award"}
     for i in ALL_INTENTS:
         check(i, i in special or i in POOLS)
     for _, phrases in INTENTS:
