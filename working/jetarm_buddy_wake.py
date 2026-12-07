@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 JetArm Buddy - GREETER edition: wake word, greetings, wrong-greeting correction.
 
@@ -176,12 +176,28 @@ KOKORO_LEXICON = {
     "demos": "Daymohs",
 }
 READY_LINE = "Hello! I am JetArm, ready to greet you."
-CAMERA = "0" if os.name == "nt" else "ros:/depth_cam/rgb/image_raw"  # "hi jet arm" camera
+CAMERA = (
+    "0" if os.name == "nt" else "ros:/depth_cam/rgb/image_raw"
+)  # "hi jet arm" camera
 CAMERA_WAIT = 8.0  # seconds to wait for the camera to start
 SWEEP_PHOTOS = 10  # "hi jet arm": at most this many photos during the sweep
-SWEEP_LEFT_PAN = 350  # servo 1 (base) at the left end of the sweep
-SWEEP_RIGHT_PAN = 650  # servo 1 (base) at the right end; swap the two if it turns the wrong way
+SWEEP_LEFT_PAN = 300  # servo 1 (base) at the left end of the sweep
+SWEEP_RIGHT_PAN = (
+    700  # servo 1 (base) at the right end; swap the two if it turns the wrong way
+)
 SWEEP_STEP_TIME = 0.6  # seconds per move between photo stops
+SWEEP_LOOK_UP = 60  # servo 4 (wrist) added during the sweep so the camera looks up; same sign as NOD_AMPLITUDE
+AWARDS_FILE = Path(__file__).resolve().parent / "awards_show.yaml"
+AWARD_PAUSE = 2.0  # seconds of suspense before each winner is read out
+# Gesture names used in awards_show.yaml -> the moves this script already has (None = no move)
+AWARD_GESTURES = {
+    "LOOK_AUDIENCE": None,
+    "EXPLAIN_GESTURE": "nod",
+    "DRUMROLL_TAP": "nod",
+    "POINT_SCREEN": "wave",
+    "CLAP_APPLAUSE": "wave",
+    "GENTLE_BOW": "nod",
+}
 # True = start awake (arm to rest pose + hello). False = start ASLEEP and wait for "hey jet arm" (or the u key).
 START_AWAKE = False
 
@@ -983,10 +999,10 @@ def sweep_pans():
     return [round(SWEEP_LEFT_PAN + step * i) for i in range(n)]
 
 
-def move_pan(arm, pan, duration):
-    """Turn the base (servo 1) to pan, the rest of the arm held at REST_POSE."""
+def move_pan(arm, pan, duration, look_up=SWEEP_LOOK_UP):
+    """Turn the base (servo 1) to pan, the wrist tilted look_up from REST_POSE."""
     if arm:
-        arm.move({**REST_POSE, 1: pan}, duration)
+        arm.move({**pose_shift(REST_POSE, {4: look_up}), 1: pan}, duration)
     else:
         time.sleep(duration)
 
@@ -1019,7 +1035,7 @@ def scan_faces(source, arm):
                         names.add(name)
     finally:
         cam.close()
-        move_pan(arm, REST_POSE[1], POSE_MOVE_TIME)
+        move_pan(arm, REST_POSE[1], POSE_MOVE_TIME, look_up=0)
     return names, most
 
 
@@ -1089,6 +1105,8 @@ class Buddy:
                 self._speak_and_do(self.pick(intent), "wave")
             elif intent == "face_greet":
                 self._face_greet()
+            elif intent == "fun_awards":
+                self._present_awards()
             # ===== [OFF] other actions - kept for later (remove the leading '#| ' to switch them on) =====
             # |             elif intent == "joke":
             # |                 self._tell_joke()
@@ -1189,6 +1207,31 @@ class Buddy:
             self._gesture("wave")
         finally:
             t.join()
+
+    def _present_awards(self):
+        """'presenting fun awards': announce each award and winner from awards_show.yaml."""
+        import yaml  # PyYAML, only needed for the awards show
+
+        show = yaml.safe_load(AWARDS_FILE.read_text(encoding="utf-8"))
+        self._speak_and_do(f"Welcome to {show['show_title']}!", "wave")
+        self._speak_and_do(show["cohost_intro"], "wave")
+        for award in show["awards"]:
+            self._speak_and_do(f"Our award is for {award['category']}.")
+            self._speak_and_do(
+                award["intro"], AWARD_GESTURES.get(award.get("intro_gesture"))
+            )
+            self._speak_and_do(
+                award["suspense_phrase"],
+                AWARD_GESTURES.get(award.get("suspense_gesture")),
+            )
+            time.sleep(AWARD_PAUSE)
+            self._speak_and_do(
+                f"{award['winner']}!", AWARD_GESTURES.get(award.get("reveal_gesture"))
+            )
+            self._speak_and_do(
+                award["outro"], AWARD_GESTURES.get(award.get("outro_gesture"))
+            )
+            time.sleep(0.5)
 
     def _sleep(self):
         """Sleep command: wave goodbye, sink to the off pose, then only the wake word works."""
@@ -1538,6 +1581,7 @@ ALL_INTENTS = [  # order matters for --test intents: wake first, sleep last
     "introduce",
     "guests",
     "agenda",
+    "fun_awards",
     "sleep",
 ]
 
@@ -1574,6 +1618,8 @@ def run_self_check():
         "are you a robot": "robot",
         "introduce guests": "guests",
         "present todays agenda": "agenda",
+        "presenting fun awards": "fun_awards",
+        "present fun awards": "fun_awards",
         "tell me a joke": None,
         "sing a song": None,
         "make some noise": None,  # switched off
@@ -1600,7 +1646,7 @@ def run_self_check():
         check(f"{hour:02d}:00", period_for(hour) == expected, f"-> {period_for(hour)}")
 
     print("Every intent has answers")
-    special = {"greet", "face_greet"}
+    special = {"greet", "face_greet", "fun_awards"}
     for i in ALL_INTENTS:
         check(i, i in special or i in POOLS)
     for _, phrases in INTENTS:

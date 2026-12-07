@@ -1,0 +1,42 @@
+show_title: "Annual Department & Fun Awards 2026"
+presenter_name: "Host"
+cohost_name: "JetArm"
+cohost_intro: "Hello, everyone! I'm JetArm, your robotic co-host. I'm here to celebrate the people and teams who made this year special. Thank you for joining us!"
+cohost_intro_repeatcohost_intro_repeat: "I'm JetArm, your robotic co-host."
+
+awards:
+  - id: 1
+    category: "The Midnight Bug Hunter"
+    department: "Quality Assurance & Testing"
+    intro: "Our opening award of the evening honors someone who catches bugs that nobody else could see, and probably dreams in stack traces."
+    suspense_phrase: "And the bug-hunting champion is..."
+    winner: "Sarah Jenkins"
+    outro: "Congratulations Sarah! Please come forward to collect your trophy!"
+    intro_gesture: "LOOK_AUDIENCE"
+    suspense_gesture: "DRUMROLL_TAP"
+    reveal_gesture: "POINT_SCREEN"
+    outro_gesture: "CLAP_APPLAUSE"
+
+  - id: 2
+    category: "The Caffeine Powered Architect"
+    department: "Cloud & Infrastructure"
+    intro: "This next honor goes to the engineer who single-handedly converted over one thousand cups of coffee into five nines of production uptime."
+    suspense_phrase: "The trophy goes to..."
+    winner: "David Rodriguez"
+    outro: "Give it up for David! Thank you for keeping our servers breathing!"
+    intro_gesture: "EXPLAIN_GESTURE"
+    suspense_gesture: "DRUMROLL_TAP"
+    reveal_gesture: "POINT_SCREEN"
+    outro_gesture: "CLAP_APPLAUSE"
+
+  - id: 3
+    category: "Department of the Year"
+    department: "Cross-Functional"
+    intro: "And now for our pinnacle team recognition: the department that delivered beyond expectations, broke through every obstacle, and made this year unforgettable."
+    suspense_phrase: "And the Department of the Year is..."
+    winner: "AI Platform & Robotics Group"
+    outro: "Huge congratulations to the entire AI Platform and Robotics Group! Everyone please stand and applaud!"
+    intro_gesture: "LOOK_AUDIENCE"
+    suspense_gesture: "DRUMROLL_TAP"
+    reveal_gesture: "POINT_SCREEN"
+    outro_gesture: "GENTLE_BOW"
