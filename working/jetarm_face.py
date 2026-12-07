@@ -60,6 +60,10 @@ import numpy as np
 import jet_arm_buddy_new as jb
 import person_follow as pf
 
+# Use only the local HuggingFace cache: no network calls when Kokoro loads.
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
+
 log = logging.getLogger("show")
 
 # ----------------------------- configuration -----------------------------

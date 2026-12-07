@@ -114,8 +114,10 @@ else:
     MODEL_PATH = "/home/ubuntu/aqu2kor/vosk-model-small-en-us-0.15"
 MODEL_PATH = os.environ.get("JETARM_VOSK_MODEL", MODEL_PATH)
 SAMPLE_RATE = 16000
+mic_env = os.environ.get("JETARM_MIC_DEVICE", "")
+
 MIC_DEVICE = (
-    None if os.name == "nt" else 31
+    int(mic_env) if mic_env is not None and mic_env.isdigit() else 31
 )  # None = system default; or an index/name from `python3 -m sounddevice`
 
 # Servo bus topic (same as Hiwonder's bus_servo example)
