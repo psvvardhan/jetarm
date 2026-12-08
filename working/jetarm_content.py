@@ -5,23 +5,22 @@ Passed to jetarm_buddy_wake.py with --content (default: jetarm_content.py next t
 
 # Scripted host/co-host dialogue, heard in this order: (intent, host cue phrases, robot reply, gesture)
 SCRIPT = [
-    ("script_begin", ["annual day celebrations"], "Excuse me!", "wave"),
+    ("script_begin", ["year end celebrations"], "Excuse me!", "shake"),
     ("script_someone", ["trying to say something"], "Yes. Me!", "nod"),
-    ("script_who", ["who are you"], "I'm your co-host!", "wave"),
+    ("script_who", ["who are you"], "I am Jet, your co-host!", "wave"),
     ("script_hosted", ["hosted an event before"], "No.", "shake"),
-    ("script_neither", ["neither have i"], "Efficiency is my speciality!", "nod"),
+    ("script_neither", ["both learning today"], "Efficiency is my speciality!", "nod"),
     (
         "script_agenda",
-        ["first on the agenda"],
-        "First up, a beautiful classical dance performance by Sirisha!",
-        "wave",
+        ["the plan today"],
+        "Today's agenda is loaded! We have got fun games, some amazing dance performances by our colleagues, awards to celebrate our stars, and of course... a mouthwatering feast!",
+        "nod",
     ),
-    ("script_main_host", ["main host here"], "You are!", "nod"),
+    ("script_main_host", ["main host here"], "Of course, its me!", "nod"),
 ]
 SCRIPT_INTENTS = [(name, phrases) for name, phrases, _, _ in SCRIPT]
 
 INTENTS = [
-    ("sleep", ["jet arm sleep", "jet sleep", "go to sleep"]),
     (
         "introduce",
         [
@@ -31,11 +30,6 @@ INTENTS = [
         ],
     ),
     ("wake", ["hey jet arm", "hey jet", "wake up"]),
-    ("morning", ["good morning"]),
-    ("afternoon", ["good afternoon"]),
-    ("evening", ["good evening"]),
-    ("night", ["good night"]),
-    ("what_can_you_do", ["what can you do"]),
     ("robot", ["are you a robot"]),
     (
         "guests",
@@ -46,12 +40,10 @@ INTENTS = [
             "can you introduce the guests",
         ],
     ),
-    ("agenda", ["present todays agenda", "present the agenda", "what is the agenda"]),
     ("next_award", ["next award", "present next award"]),
     ("fun_awards", ["presenting fun awards", "present fun awards", "fun awards"]),
-    ("face_greet", ["hi jet arm", "hi jetarm"]),
+    ("face_greet", ["hi jet arm", "hi jetarm", "who am i", "who I am", "who they are", "who is this", "who we are"]),
     *SCRIPT_INTENTS,
-    ("hello", ["hello", "hi", "hey"]),
 ]
 
 POOLS = {
