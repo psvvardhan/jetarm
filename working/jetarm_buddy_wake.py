@@ -81,6 +81,7 @@ import importlib.util
 
 # | import collections
 import json
+from typing import Optional
 import logging
 import os
 import random
@@ -115,10 +116,8 @@ else:
 MODEL_PATH = os.environ.get("JETARM_VOSK_MODEL", MODEL_PATH)
 SAMPLE_RATE = 16000
 mic_env = os.environ.get("JETARM_MIC_DEVICE", "")
-
-MIC_DEVICE = (
-    int(mic_env) if mic_env is not None and mic_env.isdigit() else 31
-)  # None = system default; or an index/name from `python3 -m sounddevice`
+# Mic index override: JETARM_MIC_DEVICE=N. Leave unset to auto-detect.
+MIC_DEVICE = int(mic_env) if mic_env.isdigit() else None
 
 # Servo bus topic (same as Hiwonder's bus_servo example)
 SERVO_TOPIC = "/ros_robot_controller/bus_servo/set_position"
@@ -426,6 +425,59 @@ METER = LevelMeter()
 # ------------------------------- speech out -------------------------------
 
 
+def find_working_speaker_device():
+    """Output device from audio_player.py: sysdefault first (ALSA resamples for us),
+    then the default output, then any USB output, then any output."""
+    try:
+        import sounddevice as sd
+        devices = sd.query_devices()
+        for idx, d in enumerate(devices):
+            if d.get("max_output_channels", 0) > 0 and "sysdefault" in d.get("name", "").lower():
+                return idx
+        default_out = sd.default.device[1]
+        if default_out is not None and default_out >= 0:
+            if sd.query_devices(default_out).get("max_output_channels", 0) > 0:
+                return default_out
+        for idx, d in enumerate(devices):
+            if d.get("max_output_channels", 0) > 0 and "usb" in d.get("name", "").lower():
+                return idx
+        for idx, d in enumerate(devices):
+            if d.get("max_output_channels", 0) > 0:
+                return idx
+    except Exception:
+        pass
+    return None
+
+
+def speaker_device():
+    """SPEAKER_DEVICE if you set one, otherwise the auto-detected output."""
+    return find_working_speaker_device()
+
+
+def find_working_mic_device() -> Optional[object]:
+    """Finds preferred input microphone (prefers Hiwonder circular mic array XFM-DP, then sysdefault)."""
+    try:
+        import sounddevice as sd
+        devices = sd.query_devices()
+        # 1. Prefer Hiwonder circular mic array (XFM-DP-V0.0.18 / ring_mic)
+        for idx, d in enumerate(devices):
+            if d.get("max_input_channels", 0) > 0:
+                name = d.get("name", "").lower()
+                if "xfm" in name or "ring" in name:
+                    return idx
+        # 2. Next prefer sysdefault / default
+        for idx, d in enumerate(devices):
+            if d.get("max_input_channels", 0) > 0 and "sysdefault" in d.get("name", "").lower():
+                return idx
+        def_in = sd.default.device[0]
+        if def_in is not None and def_in >= 0:
+            if sd.query_devices(def_in).get("max_input_channels", 0) > 0:
+                return def_in
+    except Exception:
+        pass
+    return None
+
+
 class Voice:
     """Text to speech. Engine is "kokoro" or "espeak".
 
@@ -438,6 +490,7 @@ class Voice:
     def __init__(self, engine=TTS_ENGINE):
         self.engine = engine
         self.exe = shutil.which("espeak-ng") or shutil.which("espeak")
+        log.info("Speaker output device: %s", speaker_device())
         self.kokoro = None
         self.cache = {}  # text -> float32 audio
         self.fail_count = 0
@@ -491,7 +544,7 @@ class Voice:
             audio = self._synth(text)
             if len(self.cache) < self.MAX_CACHE:
                 self.cache[text] = audio
-        sd.play(audio, samplerate=KOKORO_RATE, device=SPEAKER_DEVICE)
+        sd.play(audio, samplerate=KOKORO_RATE, device=speaker_device())
         sd.wait()  # block until finished
 
     def prewarm(self, texts):
@@ -519,6 +572,20 @@ class Voice:
             spoken = spoken.replace(k, v)
         if not self.exe:
             self._stop_evt.wait(min(4.0, len(text) / 15))
+            return
+        if shutil.which("aplay"):
+            # espeak-ng writes WAV to stdout; aplay plays it on sysdefault (audio_player.py)
+            espeak = subprocess.Popen(
+                [self.exe, "-v", TTS_VOICE, "-s", str(TTS_SPEED), "-p", str(TTS_PITCH),
+                 "-a", str(TTS_VOLUME), "--stdout", spoken],
+                stdout=subprocess.PIPE,
+            )
+            self._proc = espeak
+            player = subprocess.Popen(["aplay", "-q", "-D", "sysdefault"], stdin=espeak.stdout)
+            espeak.stdout.close()
+            player.wait()
+            espeak.wait()
+            self._proc = None
             return
         self._proc = subprocess.Popen(
             [
@@ -1450,10 +1517,12 @@ def listen_loop(on_intent, blocked, reset_needed, stop):
         if not blocked():  # ignore our own voice and servo noise
             audio_q.put(raw)
 
+    mic = find_working_mic_device()
+    log.info("Mic device: %s", mic)
     with sd.RawInputStream(
         samplerate=SAMPLE_RATE,
         blocksize=2000,
-        device=MIC_DEVICE,
+        device=mic,
         dtype="int16",
         channels=1,
         callback=on_audio,
