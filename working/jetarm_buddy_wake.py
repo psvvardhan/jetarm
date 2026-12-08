@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 JetArm Buddy - GREETER edition: wake word, greetings, wrong-greeting correction.
 
@@ -1055,7 +1055,9 @@ class Buddy:
         self.reset_needed = threading.Event()  # tells the mic loop to flush its buffers
         self.mute_until = 0.0
         self.mic_muted = False  # set by the x key: the mic is ignored
-        self.awards_queue = None  # None = no show running; else awards not yet presented
+        self.awards_queue = (
+            None  # None = no show running; else awards not yet presented
+        )
 
     # |         self.answering = threading.Event()     # set while a game waits for the player's answer
     # |         self.answer_q = queue.Queue()          # moves heard by the mic or typed on the keyboard
@@ -1226,11 +1228,15 @@ class Buddy:
     def _next_award(self):
         """'next award': present the next award from the running show."""
         if self.awards_queue is None:
-            self._speak_and_do("There is no show running. Say presenting fun awards to start.")
+            self._speak_and_do(
+                "There is no show running. Say presenting fun awards to start."
+            )
             return
         if not self.awards_queue:
             self.awards_queue = None
-            self._speak_and_do("That was the last award. Thank you all for coming!", "wave")
+            self._speak_and_do(
+                "That was the last award. Thank you all for coming!", "wave"
+            )
             return
         award = self.awards_queue.pop(0)
         self._speak_and_do(f"Our award is for {award['category']}.")
@@ -1504,9 +1510,9 @@ KEYMAP = {
     "i": "introduce",
     "c": "guests",
     "p": "agenda",
+    "f": "face_greet",
     # |     "j": "joke", "y": "how_are_you", "n": "name", "t": "thanks", "b": "bye",
-    # |     "c": "who_made_you", "o": "how_old", "d": "time", "f": "compliment",
-    # |     "l": "laugh", "p": "applause", "k": "simon", "x": "crowd",
+    # |     "c": "who_made_you", "o": "how_old", "d": "time",    # |     "l": "laugh", "p": "applause", "k": "simon", "x": "crowd",
 }
 # While Simon Says waits for your answer these keys are moves (or say the words)
 # | GAME_KEYS = {"a": "left", "d": "right", "w": "up", "s": "down",
@@ -1517,6 +1523,7 @@ HELP = (
     "  h hello | m morning | a afternoon | e evening | z night | g greet by clock\n"
     "  w what can you do | r are you a robot | i introduce yourself\n"
     "  c introduce guests | p today's agenda\n"
+    "  f face greet (= hi jet arm)\n"
     "  x mic mute/unmute | v speaker mute/unmute\n"
     "  (while asleep only u works)\n"
     "  ? help | q quit"
