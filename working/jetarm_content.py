@@ -1,7 +1,24 @@
-﻿"""JetArm Buddy content: what the mic listens for and what the robot says.
+"""JetArm Buddy content: what the mic listens for and what the robot says.
 
 Passed to jetarm_buddy_wake.py with --content (default: jetarm_content.py next to it).
 """
+
+# Scripted host/co-host dialogue, heard in this order: (intent, host cue phrases, robot reply, gesture)
+SCRIPT = [
+    ("script_begin", ["annual day celebrations"], "Excuse me!", "wave"),
+    ("script_someone", ["trying to say something"], "Yes. Me!", "nod"),
+    ("script_who", ["who are you"], "I'm your co-host!", "wave"),
+    ("script_hosted", ["hosted an event before"], "No.", "shake"),
+    ("script_neither", ["neither have i"], "Efficiency is my speciality!", "nod"),
+    (
+        "script_agenda",
+        ["first on the agenda"],
+        "First up, a beautiful classical dance performance by Sirisha!",
+        "wave",
+    ),
+    ("script_main_host", ["main host here"], "You are!", "nod"),
+]
+SCRIPT_INTENTS = [(name, phrases) for name, phrases, _, _ in SCRIPT]
 
 INTENTS = [
     ("sleep", ["jet arm sleep", "jet sleep", "go to sleep"]),
@@ -33,6 +50,7 @@ INTENTS = [
     ("next_award", ["next award", "present next award"]),
     ("fun_awards", ["presenting fun awards", "present fun awards", "fun awards"]),
     ("face_greet", ["hi jet arm", "hi jetarm"]),
+    *SCRIPT_INTENTS,
     ("hello", ["hello", "hi", "hey"]),
 ]
 
