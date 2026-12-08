@@ -250,6 +250,8 @@ log = logging.getLogger("buddy")
 # ===== [OFF] all the other intents (how old, name, who made you, time, sing, play a game, noise meter, compliment, joke, thanks, bye) - kept for later (remove the leading '#| ' to switch it on) =====
 INTENTS = []  # filled from the content file by load_content()
 GRAMMAR = []
+SCRIPT = []  # scripted host cues: (intent, phrases, robot reply, gesture)
+SCRIPT_CUES = set()
 DEFAULT_CONTENT = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "jetarm_content.py"
 )
@@ -257,7 +259,7 @@ DEFAULT_CONTENT = os.path.join(
 
 def load_content(path):
     """Load INTENTS and POOLS from a content file and rebuild GRAMMAR."""
-    global INTENTS, POOLS, GRAMMAR
+    global INTENTS, POOLS, GRAMMAR, SCRIPT, SCRIPT_CUES
     spec = importlib.util.spec_from_file_location("jetarm_content", path)
     if spec is None:
         raise SystemExit(f"Cannot load content file: {path}")
@@ -266,6 +268,10 @@ def load_content(path):
     INTENTS = module.INTENTS
     POOLS = module.POOLS
     GRAMMAR = [p for _, phrases in INTENTS for p in phrases] + ["[unk]"]
+    SCRIPT = getattr(module, "SCRIPT", [])
+    SCRIPT_CUES = {s[0] for s in SCRIPT}
+    i = ALL_INTENTS.index("sleep")
+    ALL_INTENTS[i:i] = [s[0] for s in SCRIPT]
 
 
 # | INTENTS = [
@@ -430,16 +436,23 @@ def find_working_speaker_device():
     then the default output, then any USB output, then any output."""
     try:
         import sounddevice as sd
+
         devices = sd.query_devices()
         for idx, d in enumerate(devices):
-            if d.get("max_output_channels", 0) > 0 and "sysdefault" in d.get("name", "").lower():
+            if (
+                d.get("max_output_channels", 0) > 0
+                and "sysdefault" in d.get("name", "").lower()
+            ):
                 return idx
         default_out = sd.default.device[1]
         if default_out is not None and default_out >= 0:
             if sd.query_devices(default_out).get("max_output_channels", 0) > 0:
                 return default_out
         for idx, d in enumerate(devices):
-            if d.get("max_output_channels", 0) > 0 and "usb" in d.get("name", "").lower():
+            if (
+                d.get("max_output_channels", 0) > 0
+                and "usb" in d.get("name", "").lower()
+            ):
                 return idx
         for idx, d in enumerate(devices):
             if d.get("max_output_channels", 0) > 0:
@@ -458,6 +471,7 @@ def find_working_mic_device() -> Optional[object]:
     """Finds preferred input microphone (prefers Hiwonder circular mic array XFM-DP, then sysdefault)."""
     try:
         import sounddevice as sd
+
         devices = sd.query_devices()
         # 1. Prefer Hiwonder circular mic array (XFM-DP-V0.0.18 / ring_mic)
         for idx, d in enumerate(devices):
@@ -467,7 +481,10 @@ def find_working_mic_device() -> Optional[object]:
                     return idx
         # 2. Next prefer sysdefault / default
         for idx, d in enumerate(devices):
-            if d.get("max_input_channels", 0) > 0 and "sysdefault" in d.get("name", "").lower():
+            if (
+                d.get("max_input_channels", 0) > 0
+                and "sysdefault" in d.get("name", "").lower()
+            ):
                 return idx
         def_in = sd.default.device[0]
         if def_in is not None and def_in >= 0:
@@ -576,12 +593,25 @@ class Voice:
         if shutil.which("aplay"):
             # espeak-ng writes WAV to stdout; aplay plays it on sysdefault (audio_player.py)
             espeak = subprocess.Popen(
-                [self.exe, "-v", TTS_VOICE, "-s", str(TTS_SPEED), "-p", str(TTS_PITCH),
-                 "-a", str(TTS_VOLUME), "--stdout", spoken],
+                [
+                    self.exe,
+                    "-v",
+                    TTS_VOICE,
+                    "-s",
+                    str(TTS_SPEED),
+                    "-p",
+                    str(TTS_PITCH),
+                    "-a",
+                    str(TTS_VOLUME),
+                    "--stdout",
+                    spoken,
+                ],
                 stdout=subprocess.PIPE,
             )
             self._proc = espeak
-            player = subprocess.Popen(["aplay", "-q", "-D", "sysdefault"], stdin=espeak.stdout)
+            player = subprocess.Popen(
+                ["aplay", "-q", "-D", "sysdefault"], stdin=espeak.stdout
+            )
             espeak.stdout.close()
             player.wait()
             espeak.wait()
@@ -1126,6 +1156,7 @@ class Buddy:
         self.awards_queue = (
             None  # None = no show running; else awards not yet presented
         )
+        self.script_next = 0  # index of the next scripted host cue
 
     # |         self.answering = threading.Event()     # set while a game waits for the player's answer
     # |         self.answer_q = queue.Queue()          # moves heard by the mic or typed on the keyboard
@@ -1178,6 +1209,8 @@ class Buddy:
                 self._speak_and_do(self.pick(intent), "wave")
             elif intent == "face_greet":
                 self._face_greet()
+            elif intent in SCRIPT_CUES:
+                self._script_cue(intent)
             elif intent == "fun_awards":
                 self._present_awards()
             elif intent == "next_award":
@@ -1208,6 +1241,19 @@ class Buddy:
             self.busy.clear()
             self.reset_needed.set()
             self.lock.release()
+
+    def _script_cue(self, intent):
+        """Scripted host cue: answer in order. A later cue skips any missed earlier ones."""
+        names = [s[0] for s in SCRIPT]
+        k = names.index(intent)
+        if k < self.script_next:
+            log.info("Script: '%s' already done - ignoring", intent)
+            return
+        if k > self.script_next:
+            log.info("Script: skipping missed cues %s", names[self.script_next : k])
+        self.script_next = k + 1
+        _, _, reply, gesture = SCRIPT[k]
+        self._speak_and_do(reply, gesture)
 
     # ---- building blocks ----
     def _gesture(self, name):
@@ -1717,6 +1763,13 @@ def run_self_check():
         "present fun awards": "fun_awards",
         "next award": "next_award",
         "present next award": "next_award",
+        "annual day celebrations": "script_begin",
+        "trying to say something": "script_someone",
+        "who are you": "script_who",
+        "hosted an event before": "script_hosted",
+        "neither have i": "script_neither",
+        "first on the agenda": "script_agenda",
+        "main host here": "script_main_host",
         "tell me a joke": None,
         "sing a song": None,
         "make some noise": None,  # switched off
@@ -1743,7 +1796,7 @@ def run_self_check():
         check(f"{hour:02d}:00", period_for(hour) == expected, f"-> {period_for(hour)}")
 
     print("Every intent has answers")
-    special = {"greet", "face_greet", "fun_awards", "next_award"}
+    special = {"greet", "face_greet", "fun_awards", "next_award"} | SCRIPT_CUES
     for i in ALL_INTENTS:
         check(i, i in special or i in POOLS)
     for _, phrases in INTENTS:
