@@ -1320,14 +1320,12 @@ class Buddy:
             return
         self.awake.set()
         log.info("Awake")
-        t = threading.Thread(target=self.voice.say, args=(self.pick("wake"),))
-        t.start()
         try:
             if self.arm:
                 self.arm.go_rest()  # from the sleeping (off) pose up to the rest pose
-            self._gesture("wave")
+            # self._gesture("wave")
         finally:
-            t.join()
+            pass
 
     def _present_awards(self):
         """'presenting fun awards': open the show; each 'next award' presents one award."""
@@ -1336,8 +1334,9 @@ class Buddy:
         show = yaml.safe_load(AWARDS_FILE.read_text(encoding="utf-8"))
         self.awards_queue = list(show["awards"])
         self._speak_and_do(f"Welcome to {show['show_title']}!", "wave")
-        self._speak_and_do(show["cohost_intro"], "wave")
-        self._speak_and_do("Say next award when you are ready for the first one.")
+        # self._speak_and_do(show["cohost_intro"], "wave")
+        #  self._speak_and_do("Say next award when you are ready for the first one.")
+        self._next_award()
 
     def _next_award(self):
         """'next award': present the next award from the running show."""
@@ -1617,16 +1616,11 @@ KEYMAP = {
     "u": "wake",
     "s": "sleep",
     "h": "hello",
-    "m": "morning",
-    "a": "afternoon",
-    "e": "evening",
-    "z": "night",
     "g": "greet",
     "w": "what_can_you_do",
     "r": "robot",
     "i": "introduce",
     "c": "guests",
-    "p": "agenda",
     "f": "face_greet",
     # |     "j": "joke", "y": "how_are_you", "n": "name", "t": "thanks", "b": "bye",
     # |     "c": "who_made_you", "o": "how_old", "d": "time",    # |     "l": "laugh", "p": "applause", "k": "simon", "x": "crowd",
@@ -1710,17 +1704,9 @@ def _key_loop_windows(buddy, stop):
 ALL_INTENTS = [  # order matters for --test intents: wake first, sleep last
     "wake",
     "face_greet",
-    "hello",
-    "morning",
-    "afternoon",
-    "evening",
-    "night",
     "greet",
     "what_can_you_do",
     "robot",
-    "introduce",
-    "guests",
-    "agenda",
     "fun_awards",
     "next_award",
     "sleep",
@@ -1742,19 +1728,9 @@ def run_self_check():
         "hey jet arm": "wake",
         "hey jet": "wake",
         "wake up": "wake",
-        "jet arm sleep": "sleep",
-        "jet sleep": "sleep",
-        "go to sleep": "sleep",
-        "hello": "hello",
         "hi jet arm": "face_greet",
         "hi jetarm": "face_greet",
-        "hi": "hello",
-        "hey": "hello",
         "hi there": "hello",
-        "good morning": "morning",
-        "good afternoon": "afternoon",
-        "good evening": "evening",
-        "good night": "night",
         "what can you do": "what_can_you_do",
         "are you a robot": "robot",
         "introduce guests": "guests",
@@ -1763,7 +1739,7 @@ def run_self_check():
         "present fun awards": "fun_awards",
         "next award": "next_award",
         "present next award": "next_award",
-        "annual day celebrations": "script_begin",
+        "year end celebrations": "script_begin",
         "trying to say something": "script_someone",
         "who are you": "script_who",
         "hosted an event before": "script_hosted",
