@@ -397,29 +397,30 @@ class Picker:
         return item
 
 
-# ===== [OFF] mic loudness meter (for the crowd meter) - kept for later (remove the leading '#| ' to switch it on) =====
 # ------------------------------- mic loudness -------------------------------
 
-# | class LevelMeter:
-# |     """Running loudness of the microphone in dBFS (about -90 = silent, 0 = maximum).
-# |     Updated by the mic loop all the time, even while the buddy is busy."""
 
-# |     def __init__(self):
-# |         self.level = -90.0
-# |         self.ready = False
+class LevelMeter:
+    """Running loudness of the microphone in dBFS (about -90 = silent, 0 = maximum).
+    Updated by the mic loop all the time, even while the buddy is busy."""
 
-# |     def update(self, samples):
-# |         import numpy as np
-# |         if len(samples) == 0:
-# |             return
-# |         x = samples.astype("float32") / 32768.0
-# |         rms = float(np.sqrt(np.mean(x * x)))
-# |         db = float(20.0 * np.log10(rms + 1e-9))
-# |         self.level = db if not self.ready else 0.5 * self.level + 0.5 * db
-# |         self.ready = True
+    def __init__(self):
+        self.level = -90.0
+        self.ready = False
+
+    def update(self, samples):
+        import numpy as np
+
+        if len(samples) == 0:
+            return
+        x = samples.astype("float32") / 32768.0
+        rms = float(np.sqrt(np.mean(x * x)))
+        db = float(20.0 * np.log10(rms + 1e-9))
+        self.level = db if not self.ready else 0.5 * self.level + 0.5 * db
+        self.ready = True
 
 
-# | METER = LevelMeter()
+METER = LevelMeter()
 
 
 # ------------------------------- speech out -------------------------------
@@ -1435,7 +1436,7 @@ def listen_loop(on_intent, blocked, reset_needed, stop):
     """Offline Vosk, restricted to the small grammar above so short words are reliable."""
     import sounddevice as sd
 
-    # |     import numpy as np
+    import numpy as np
     from vosk import KaldiRecognizer, Model, SetLogLevel
 
     SetLogLevel(-1)
@@ -1444,9 +1445,10 @@ def listen_loop(on_intent, blocked, reset_needed, stop):
     audio_q = queue.Queue()
 
     def on_audio(indata, frames, time_info, status):
-        # (the loudness meter for the crowd noise game is switched off - see [OFF] blocks)
+        raw = bytes(indata)
+        METER.update(np.frombuffer(raw, dtype=np.int16))
         if not blocked():  # ignore our own voice and servo noise
-            audio_q.put(bytes(indata))
+            audio_q.put(raw)
 
     with sd.RawInputStream(
         samplerate=SAMPLE_RATE,
@@ -1799,6 +1801,13 @@ def run_self_check():
     print("ALL GOOD" if not fails else f"{fails} CHECK(S) FAILED")
 
 
+def log_mic_level(stop):
+    while not stop.is_set():
+        time.sleep(0.5)
+        if METER.ready:
+            log.info("Mic level %.1f dBFS", METER.level)
+
+
 def run_test(name, dry_run, backend, tts, no_arm=False):
     if name == "match":
         run_self_check()
@@ -1813,6 +1822,7 @@ def run_test(name, dry_run, backend, tts, no_arm=False):
 
     if name == "mic":
         stop = threading.Event()
+        threading.Thread(target=log_mic_level, args=(stop,), daemon=True).start()
         try:
             listen_loop(
                 lambda i: log.info("INTENT -> %s", i),
