@@ -16,7 +16,7 @@ SCRIPT = [
         "Today's agenda is loaded! We have got fun games, some amazing dance performances by our colleagues, awards to celebrate our stars, and of course... a mouthwatering feast!",
         "nod",
     ),
-    ("script_main_host", ["main host here"], "Of course, its me!", "nod"),
+    ("script_main_host", ["main host here"], "Of course, its... me!", "nod"),
 ]
 SCRIPT_INTENTS = [(name, phrases) for name, phrases, _, _ in SCRIPT]
 
@@ -29,22 +29,31 @@ INTENTS = [
             "jet arm introduce yourself",
         ],
     ),
-    ("wake", ["hey jet arm", "hey jet", "wake up"]),
-    ("robot", ["are you a robot"]),
-    (
-        "guests",
-        [
-            "introduce guests",
-            "introduce our guests",
-            "jet arm introduce guests",
-            "can you introduce the guests",
-        ],
-    ),
+    ("wake", ["hey jet arm", "wake up"]),
     ("next_award", ["next award", "present next award"]),
     ("fun_awards", ["presenting fun awards", "present fun awards", "fun awards"]),
-    ("face_greet", ["hi jet arm", "hi jetarm", "who am i", "who I am", "who they are", "who is this", "who we are"]),
+    (
+        "face_greet",
+        [
+            "hi jet arm",
+            "hi jetarm",
+            "who am I",
+            "who I am",
+            "who they are",
+            "who we are",
+            "who are they",
+        ],
+    ),
+    ("tambola_start", ["start the game"]),
+    ("tambola_next", ["next number please"]),
+    ("tambola_pause", ["pause the game"]),
+    ("tambola_resume", ["resume the game"]),
+    ("script_restart", ["restart the script"]),
     *SCRIPT_INTENTS,
 ]
+
+# Everyday words: heard so the grammar has somewhere to go, mapped to no intent
+NOISE = ["hey", "okay", "yes", "no", "thank you", "thanks", "hello", "sure", "alright", "restart the game"]
 
 POOLS = {
     # ---- greetings: Carpe Diem 2026 messages in small chunks, a different chunk each time ----
@@ -57,31 +66,22 @@ POOLS = {
         "Hello! Great to see you at Carpe Diem 2026. Say hey JetArm if you want to chat!",
         "Hi! Welcome to Carpe Diem 2026. Ready to have some fun with me?",
     ],
-    "morning": [
-        "Good morning, everyone! I am JetArm, and I am excited to be part of Carpe Diem 2026!",
-        "Good morning! Welcome to Carpe Diem 2026. Ready to experiment with me? Let us seize the day together!",
-        "Good morning! I am your robotic co-host, ready to make Carpe Diem 2026 a memorable day.",
-        "Good morning! Bring your ideas and your energy. I will bring the robotic power!",
+    # ---- tambola (housie) lines; the number calls are built from TAMBOLA_LINGO ----
+    "tambola_start": ["Let the tambola begin! Here comes the first number."],
+    "tambola_over": ["The game is over."],
+    "tambola_already": ["The tambola is already running."],
+    "tambola_not_started": ["The tambola has not started. Say start tambola first."],
+    "tambola_on_break": ["We are on a break. Say resume when we continue the tambola."],
+    "tambola_not_on_break": ["We are not on a break. Say next number to carry on."],
+    "tambola_break": [
+        "Pause! Event time. Please enjoy the event. Say resume when we continue the tambola."
     ],
-    "afternoon": [
-        "Good afternoon, everyone! I am JetArm, and I am glad to be part of Carpe Diem 2026!",
-        "Good afternoon! Welcome to Carpe Diem 2026. Ready to experiment with me? Let us seize the day together!",
-        "Good afternoon! I am your robotic co-host, here to make Carpe Diem 2026 a fun day for everyone.",
-        "Good afternoon! Bring your ideas and your energy. I will bring the robotic power!",
+    "tambola_paused": ["Pause for the event. Say resume when you are ready."],
+    "tambola_resumed": ["Welcome back! Let us continue the tambola."],
+    "tambola_finished": [
+        "All ninety numbers are called. Congratulations to the winner! Let us all clap for you!"
     ],
-    "evening": [
-        "Good evening, everyone! I am JetArm, and I am happy to join you at Carpe Diem 2026!",
-        "Good evening! Thank you for joining Carpe Diem 2026. Ready to experiment with me? Let us seize the day!",
-        "Good evening! I am your robotic co-host, and I hope Carpe Diem 2026 has been a great day for you.",
-        "Good evening! Bring your ideas and your energy. I will bring the robotic power!",
-    ],
-    "night": [
-        "Good night, everyone! It is late, but JetArm is still here for Carpe Diem 2026!",
-        "Good night! Thank you for staying with Carpe Diem 2026. Ready to experiment with me?",
-        "Good night! I am your robotic co-host, and I hope you enjoyed seizing the day with us.",
-        "Good night! Bring your ideas and your energy tomorrow. I will bring the robotic power!",
-    ],
-    # ---- wake word / sleep command ----
+    # ---- wake word ----
     "wake": [
         "I am awake! Hello, everyone! I am JetArm, your robotic co-host for Carpe Diem 2026!",
         "JetArm is online! Welcome to Carpe Diem 2026. Ready to experiment with me?",
@@ -92,25 +92,11 @@ POOLS = {
         "Yes, I am here! What shall we explore?",
         "Right here, ready for your command!",
     ],
-    "sleep": [
-        "Okay everyone, it is time for me to rest. Wake me any time by saying hey JetArm. See you at Carpe Diem 2026!",
-        "Powering down to save my battery. Say hey JetArm when you need me. Keep seizing the day!",
-        "Going to sleep now. Thank you for visiting Carpe Diem 2026. Say hey JetArm to wake me up.",
-    ],
     # ---- co-host introduction (Carpe Diem 2026) ----
     "introduce": [
         "Hello everyone! I am JetArm, a robot arm from Hiwonder, and I am your co-host for Carpe Diem 2026. Let us seize the day together!",
         "Hi! My name is JetArm. I can wave, nod, and talk with you, and I am here to make Carpe Diem 2026 a memorable day. Carpe diem, everyone!",
         "Greetings, Carpe Diem 2026! I am JetArm, your robotic co-host. Let us seize the day, build something new, and have fun together!",
-    ],
-    # ---- guests and agenda (placeholder text: replace with the real names and schedule) ----
-    "guests": [
-        "Please give a warm welcome to our guests at Carpe Diem 2026! Thank you for sharing your time and ideas with us.",
-        "Today we have some very special guests joining Carpe Diem 2026. Let us seize the day and learn from them!",
-    ],
-    "agenda": [
-        "Here is today's agenda for Carpe Diem 2026. Check the schedule board for the times and the rooms.",
-        "Today at Carpe Diem 2026 we have talks, demos, and hands-on sessions. Ask a staff member for the full schedule.",
     ],
     # ---- hi jet arm: face greeting (names from the face memory; 'guys' for the others) ----
     "face_known": [
@@ -180,22 +166,6 @@ POOLS = {
     # |         "Bye bye! Do not be a stranger. Come back and say hi.",
     # |         "Goodbye! I will keep waving until you are out of sight.",
     # |     ],
-    "what_can_you_do": [
-        "I can greet you, wave, nod, and shake my head. I can even correct you if you say the wrong greeting for the time of day. Go on, try it!",
-        "Say hey JetArm to wake me up, and JetArm sleep to send me to bed. I am a very low maintenance member of the Carpe Diem 2026 team.",
-        "I am a Hiwonder JetArm, running on a Jetson Orin Nano, here to show Carpe Diem 2026 what a robotic arm with a little AI can do.",
-        "Ask me if I am a robot. I promise to be completely honest. Eventually.",
-        # |         "I can wave, nod, shake my head, tell jokes, sing, and tell the time. I cannot do your homework though. I checked.",
-        "Fun fact: I move using servo motors, small motors that know exactly how far to turn. I can wave all day without getting tired. Unlike you after a long day.",
-        # |         "I can listen, talk, and dance a little. My dance moves are limited to one joint at a time. Very retro.",
-        "I think with a Jetson Orin Nano, a tiny computer made for artificial intelligence. It is small, but so is my ego.",
-        # |         "I can tell jokes, sing songs, and answer questions. I cannot make coffee, but I am working on my attitude.",
-        "Fact: I can hear you without the internet. My ears work offline, so no wifi drama today.",
-        "I greet people all day long. Basically I am a very polite door that does not open.",
-        # |         "I can tell you the time, the date, and when you said the wrong greeting. I will correct you. Nicely. Mostly.",
-        # |         "Ask me for a joke, a song, or the time. I also accept compliments. Those are my favourite.",
-        "Fact: robot arms like me are used in factories to pick, place, and assemble things. Today, my job is to pick up your mood.",
-    ],
     # ===== [OFF] who made you / how old are you answers - kept for later (remove the leading '#| ' to switch it on) =====
     # |     "who_made_you": [
     # |         "Hiwonder built my body, and the people at this stall taught me to talk. So basically I have a lot of parents, and no pocket money.",
@@ -217,32 +187,6 @@ POOLS = {
     # |         "Old enough to know better, young enough to ignore it.",
     # |         "My age is a secret. Robots also do not like that question. Just kidding, I have no feelings about it.",
     # |     ],
-    "robot": [
-        (
-            "No, I am not a robot!",
-            "Haha, just kidding! Yes, I am a robot. Not a human like you.",
-        ),
-        (
-            "Robot? Me? Never! I am totally human.",
-            "Okay okay, you caught me. I am a robot, and proud of it. You are the human here.",
-        ),
-        (
-            "Absolutely not. I am just a very tall person.",
-            "Fine, the truth. I am a robot. Beep boop. You are the human, and a very nice one.",
-        ),
-        (
-            "No no no, I am not a robot.",
-            "Yes, it is a fact. I am a robot, made of metal and code, not a human like you.",
-        ),
-        (
-            "Me, a robot? No way!",
-            "Okay, I admit it. Yes, I am a robot. And you, my friend, are a human. Humans are cool too.",
-        ),
-        (
-            "I am not a robot. I am a toaster with ambition.",
-            "Alright, fine. I am a robot. No bread involved.",
-        ),
-    ],
     # ===== [OFF] compliment, singing, Simon Says, crowd meter and time answers - kept for later (remove the leading '#| ' to switch it on) =====
     # |     "compliment": [
     # |         "Aww, thank you! My cooling fan is blushing.",
@@ -328,4 +272,98 @@ POOLS = {
         "Time travel detected! It is not {said}, it is {actual}.",
         "Good try, but it is not {said}. It is {actual}. I do not make the rules, I just read the clock.",
     ],
+}
+
+# tambola: the call for each number is "Number <n>. <lingo>."
+TAMBOLA_LINGO = {
+    1: "Kelly's Eye",
+    2: "One Little Duck",
+    3: "Cup of Tea",
+    4: "Knock at the Door",
+    5: "Man Alive",
+    6: "Tom Mix",
+    7: "Lucky Seven",
+    8: "Garden Gate",
+    9: "Doctor's Orders",
+    10: "Prime Minister's Den",
+    11: "Two Beautiful Legs",
+    12: "One Dozen",
+    13: "Unlucky for Some",
+    14: "Valentine's Day",
+    15: "Young and Keen",
+    16: "Sweet Sixteen",
+    17: "Dancing Queen",
+    18: "Coming of Age",
+    19: "Goodbye Teens",
+    20: "One Score",
+    21: "Royal Salute",
+    22: "Two Little Ducks",
+    23: "Thee and Me",
+    24: "Two Dozen",
+    25: "Duck and Dive",
+    26: "Republic Day",
+    27: "Gateway to Heaven",
+    28: "In a State",
+    29: "Rise and Shine",
+    30: "Giggly Gertie",
+    31: "Get Up and Run",
+    32: "Buckle My Shoe",
+    33: "All the Threes",
+    34: "Ask for More",
+    35: "Jump and Jive",
+    36: "Three Dozen",
+    37: "More than Eleven",
+    38: "Christmas Cake",
+    39: "Steps",
+    40: "Life Begins at 40",
+    41: "Time for Fun",
+    42: "Winnie the Pooh",
+    43: "Down on Your Knees",
+    44: "Droopy Drawers",
+    45: "Halfway There",
+    46: "Up to Tricks",
+    47: "Four and Seven",
+    48: "Four Dozen",
+    49: "PC",
+    50: "Half a Century",
+    51: "Tweak of the Thumb",
+    52: "Danny La Rue",
+    53: "Stuck in the Tree",
+    54: "Clean the Floor",
+    55: "Snakes Alive",
+    56: "Was the Pie Worth It?",
+    57: "Heinz Varieties",
+    58: "Make Them Wait",
+    59: "Brighton Line",
+    60: "Five Dozen",
+    61: "Baker's Bun",
+    62: "Turn the Screw",
+    63: "Tickle Me",
+    64: "Red Raw",
+    65: "Old Age Pension",
+    66: "Clickety Click",
+    67: "Made in Heaven",
+    68: "Saving Grace",
+    69: "Either Way Up",
+    70: "Three Score and Ten",
+    71: "Bang on the Drum",
+    72: "Six Dozen",
+    73: "Queen Bee",
+    74: "Hit the Floor",
+    75: "Diamond Jubilee",
+    76: "Trombones",
+    77: "Sunset Strip",
+    78: "Heaven's Gate",
+    79: "One More Time",
+    80: "Eight and Blank",
+    81: "Stop and Run",
+    82: "Straight On Through",
+    83: "Time for Tea",
+    84: "Seven Dozen",
+    85: "Staying Alive",
+    86: "Between the Sticks",
+    87: "Torquay in Devon",
+    88: "Two Dancing Penguins",
+    89: "Nearly There",
+    90: "Top of the Shop",
 }
