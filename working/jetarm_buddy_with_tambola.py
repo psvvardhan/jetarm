@@ -1,79 +1,77 @@
 #!/usr/bin/env python3
 """
-JetArm Buddy - GREETER edition: wake word, greetings, wrong-greeting correction.
+JetArm Buddy - Carpe Diem 2026 event host: wake word, face greeting, awards, scripted host cues, tambola.
 
-Hardware: Hiwonder JetArm (ROS2 image) on Jetson Orin Nano, USB mic + speaker.
+Hardware: Hiwonder JetArm (ROS2 image) on Jetson Orin Nano, USB mic + speaker, camera for the face greeting.
 
 WHAT IS SWITCHED ON
-    hey jet arm ........ wakes the robot. It starts ASLEEP. (keyboard backup: u)
-    jet arm sleep ...... waves goodbye, sinks to its off pose and sleeps. (keyboard backup: s)
+    hey jet arm / wake up ... wakes the robot. It starts ASLEEP (START_AWAKE). Keyboard: u
         While asleep ONLY the wake word works. After waking, everything below works.
-    hi jet arm ......... arm sweeps left to right, up to 10 photos, greets people by name (the others: guys)
-    hi / hello / hey ... waves and welcomes you to Carpe Diem 2026
-    good morning / good afternoon / good evening / good night
-                         waves and greets. Say the WRONG greeting for the time of day (for example
-                         "good morning" at 3 pm) and it shakes its head, corrects you, then greets
-                         you properly.
-    what can you do .... a funny answer or a fact, different every time
-    are you a robot .... shakes "no", then nods "yes, I am a robot"
-  The greetings carry Carpe Diem 2026 messages in small chunks - a different chunk each time.
-    tambola (housie) ... say: welcome / start tombola / next number / previous number / repeat number /
-                         pause / resume / clap / we have a winner / stop tombola (keys 1-9, 0, -).
-                         Uses the greeter's own voice, mic, speaker and arm. Add --screen to serve the
-                         big-screen page jet_arm_tambola_1.html on port 8000.
+    hi jet arm .............. arm sweeps left to right, takes up to 10 photos, greets people by name (others: guys)
+    introduce yourself ...... arm waves and introduces JetArm
+    presenting fun awards ... reads the awards in awards_show.yaml, with arm gestures
+    next award .............. the next award in the list
+    script cues ............. scripted host lines from SCRIPT in jetarm_content.py
+    restart the script ...... back to the first script cue (key r)
+    tambola (housie) ........ start the game / next number please / pause the game / resume the game
+        The number board is a web page on port TAMBOLA_PORT (default 8000): http://<robot-ip>:8000
+        Every number called is saved to tambola_picks.txt (cleared when a new game starts).
 
-WHAT IS SWITCHED OFF (kept in this file as comments that start with "#| ")
-    jokes, sound effects, time and date, singing, compliments, how are you, name, thanks, goodbye,
-    who made you, how old are you, crowd noise meter, Simon Says.
+WHAT IS SWITCHED OFF (kept in this file as comments that start with "#| " and tagged [OFF])
+    jokes, sound effects, singing, crowd noise meter, Simon Says, compliments, time and date,
+    name, thanks, goodbye, who made you, how old are you.
   To switch one on again: search the file for "[OFF]", remove the leading "#| " from every line of
   that feature (config, answers, intents, methods, keys, tests) and add its phrase back to INTENTS.
 
+Files it needs (in the same folder):
+    jetarm_content.py     phrases (INTENTS), NOISE, speech lines (POOLS), SCRIPT, TAMBOLA_LINGO
+    jetarm_face.py        face engine and face memory (used by hi jet arm)
+    awards_show.yaml     awards for presenting fun awards (needs PyYAML)
+    vosk model folder    vosk-model-small-en-us-0.15 (or set JETARM_VOSK_MODEL to its path)
+
 One-time setup (do it while you have internet):
     sudo apt install espeak-ng libportaudio2
-    pip3 install vosk sounddevice numpy
+    pip3 install vosk sounddevice numpy pyyaml
     pip3 install kokoro soundfile      # nicer voice; if missing, espeak-ng is used
     # Run '--test tts' ONCE while online: Kokoro downloads its model + voice to the
-    # HuggingFace cache. After that you can run offline (export HF_HUB_OFFLINE=1).
-    # unzip vosk-model-small-en-us-0.15 and set MODEL_PATH below
+    # HuggingFace cache. After that the script runs offline (HF_HUB_OFFLINE is set in the script).
 
 Test each part on its own (in this order):
-    python3 jet_arm_buddy_greeter.py --test match    # 0. self-check of phrases, wake/sleep, answers (no hardware)
-    python3 jet_arm_buddy_greeter.py --test tts      # 1. does the speaker talk?
-    python3 jet_arm_buddy_greeter.py --test time     # 2. clock-aware greeting + a deliberately wrong greeting
-    python3 jet_arm_buddy_greeter.py --test mic      # 3. does the mic hear the phrases (and the wake word)?
-    python3 jet_arm_buddy_greeter.py --test wave     # 4. arm wave only (dry run unless --live)
-    python3 jet_arm_buddy_greeter.py --test gesture  # 5. nod / shake no / wave
-    python3 jet_arm_buddy_greeter.py --test intents  # 6. wake, every answer, sleep - one by one
-    python3 jet_arm_buddy_greeter.py                 # 7. everything together (dry run)
-    python3 jet_arm_buddy_greeter.py --live          # 8. everything, arm really moves
+    python3 jetarm_buddy_wake.py --test match      # 0. self-check of phrases, tambola, pools (no hardware)
+    python3 jetarm_buddy_wake.py --test tts        # 1. does the speaker talk?
+    python3 jetarm_buddy_wake.py --test mic        # 2. does the mic hear the phrases (and the wake word)?
+    python3 jetarm_buddy_wake.py --test wave       # 3. arm wave only (dry run unless --live)
+    python3 jetarm_buddy_wake.py --test gesture    # 4. nod / shake no / wave
+    python3 jetarm_buddy_wake.py --test intents    # 5. every intent, one by one
+    python3 jetarm_buddy_wake.py                   # 6. everything together (dry run)
+    python3 jetarm_buddy_wake.py --live            # 7. everything, arm really moves
 
-Pretend it is a different time of day (to test the wrong-greeting correction at your desk):
-    python3 jet_arm_buddy_greeter.py --time 09:30    # morning   (05:00-11:59)
-    python3 jet_arm_buddy_greeter.py --time 15:00    # afternoon (12:00-16:59)
-    python3 jet_arm_buddy_greeter.py --time 18:30    # evening   (17:00-20:59)
-    python3 jet_arm_buddy_greeter.py --time 23:00    # night     (21:00-04:59)
-
-Choose the voice engine with --tts (default is TTS_ENGINE below):
-    python3 jet_arm_buddy_greeter.py --test tts --tts espeak    # robotic espeak-ng voice only
-    python3 jet_arm_buddy_greeter.py --live --tts espeak        # full run using espeak-ng
+Options:
+    --live          really move the arm (default is a dry run)
+    --no-arm        never create or move the arm; voice and mic still run
+    --tts espeak    use the espeak-ng voice instead of Kokoro (default: TTS_ENGINE)
+    --backend       how servo commands are sent: cli or rclpy (default: ARM_BACKEND)
+    --camera        camera for hi jet arm: 0 = USB webcam, or ros:/topic (default: CAMERA)
+    --content       phrases and speech file (default: jetarm_content.py)
+    --verbose       show step-by-step logs
 
 For the arm tests (wave, gesture, intents with --live, and the full run):
     sudo systemctl stop start_app_node.service      # stop the stock auto-start app
     ros2 launch sdk jetarm_sdk.launch.py             # terminal 1: hardware SDK
-    python3 jet_arm_buddy_greeter.py ...             # terminal 2: this script
+    python3 jetarm_buddy_wake.py ...                 # terminal 2: this script
 
 Keyboard (works in the terminal, no Enter needed) - your reliable backup when the room is noisy:
-    u wake up (= "hey jet arm")      s sleep (= "jet arm sleep")
-    h hello+wave   m good morning+wave   a afternoon   e evening   z good night
-    g greet by the clock (it picks morning/afternoon/evening/night)
-    w what can you do     r are you a robot (shake no, then nod yes)
-    ? help              q quit
+    u wake up (= hey jet arm)       i introduce yourself       f face greet (= hi jet arm)
+    b presenting fun awards         n next award
+    d annual day     y trying to say something     j who are you     k hosted before
+    l neither have I     o first on the agenda     t main host here
+    g start the game     m next number     a pause the game     e resume the game
+    r restart the script
+    x mic mute/unmute    v speaker mute/unmute     ? help     q quit
   (While asleep only u works.)
 
-Spoken phrases (the mic only understands these, on purpose, so it stays reliable):
-    hey jet arm / hey jet / wake up,  jet arm sleep / jet sleep / go to sleep,
-    hi / hello / hey, good morning / afternoon / evening / night,
-    what can you do, are you a robot
+Spoken phrases: see INTENTS in jetarm_content.py. The mic only understands those phrases, on purpose,
+so it stays reliable. Words in NOISE are heard but do nothing.
 
 The clock is always India time (IST = UTC+5:30), whatever time zone Linux is set to.
 
@@ -94,7 +92,6 @@ import subprocess
 import sys
 import threading
 import time
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # Use only the local HuggingFace cache: no network calls when Kokoro loads.
 os.environ["HF_HUB_OFFLINE"] = "1"
@@ -103,6 +100,7 @@ os.environ["TRANSFORMERS_OFFLINE"] = "1"
 # | import urllib.request
 import queue
 from datetime import datetime, timedelta, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 if os.name == "nt":
@@ -155,8 +153,7 @@ GESTURE_FALLBACK = {
     "nod": 2.0,
     "shake": 2.5,
     "sway": 2.7,
-    "pick_ball": 0.7,
-    "clap": 2.2,
+    "pick_ball": 1.0,
 }
 
 # How moves are sent: "rclpy" (fast, default) or "cli" (ros2 topic pub, slower fallback)
@@ -211,21 +208,18 @@ AWARD_GESTURES = {
     "CLAP_APPLAUSE": "wave",
     "GENTLE_BOW": "nod",
 }
-# ---- Tambola (housie) ----
-TAMBOLA_PORT = int(os.environ.get("TOMBOLA_PORT", "8000"))  # big screen: --screen
-TAMBOLA_HTML = Path(__file__).resolve().parent / "jet_arm_tambola_1.html"
+# ---- tambola (housie) ----
 TAMBOLA_MAX = 90
 TAMBOLA_PAUSE_EVERY = 15  # event break after every 15 numbers
-TAMBOLA_SAY_ORDER = "number_first"  # or "phrase_first": "Buckle my shoe. Number 32."
-TAMBOLA_PAUSE_TEXT = "Pause! Event time. Please enjoy the event. Say resume when we continue the tombola."
-TAMBOLA_RESUME_TEXT = "Welcome back! Let us continue the tombola."
-TAMBOLA_WINNER_TEXT = "Congratulations to the winner! Let us all clap for you!"
-TAMBOLA_PAUSE_TEXT_FIRST = "Pause for the event. Say resume when you are ready."
-# Wrist (servo 5) and gripper (servo 10) only. Tune these on your arm.
-PICK_POSE = {5: 455, 10: 470}  # small wrist dip + gripper closes on the ball
+PICK_POSE = {
+    5: 455,
+    10: 470,
+}  # wrist dips and gripper closes on the ball (tune on the arm)
 PICK_TIME = 0.35
-CLAP_OPEN, CLAP_CLOSE = 620, 340  # gripper (10) for clapping
-CLAP_TIMES = 5
+TAMBOLA_PORT = int(os.environ.get("TAMBOLA_PORT", "8000"))  # big screen page
+TAMBOLA_PAGE = Path(__file__).resolve().parent / "jet_arm_tambola_1.html"
+TAMBOLA_PICKS_FILE = Path(__file__).resolve().parent / "tambola_picks.txt"
+
 # True = start awake (arm to rest pose + hello). False = start ASLEEP and wait for "hey jet arm" (or the u key).
 START_AWAKE = False
 
@@ -235,10 +229,11 @@ TTS_SPEED = 150
 TTS_PITCH = 75
 TTS_VOLUME = 120
 
-# Sound effects (generated in code, no files needed); used by tambola
-SFX_ENABLED = True
-SFX_RATE = 24000
-SFX_VOLUME = 0.6  # 0.0 - 1.0, turn down if the speaker crackles
+# ===== [OFF] sound effects config - kept for later (remove the leading '#| ' to switch it on) =====
+# Sound effects (generated in code, no files needed)
+# | SFX_ENABLED = True
+# | SFX_RATE = 24000
+# | SFX_VOLUME = 0.6            # 0.0 - 1.0, turn down if the speaker crackles
 
 # Clock: the buddy reads the system clock in UTC and adds this offset, so the time it
 # speaks is always India time, whatever time zone Linux is set to. IST = UTC+5:30, no daylight saving.
@@ -272,24 +267,14 @@ TIMEZONE_OFFSET = timedelta(hours=5, minutes=30)
 log = logging.getLogger("buddy")
 
 # What the mic listens for. First matching intent wins, so keep specific ones first.
-# Wake word / sleep command first, then the greetings, then the two questions.
+# Wake word first, then the greetings and the other cues.
 # ===== [OFF] all the other intents (how old, name, who made you, time, sing, play a game, noise meter, compliment, joke, thanks, bye) - kept for later (remove the leading '#| ' to switch it on) =====
-TAMBOLA_INTENTS = [
-    ("tambola_welcome", ["welcome"]),
-    ("tambola_start", ["start tombola"]),
-    ("tambola_next", ["next number"]),
-    ("tambola_previous", ["previous number"]),
-    ("tambola_repeat", ["repeat number"]),
-    ("tambola_pause", ["pause"]),
-    ("tambola_resume", ["resume"]),
-    ("tambola_clap", ["clap"]),
-    ("tambola_winner", ["we have a winner"]),
-    ("tambola_stop", ["stop tombola"]),
-]
 INTENTS = []  # filled from the content file by load_content()
 GRAMMAR = []
+NOISE = []  # everyday phrases: heard by the grammar, mapped to no intent
 SCRIPT = []  # scripted host cues: (intent, phrases, robot reply, gesture)
 SCRIPT_CUES = set()
+TAMBOLA_LINGO = {}  # number -> name, from the content file
 DEFAULT_CONTENT = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "jetarm_content.py"
 )
@@ -297,19 +282,20 @@ DEFAULT_CONTENT = os.path.join(
 
 def load_content(path):
     """Load INTENTS and POOLS from a content file and rebuild GRAMMAR."""
-    global INTENTS, POOLS, GRAMMAR, SCRIPT, SCRIPT_CUES
+    global INTENTS, POOLS, GRAMMAR, NOISE, SCRIPT, SCRIPT_CUES, TAMBOLA_LINGO
     spec = importlib.util.spec_from_file_location("jetarm_content", path)
     if spec is None:
         raise SystemExit(f"Cannot load content file: {path}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    INTENTS = module.INTENTS
     POOLS = module.POOLS
-    INTENTS = list(module.INTENTS) + TAMBOLA_INTENTS  # appended last: greeter phrases win
-    GRAMMAR = [p for _, phrases in INTENTS for p in phrases] + ["[unk]"]
+    NOISE = getattr(module, "NOISE", [])
+    GRAMMAR = [p for _, phrases in INTENTS for p in phrases] + NOISE + ["[unk]"]
     SCRIPT = getattr(module, "SCRIPT", [])
     SCRIPT_CUES = {s[0] for s in SCRIPT}
-    i = ALL_INTENTS.index("sleep")
-    ALL_INTENTS[i:i] = [s[0] for s in SCRIPT]
+    TAMBOLA_LINGO = getattr(module, "TAMBOLA_LINGO", {})
+    ALL_INTENTS.extend(s[0] for s in SCRIPT)
 
 
 # | INTENTS = [
@@ -335,18 +321,9 @@ def load_content(path):
 # | ]
 # | GRAMMAR = [p for _, phrases in INTENTS for p in phrases] + SIMON_MOVES + ["[unk]"]
 
-# Greeting intents are checked against the clock (see Buddy._greet)
-GREETING_INTENTS = {"morning", "afternoon", "evening", "night", "greet"}
-
 # Pools of answers. Each time an intent fires, a different line is used; a line only
 # comes back after all the others in its pool have been used (see Picker).
 POOLS = {}
-PERIOD_PHRASE = {
-    "morning": "morning",
-    "afternoon": "afternoon",
-    "evening": "evening",
-    "night": "night time",
-}
 
 # ===== [OFF] joke lines - kept for later (remove the leading '#| ' to switch it on) =====
 # | JOKE_INTROS = ["Here is one for you.", "Okay, get ready.", "Let me think of a good one.",
@@ -717,85 +694,18 @@ def _flatten(x):
 def fixed_phrases():
     """Every line the buddy says that does not change, for pre-caching."""
     out = [READY_LINE]
+    out += [call_sentence(n) for n in sorted(TAMBOLA_LINGO)]  # tambola number calls
     for lines in POOLS.values():  # lines with {templates} are filled in at run time
         out += [s for s in _flatten(lines) if "{" not in s]
     return out
 
 
+# ===== [OFF] sound effects and jokes - kept for later (remove the leading '#| ' to switch it on) =====
 # ------------------------------- sound effects -------------------------------
 
-
-def _norm(np, a, peak=0.9):
-    m = float(np.max(np.abs(a))) or 1.0
-    return (a / m * peak).astype("float32")
-
-
-def make_applause():
-    """A crowd of random claps that swells and fades."""
-    import numpy as np
-
-    rng = np.random.default_rng(11)
-    dur = 2.6
-    n = int(dur * SFX_RATE)
-    out = np.zeros(n)
-    times = rng.beta(2.0, 3.0, size=300) * dur * 0.95
-    for tt in times:
-        s = int(tt * SFX_RATE)
-        length = min(int(rng.uniform(0.012, 0.035) * SFX_RATE), n - s)
-        if length <= 0:
-            continue
-        decay = np.exp(-np.arange(length) / (length / 4))
-        out[s : s + length] += rng.standard_normal(length) * decay * rng.uniform(0.3, 1.0)
-    t = np.arange(n) / SFX_RATE
-    fade = np.clip((dur - t) / 0.8, 0.0, 1.0)
-    out += rng.standard_normal(n) * 0.10 * fade
-    out = np.convolve(out, np.ones(3) / 3, mode="same")
-    return _norm(np, out, 0.85)
-
-
-def make_jingle():
-    """Short happy arpeggio (tambola fanfare)."""
-    import numpy as np
-
-    sr = SFX_RATE
-    notes = [(523.25, 0.14), (659.25, 0.14), (783.99, 0.14), (1046.5, 0.45)]
-    parts = []
-    for freq, dur in notes:
-        n = int(dur * sr)
-        t = np.arange(n) / sr
-        tone = np.sin(2 * np.pi * freq * t) + 0.3 * np.sin(4 * np.pi * freq * t)
-        env = np.minimum(1.0, t / 0.005) * np.exp(-t / (dur * 0.8))
-        parts.append(tone * env)
-    return _norm(np, np.concatenate(parts), 0.8)
-
-
-SFX_BUILDERS = {"applause": make_applause, "jingle": make_jingle}
-
-
-class SoundFX:
-    """Plays generated sound effects, one at a time (blocking)."""
-
-    def __init__(self):
-        self.cache = {}
-
-    def play(self, name):
-        if not SFX_ENABLED:
-            return
-        try:
-            import sounddevice as sd
-
-            audio = self.cache.get(name)
-            if audio is None:
-                audio = SFX_BUILDERS[name]()
-                self.cache[name] = audio
-            log.info("SFX: %s", name)
-            sd.play(audio * SFX_VOLUME, samplerate=SFX_RATE, device=speaker_device())
-            sd.wait()
-        except Exception as e:
-            log.warning("Sound effect '%s' failed (%s)", name, e)
-
-
-# ===== [OFF] laugh, rimshot and jokes - kept for later (remove the leading '#| ' to switch it on) =====
+# | def _norm(np, a, peak=0.9):
+# |     m = float(np.max(np.abs(a))) or 1.0
+# |     return (a / m * peak).astype("float32")
 
 
 # | def make_laugh():
@@ -817,6 +727,28 @@ class SoundFX:
 # |         parts.append(np.zeros(int(0.07 * SFX_RATE)))
 # |         f0 -= 12
 # |     return _norm(np, np.concatenate(parts))
+
+
+# | def make_applause():
+# |     """A crowd of random claps that swells and fades."""
+# |     import numpy as np
+# |     rng = np.random.default_rng(11)
+# |     dur = 2.6
+# |     n = int(dur * SFX_RATE)
+# |     out = np.zeros(n)
+# |     times = rng.beta(2.0, 3.0, size=300) * dur * 0.95
+# |     for tt in times:
+# |         s = int(tt * SFX_RATE)
+# |         length = min(int(rng.uniform(0.012, 0.035) * SFX_RATE), n - s)
+# |         if length <= 0:
+# |             continue
+# |         decay = np.exp(-np.arange(length) / (length / 4))
+# |         out[s:s + length] += rng.standard_normal(length) * decay * rng.uniform(0.3, 1.0)
+# |     t = np.arange(n) / SFX_RATE
+# |     fade = np.clip((dur - t) / 0.8, 0.0, 1.0)
+# |     out += rng.standard_normal(n) * 0.10 * fade
+# |     out = np.convolve(out, np.ones(3) / 3, mode="same")
+# |     return _norm(np, out, 0.85)
 
 
 # | def make_rimshot():
@@ -852,6 +784,47 @@ class SoundFX:
 # |     mix(snare(), 0.18)
 # |     mix(cymbal(), 0.45)
 # |     return _norm(np, buf)
+
+
+# | def make_jingle():
+# |     """Short happy arpeggio, used as a song intro."""
+# |     import numpy as np
+# |     sr = SFX_RATE
+# |     notes = [(523.25, 0.14), (659.25, 0.14), (783.99, 0.14), (1046.5, 0.45)]
+# |     parts = []
+# |     for freq, dur in notes:
+# |         n = int(dur * sr)
+# |         t = np.arange(n) / sr
+# |         tone = np.sin(2 * np.pi * freq * t) + 0.3 * np.sin(4 * np.pi * freq * t)
+# |         env = np.minimum(1.0, t / 0.005) * np.exp(-t / (dur * 0.8))
+# |         parts.append(tone * env)
+# |     return _norm(np, np.concatenate(parts), 0.8)
+
+
+# | SFX_BUILDERS = {"laugh": make_laugh, "applause": make_applause,
+# |                 "rimshot": make_rimshot, "jingle": make_jingle}
+
+
+# | class SoundFX:
+# |     """Plays generated sound effects, one at a time (blocking)."""
+
+# |     def __init__(self):
+# |         self.cache = {}
+
+# |     def play(self, name):
+# |         if not SFX_ENABLED:
+# |             return
+# |         try:
+# |             import sounddevice as sd
+# |             audio = self.cache.get(name)
+# |             if audio is None:
+# |                 audio = SFX_BUILDERS[name]()
+# |                 self.cache[name] = audio
+# |             log.info("SFX: %s", name)
+# |             sd.play(audio * SFX_VOLUME, samplerate=SFX_RATE, device=SPEAKER_DEVICE)
+# |             sd.wait()
+# |         except Exception as e:
+# |             log.warning("Sound effect '%s' failed (%s)", name, e)
 
 
 # --------------------------------- jokes ---------------------------------
@@ -1093,16 +1066,10 @@ class Arm:
     # |             self.move(REST_POSE, 0.9)
 
     def pick_ball(self):
-        """Tambola: wrist dips and the gripper closes on the ball, then back to rest."""
-        self.move(PICK_POSE, PICK_TIME)
+        """Wrist dips and the gripper closes on a ball, then back to rest."""
+        log.info("Picking a ball")
+        self.move({**REST_POSE, **PICK_POSE}, PICK_TIME)
         self.move(REST_POSE, PICK_TIME)
-
-    def clap(self):
-        """Tambola: the gripper claps while the wrist stays upright."""
-        for _ in range(CLAP_TIMES):
-            self.move({5: 500, 10: CLAP_CLOSE}, 0.18)
-            self.move({5: 500, 10: CLAP_OPEN}, 0.18)
-        self.move(REST_POSE, 0.4)
 
     def close(self):
         """Release ROS resources in a safe order (publisher, node, then rclpy)."""
@@ -1133,228 +1100,6 @@ def make_arm(dry_run, backend):
             raise
         log.warning("ROS2 not available (%s) - running without an arm", e)
         return None
-
-
-# ---------------------------------- tambola ----------------------------------
-
-TAMBOLA_LINGO = {
-    1: "Kelly's Eye",
-    2: "One Little Duck",
-    3: "Cup of Tea",
-    4: "Knock at the Door",
-    5: "Man Alive",
-    6: "Tom Mix",
-    7: "Lucky Seven",
-    8: "Garden Gate",
-    9: "Doctor's Orders",
-    10: "Prime Minister's Den",
-    11: "Two Beautiful Legs",
-    12: "One Dozen",
-    13: "Unlucky for Some",
-    14: "Valentine's Day",
-    15: "Young and Keen",
-    16: "Sweet Sixteen",
-    17: "Dancing Queen",
-    18: "Coming of Age",
-    19: "Goodbye Teens",
-    20: "One Score",
-    21: "Royal Salute",
-    22: "Two Little Ducks",
-    23: "Thee and Me",
-    24: "Two Dozen",
-    25: "Duck and Dive",
-    26: "Republic Day",
-    27: "Gateway to Heaven",
-    28: "In a State",
-    29: "Rise and Shine",
-    30: "Dirty Gertie",
-    31: "Get Up and Run",
-    32: "Buckle My Shoe",
-    33: "All the Threes",
-    34: "Ask for More",
-    35: "Jump and Jive",
-    36: "Three Dozen",
-    37: "More than Eleven",
-    38: "Christmas Cake",
-    39: "Steps",
-    40: "Life Begins at 40",
-    41: "Time for Fun",
-    42: "Winnie the Pooh",
-    43: "Down on Your Knees",
-    44: "Droopy Drawers",
-    45: "Halfway There",
-    46: "Up to Tricks",
-    47: "Four and Seven",
-    48: "Four Dozen",
-    49: "PC",
-    50: "Half a Century",
-    51: "Tweak of the Thumb",
-    52: "Danny La Rue",
-    53: "Stuck in the Tree",
-    54: "Clean the Floor",
-    55: "Snakes Alive",
-    56: "Was She Worth It?",
-    57: "Heinz Varieties",
-    58: "Make Them Wait",
-    59: "Brighton Line",
-    60: "Five Dozen",
-    61: "Baker's Bun",
-    62: "Turn the Screw",
-    63: "Tickle Me",
-    64: "Red Raw",
-    65: "Old Age Pension",
-    66: "Clickety Click",
-    67: "Made in Heaven",
-    68: "Saving Grace",
-    69: "Either Way Up",
-    70: "Three Score and Ten",
-    71: "Bang on the Drum",
-    72: "Six Dozen",
-    73: "Queen Bee",
-    74: "Hit the Floor",
-    75: "Diamond Jubilee",
-    76: "Trombones",
-    77: "Sunset Strip",
-    78: "Heaven's Gate",
-    79: "One More Time",
-    80: "Eight and Blank",
-    81: "Stop and Run",
-    82: "Straight On Through",
-    83: "Time for Tea",
-    84: "Seven Dozen",
-    85: "Staying Alive",
-    86: "Between the Sticks",
-    87: "Torquay in Devon",
-    88: "Two Fat Ladies",
-    89: "Nearly There",
-    90: "Top of the Shop",
-}
-TAMBOLA_CMDS = {i.split("_", 1)[1] for i, _ in TAMBOLA_INTENTS} | {"reset"}
-
-_ONES = [
-    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
-    "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
-    "seventeen", "eighteen", "nineteen",
-]  # fmt: skip
-_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
-
-
-def say_number(n):
-    if n < 20:
-        return _ONES[n]
-    return _TENS[n // 10] + ("" if n % 10 == 0 else " " + _ONES[n % 10])
-
-
-def call_sentence(n):
-    num = f"Number {say_number(n)}."
-    phrase = TAMBOLA_LINGO[n] + "."
-    return f"{phrase} {num}" if TAMBOLA_SAY_ORDER == "phrase_first" else f"{num} {phrase}"
-
-
-def tambola_phrases():
-    """Every fixed tambola line, for voice pre-caching."""
-    return [call_sentence(n) for n in range(1, TAMBOLA_MAX + 1)] + [
-        TAMBOLA_PAUSE_TEXT,
-        TAMBOLA_RESUME_TEXT,
-        TAMBOLA_WINNER_TEXT,
-    ]
-
-
-class TambolaGame:
-    """The draw with pause events. Thread-safe (the big screen reads it from another thread)."""
-
-    def __init__(self):
-        self.lock = threading.Lock()
-        self.version = 0
-        self.reset()
-
-    def reset(self):
-        with self.lock:
-            self.order = list(range(1, TAMBOLA_MAX + 1))
-            random.shuffle(self.order)
-            self.pos = -1
-            self.called = []
-            self.active = False
-            self.paused = False
-            self.winner = False
-            self.completed = False
-            self.since_pause = 0
-            self.version += 1
-
-    def start(self) -> Optional[str]:
-        """None = started, otherwise the reason it cannot."""
-        with self.lock:
-            if self.completed:
-                return "The game is finished."
-            if self.winner:
-                return "We already have a winner."
-            if self.active:
-                return "The tombola is already running."
-            self.active = True
-            self.version += 1
-            return None
-
-    def can_call(self) -> Optional[str]:
-        with self.lock:
-            if self.winner or self.completed:
-                return "The game is over."
-            if not self.active:
-                return "The tombola has not started. Say start tombola first."
-            if self.paused:
-                return "We are on a break. Say resume when the event is over."
-            return None
-
-    def next(self):
-        """Returns (number, event_pause_started)."""
-        with self.lock:
-            self.pos += 1
-            n = self.order[self.pos]
-            self.called.append(n)
-            self.since_pause += 1
-            event = False
-            if len(self.called) == TAMBOLA_MAX:
-                self.completed = True
-                self.active = False
-            elif self.since_pause == TAMBOLA_PAUSE_EVERY:
-                self.paused = True
-                self.since_pause = 0
-                event = True
-            self.version += 1
-            return n, event
-
-    def previous(self) -> Optional[int]:
-        with self.lock:
-            if self.pos <= 0:
-                return None
-            self.pos -= 1
-            self.version += 1
-            return self.order[self.pos]
-
-    def current(self) -> Optional[int]:
-        with self.lock:
-            return self.order[self.pos] if self.pos >= 0 else None
-
-    def set(self, **kw):
-        with self.lock:
-            for k, v in kw.items():
-                setattr(self, k, v)
-            self.version += 1
-
-    def snapshot(self) -> dict:
-        with self.lock:
-            cur = self.order[self.pos] if self.pos >= 0 else None
-            return {
-                "active": self.active,
-                "paused": self.paused,
-                "winner": self.winner,
-                "completed": self.completed,
-                "current": cur,
-                "phrase": TAMBOLA_LINGO.get(cur, "") if cur else "",
-                "called": list(self.called),
-                "count": len(self.called),
-                "version": self.version,
-                "lingo": {str(k): v for k, v in TAMBOLA_LINGO.items()},
-            }
 
 
 # --------------------------------- behaviour ---------------------------------
@@ -1407,13 +1152,150 @@ def scan_faces(source, arm):
             most = max(most, len(faces))
             if _face_engine.can_recognize:
                 for row in faces:
-                    name, _ = db.identify(_face_engine.embed(frame, row))
+                    name, sim = db.identify(_face_engine.embed(frame, row))
                     if name:
                         names.add(name)
+                        log.info(
+                            "Face recognised: %s (similarity %.2f) at pan %d",
+                            name,
+                            sim,
+                            pan,
+                        )
     finally:
         cam.close()
         move_pan(arm, REST_POSE[1], POSE_MOVE_TIME, look_up=0)
     return names, most
+
+
+# ----------------------------------- tambola -----------------------------------
+
+_ONES = [
+    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+    "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+    "seventeen", "eighteen", "nineteen",
+]  # fmt: skip
+_TENS = [
+    "",
+    "",
+    "twenty",
+    "thirty",
+    "forty",
+    "fifty",
+    "sixty",
+    "seventy",
+    "eighty",
+    "ninety",
+]
+
+
+def say_number(n):
+    if n < 20:
+        return _ONES[n]
+    return _TENS[n // 10] + ("" if n % 10 == 0 else " " + _ONES[n % 10])
+
+
+def call_sentence(n):
+    """The number call, e.g. 'Number thirty two. Buckle My Shoe.'"""
+    return f"Number {say_number(n)}. {TAMBOLA_LINGO[n]}."
+
+
+def tambola_picks_reset():
+    """New game: empty the picks file."""
+    try:
+        TAMBOLA_PICKS_FILE.write_text("", encoding="utf-8")
+    except OSError:
+        log.exception("Could not clear %s", TAMBOLA_PICKS_FILE)
+
+
+def tambola_log_pick(n):
+    """Append one called number to the picks file."""
+    try:
+        with TAMBOLA_PICKS_FILE.open("a", encoding="utf-8") as f:
+            f.write(f"{n}\n")
+    except OSError:
+        log.exception("Could not save pick to %s", TAMBOLA_PICKS_FILE)
+
+
+class TambolaGame:
+    """The draw: numbers 1-90 in random order, an event break after every 15 numbers."""
+
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.order = random.sample(range(1, TAMBOLA_MAX + 1), TAMBOLA_MAX)
+        self.pos = -1  # index of the last number called
+        self.active = False
+        self.paused = False
+        self.completed = False
+        self.since_break = 0
+        self.picking = None  # call number of the pick in progress, for the big screen
+
+    def start(self):
+        """Message key if the game cannot start now, else None."""
+        if self.completed:
+            return "tambola_over"
+        if self.active:
+            return "tambola_already"
+        self.active = True
+        return None
+
+    def state_error(self):
+        """Message key if the game is over or not running, else None."""
+        if self.completed:
+            return "tambola_over"
+        if not self.active:
+            return "tambola_not_started"
+        return None
+
+    def can_call(self):
+        """Message key if the next number cannot be called now, else None."""
+        err = self.state_error()
+        if err:
+            return err
+        if self.paused:
+            return "tambola_on_break"
+        return None
+
+    def next(self):
+        """Draw the next number. Returns (number, event_break_starts)."""
+        self.pos += 1
+        n = self.order[self.pos]
+        if self.pos == TAMBOLA_MAX - 1:
+            self.completed = True
+            self.active = False
+            return n, False
+        self.since_break += 1
+        if self.since_break == TAMBOLA_PAUSE_EVERY:
+            self.since_break = 0
+            self.paused = True
+            return n, True
+        return n, False
+
+
+def make_tambola_handler(buddy):
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path.startswith("/state"):
+                body = json.dumps(buddy.tambola_state()).encode()
+                ctype = "application/json"
+            elif self.path in ("/", "/index.html"):
+                body = TAMBOLA_PAGE.read_bytes()
+                ctype = "text/html; charset=utf-8"
+            else:
+                self.send_error(404)
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass  # the page polls every 0.3 s; keep the console quiet
+
+    return Handler
 
 
 class Buddy:
@@ -1434,8 +1316,8 @@ class Buddy:
             None  # None = no show running; else awards not yet presented
         )
         self.script_next = 0  # index of the next scripted host cue
-        self.fx = SoundFX()
         self.tambola = TambolaGame()
+        self.web = None  # big-screen server, started by the first tambola start
 
     # |         self.answering = threading.Event()     # set while a game waits for the player's answer
     # |         self.answer_q = queue.Queue()          # moves heard by the mic or typed on the keyboard
@@ -1466,6 +1348,9 @@ class Buddy:
         if not self.awake.is_set() and intent != "wake":
             log.info("Asleep - ignoring '%s' (say 'hey jet arm' to wake me)", intent)
             return
+        if not self._tambola_allows(intent):
+            log.info("Tambola: '%s' not valid right now - ignoring", intent)
+            return
         if not self.lock.acquire(blocking=False):
             log.info("Busy - ignoring '%s'", intent)
             return
@@ -1474,22 +1359,14 @@ class Buddy:
             log.info("Action: %s", intent)
             if intent == "wake":
                 self._wake()
-            elif intent == "sleep":
-                self._sleep()
-            elif intent in GREETING_INTENTS:
-                self._greet(intent)
-            elif intent == "robot":
-                self._robot()
-            elif intent == "hello":
-                self._speak_and_do(self.pick("hello"), "wave")
             elif intent == "introduce":
                 self._speak_and_do(self.pick("introduce"), "wave")
-            elif intent in ("guests", "agenda"):
-                self._speak_and_do(self.pick(intent), "wave")
             elif intent == "face_greet":
                 self._face_greet()
             elif intent in SCRIPT_CUES:
                 self._script_cue(intent)
+            elif intent == "script_restart":
+                self._script_restart()
             elif intent == "fun_awards":
                 self._present_awards()
             elif intent == "next_award":
@@ -1513,7 +1390,7 @@ class Buddy:
             # |                 self._speak_and_do(self.pick("bye"), "wave")
             # |             elif intent in ("laugh", "applause"):
             # |                 self.fx.play(intent)
-            else:  # what_can_you_do  (also: how_are_you, name, thanks, who_made_you, how_old when switched on)
+            else:  # answers for the [OFF] features, when switched on
                 self._speak_and_do(self.pick(intent))
         except Exception:
             log.exception("Action failed")
@@ -1536,7 +1413,100 @@ class Buddy:
         _, _, reply, gesture = SCRIPT[k]
         self._speak_and_do(reply, gesture)
 
+    def _script_restart(self):
+        self.script_next = 0
+        log.info("Script restarted - next cue is '%s'", SCRIPT[0][0])
+
     # ---- building blocks ----
+    def _tambola_allows(self, intent):
+        """Tambola cues only count in the right game state; other intents pass."""
+        game = self.tambola
+        if intent == "tambola_resume":
+            return game.active and game.paused
+        if intent in ("tambola_next", "tambola_pause"):
+            return game.active and not game.paused
+        return True
+
+    def _tambola(self, cmd):
+        """Tambola voice commands and keys: start, next number, pause, resume."""
+        game = self.tambola
+        if cmd == "start":
+            err = game.start()
+            if err:
+                self._speak_and_do(self.pick(err))
+                return
+            tambola_picks_reset()
+            self._ensure_tambola_web()
+            self._speak_and_do(self.pick("tambola_start"), "wave")
+            self._tambola_next()
+        elif cmd == "next":
+            err = game.can_call()
+            if err:
+                self._speak_and_do(self.pick(err))
+            else:
+                self._tambola_next()
+        elif cmd == "pause":
+            err = game.state_error()
+            if err:
+                self._speak_and_do(self.pick(err))
+            else:
+                game.paused = True
+                self._speak_and_do(self.pick("tambola_paused"), "nod")
+        elif cmd == "resume":
+            err = game.state_error()
+            if err:
+                self._speak_and_do(self.pick(err))
+            elif not game.paused:
+                self._speak_and_do(self.pick("tambola_not_on_break"))
+            else:
+                game.paused = False
+                self._speak_and_do(self.pick("tambola_resumed"), "wave")
+
+    def _tambola_next(self):
+        n, event_break = self.tambola.next()
+        tambola_log_pick(n)
+        self.tambola.picking = self.tambola.pos + 1
+        try:
+            self._speak_and_do(call_sentence(n), "pick_ball")
+        finally:
+            self.tambola.picking = None
+        if self.tambola.completed:
+            self._speak_and_do(self.pick("tambola_finished"), "wave")
+        elif event_break:
+            self._speak_and_do(self.pick("tambola_break"), "nod")
+
+    def tambola_state(self):
+        game = self.tambola
+        return {
+            "active": game.active,
+            "paused": game.paused,
+            "completed": game.completed,
+            "winner": False,
+            "mic_muted": self.mic_muted,
+            "called": game.order[: game.pos + 1],
+            "picking": game.picking,
+            "lingo": TAMBOLA_LINGO,
+        }
+
+    def _ensure_tambola_web(self):
+        if self.web:
+            return
+        try:
+            self.web = ThreadingHTTPServer(
+                ("0.0.0.0", TAMBOLA_PORT), make_tambola_handler(self)
+            )
+        except OSError:
+            log.exception(
+                "Big screen could not start on port %d (TAMBOLA_PORT)", TAMBOLA_PORT
+            )
+            return
+        threading.Thread(target=self.web.serve_forever, daemon=True).start()
+        log.info(
+            "Tambola big screen: http://localhost:%d (other devices: http://<jetson-ip>:%d)",
+            TAMBOLA_PORT,
+            TAMBOLA_PORT,
+        )
+
     def _gesture(self, name):
         if self.arm:
             getattr(self.arm, name)()
@@ -1558,24 +1528,6 @@ class Buddy:
             t.join()
 
     # ---- behaviours ----
-    def _greet(self, said):
-        """Greeting that checks the clock. 'greet' = just use the clock."""
-        actual = period_for(get_now().hour)
-        if said not in ("greet", actual):
-            line = self.pick("correction").format(
-                said=said, actual=PERIOD_PHRASE[actual]
-            )
-            log.info("Wrong greeting: said %s, it is %s", said, actual)
-            self._speak_and_do(line, "shake")
-            time.sleep(0.3)
-        self._speak_and_do(self.pick(actual), "wave")
-
-    def _robot(self):
-        deny, admit = self.pick("robot")
-        self._speak_and_do(deny, "shake")
-        time.sleep(0.5)
-        self._speak_and_do(admit, "nod")
-
     def _face_greet(self):
         """'hi jet arm': sweep the base left to right, photo at each stop, greet by name, the rest as 'guys'."""
         try:
@@ -1612,6 +1564,9 @@ class Buddy:
         """'presenting fun awards': open the show; each 'next award' presents one award."""
         import yaml  # PyYAML, only needed for the awards show
 
+        if self.awards_queue is not None:
+            self._next_award()  # show already running: carry on from where it stopped
+            return
         show = yaml.safe_load(AWARDS_FILE.read_text(encoding="utf-8"))
         self.awards_queue = list(show["awards"])
         self._speak_and_do(f"Welcome to {show['show_title']}!", "wave")
@@ -1648,78 +1603,6 @@ class Buddy:
         self._speak_and_do(
             award["outro"], AWARD_GESTURES.get(award.get("outro_gesture"))
         )
-
-    def _tambola_next(self):
-        n, event = self.tambola.next()
-        if self.tambola.snapshot()["completed"]:
-            self._speak_and_do("All ninety numbers are called. Game completed!", "clap")
-            self.fx.play("applause")
-            return
-        self._speak_and_do(call_sentence(n), "pick_ball")
-        if event:
-            self.voice.say(TAMBOLA_PAUSE_TEXT)
-
-    def _tambola(self, cmd):
-        """Tambola command (welcome, start, next, ...): speech, arm and sound through the greeter's own voice."""
-        g = self.tambola
-        if cmd == "welcome":
-            self._speak_and_do(
-                "Welcome to the JetArm tombola! Please get your sheets ready.", "clap"
-            )
-        elif cmd == "start":
-            err = g.start()
-            if err:
-                self.voice.say(err)
-            else:
-                self.voice.say("Let the tombola begin!")
-                self._tambola_next()
-        elif cmd == "next":
-            err = g.can_call()
-            if err:
-                self.voice.say(err)
-            else:
-                self._tambola_next()
-        elif cmd == "previous":
-            n = g.previous()
-            self.voice.say(
-                f"The previous number was {say_number(n)}."
-                if n
-                else "There is no previous number."
-            )
-        elif cmd == "repeat":
-            n = g.current()
-            self.voice.say(call_sentence(n) if n else "No number has been called yet.")
-        elif cmd == "pause":
-            g.set(paused=True)
-            self.voice.say(TAMBOLA_PAUSE_TEXT_FIRST)
-        elif cmd == "resume":
-            if g.winner or g.completed:
-                self.voice.say("The game is over.")
-            else:
-                g.set(paused=False, active=True)
-                self._speak_and_do(TAMBOLA_RESUME_TEXT, "pick_ball")
-        elif cmd == "clap":
-            self._speak_and_do("Let us clap!", "clap")
-            self.fx.play("applause")
-        elif cmd == "winner":
-            g.set(winner=True, active=False)
-            self.fx.play("jingle")
-            self._speak_and_do(TAMBOLA_WINNER_TEXT, "clap")
-            self.fx.play("applause")
-        elif cmd == "stop":
-            g.set(active=False)
-            self.voice.say("Tombola stopped. Thank you for playing.")
-        elif cmd == "reset":
-            g.reset()
-            self.voice.say("New game. Say welcome to begin.")
-
-    def _sleep(self):
-        """Sleep command: wave goodbye, sink to the off pose, then only the wake word works."""
-        self._speak_and_do(self.pick("sleep"), "wave")
-        if self.arm:
-            self.arm.go_off()
-        self.awake.clear()
-        log.info("Asleep - say 'hey jet arm' (or press u) to wake me up")
 
 
 # ===== [OFF] time answer, singing, jokes, Simon Says and the crowd meter - kept for later (remove the leading '#| ' to switch it on) =====
@@ -1866,16 +1749,13 @@ class Buddy:
 # |             self.best_crowd = score
 
 
-def power_down(arm, voice):
-    """Say a goodbye while the arm sinks to OFF_POSE."""
-    talk = threading.Thread(target=voice.say, args=(random.choice(POOLS["sleep"]),))
-    talk.start()
+def power_down(arm):
+    """Sink the arm to OFF_POSE without speaking."""
     if arm:
         try:
             arm.go_off()
         except Exception:
             log.exception("Could not move to OFF_POSE")
-    talk.join()
 
 
 # ----------------------------- speech in (mic) -----------------------------
@@ -1917,10 +1797,7 @@ def listen_loop(on_intent, blocked, reset_needed, stop):
         channels=1,
         callback=on_audio,
     ):
-        log.info(
-            "Listening... say: hey jet arm (wake) / hi / hello / good morning / what can you do / "
-            "are you a robot / jet arm sleep"
-        )
+        log.info("Listening... say: hey jet arm (wake) / hi jet arm")
         while not stop.is_set():
             if reset_needed.is_set():
                 reset_needed.clear()
@@ -1946,56 +1823,6 @@ def listen_loop(on_intent, blocked, reset_needed, stop):
                     ).start()
 
 
-# ----------------------- tambola big screen (optional) -----------------------
-
-
-def make_tambola_handler(buddy):
-    class Handler(BaseHTTPRequestHandler):
-        def log_message(self, fmt, *args):
-            pass
-
-        def _send(self, code, ctype, body):
-            self.send_response(code)
-            self.send_header("Content-Type", ctype)
-            self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store")
-            self.end_headers()
-            self.wfile.write(body)
-
-        def do_GET(self):
-            if self.path in ("/", "/index.html"):
-                if not TAMBOLA_HTML.exists():
-                    return self._send(404, "text/plain", b"jet_arm_tambola_1.html not found next to this file")
-                return self._send(200, "text/html; charset=utf-8", TAMBOLA_HTML.read_bytes())
-            if self.path == "/state":
-                data = buddy.tambola.snapshot()
-                data["mic_muted"] = buddy.mic_muted
-                return self._send(200, "application/json", json.dumps(data).encode())
-            self._send(404, "text/plain", b"not found")
-
-        def do_POST(self):
-            if self.path != "/cmd":
-                return self._send(404, "text/plain", b"not found")
-            try:
-                n = int(self.headers.get("Content-Length", 0))
-                cmd = json.loads(self.rfile.read(n) or b"{}").get("cmd", "")
-            except Exception:
-                return self._send(400, "application/json", b'{"ok":false}')
-            ok = cmd in TAMBOLA_CMDS and not buddy.busy.is_set()
-            if ok:
-                threading.Thread(target=buddy.do, args=(f"tambola_{cmd}",), daemon=True).start()
-            self._send(200 if ok else 409, "application/json", json.dumps({"ok": ok}).encode())
-
-    return Handler
-
-
-def start_tambola_web(buddy):
-    server = ThreadingHTTPServer(("0.0.0.0", TAMBOLA_PORT), make_tambola_handler(buddy))
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    log.info("Tambola big screen: http://localhost:%d (other devices: http://<jetson-ip>:%d)", TAMBOLA_PORT, TAMBOLA_PORT)
-    return server
-
-
 def run_listener(buddy, stop):
     try:
         listen_loop(buddy.do, buddy.mic_blocked, buddy.reset_needed, stop)
@@ -2009,25 +1836,22 @@ def run_listener(buddy, stop):
 
 KEYMAP = {
     "u": "wake",
-    "s": "sleep",
-    "h": "hello",
-    "g": "greet",
-    "w": "what_can_you_do",
-    "r": "robot",
     "i": "introduce",
-    "c": "guests",
     "f": "face_greet",
-    "1": "tambola_welcome",
-    "2": "tambola_start",
-    "3": "tambola_next",
-    "4": "tambola_previous",
-    "5": "tambola_repeat",
-    "6": "tambola_pause",
-    "7": "tambola_resume",
-    "8": "tambola_clap",
-    "9": "tambola_winner",
-    "0": "tambola_stop",
-    "-": "tambola_reset",
+    "b": "fun_awards",
+    "n": "next_award",
+    "d": "script_begin",
+    "y": "script_someone",
+    "j": "script_who",
+    "k": "script_hosted",
+    "l": "script_neither",
+    "o": "script_agenda",
+    "t": "script_main_host",
+    "r": "script_restart",
+    "g": "tambola_start",
+    "m": "tambola_next",
+    "a": "tambola_pause",
+    "e": "tambola_resume",
     # |     "j": "joke", "y": "how_are_you", "n": "name", "t": "thanks", "b": "bye",
     # |     "c": "who_made_you", "o": "how_old", "d": "time",    # |     "l": "laugh", "p": "applause", "k": "simon", "x": "crowd",
 }
@@ -2036,14 +1860,15 @@ KEYMAP = {
 # |              "1": "left", "2": "right", "3": "up", "4": "down"}
 HELP = (
     "Keys:\n"
-    "  u wake up (= hey jet arm) | s sleep (= jet arm sleep)\n"
-    "  h hello | m morning | a afternoon | e evening | z night | g greet by clock\n"
-    "  w what can you do | r are you a robot | i introduce yourself\n"
-    "  c introduce guests | p today's agenda\n"
+    "  u wake up (= hey jet arm)\n"
+    "  i introduce yourself\n"
+    "  tambola: g start | m next number | a pause | e resume\n"
     "  f face greet (= hi jet arm)\n"
-    "  Tambola: 1 welcome | 2 start | 3 next | 4 previous | 5 repeat | 6 pause | 7 resume |\n"
-    "           8 clap | 9 winner | 0 stop | - reset game\n"
+    "  b presenting fun awards | n next award\n"
+    "  script: d annual day | y trying to say something | j who are you | k hosted before\n"
+    "          l neither have I | o first on the agenda | t main host here\n"
     "  x mic mute/unmute | v speaker mute/unmute\n"
+    "  r restart the script (back to the first cue)\n"
     "  (while asleep only u works)\n"
     "  ? help | q quit"
 )
@@ -2109,15 +1934,13 @@ def _key_loop_windows(buddy, stop):
 
 # ----------------------------------- tests -----------------------------------
 
-ALL_INTENTS = [  # order matters for --test intents: wake first, sleep last
+ALL_INTENTS = [  # order matters for --test intents: wake first
     "wake",
     "face_greet",
-    "greet",
-    "what_can_you_do",
-    "robot",
+    "introduce",
     "fun_awards",
     "next_award",
-    "sleep",
+    "script_restart",
 ]
 
 
@@ -2134,21 +1957,23 @@ def run_self_check():
     print("Phrase -> intent")
     cases = {
         "hey jet arm": "wake",
-        "hey jet": "wake",
+        "hey jet": None,  # phrase removed
         "wake up": "wake",
         "hi jet arm": "face_greet",
         "hi jetarm": "face_greet",
-        "hi there": "hello",
-        "what can you do": "what_can_you_do",
-        "are you a robot": "robot",
-        "introduce guests": "guests",
-        "present todays agenda": "agenda",
+        "what can you do": None,  # intent removed
+        "jet arm sleep": None,  # intent removed
+        "introduce guests": None,  # intent removed
+        "present todays agenda": None,  # intent removed
         "presenting fun awards": "fun_awards",
         "present fun awards": "fun_awards",
+        "start the game": "tambola_start",
+        "next number please": "tambola_next",
+        "pause the game": "tambola_pause",
+        "resume the game": "tambola_resume",
+        "pause": None,
+        "resume": None,
         "next award": "next_award",
-        "start tombola": "tambola_start",
-        "next number": "tambola_next",
-        "we have a winner": "tambola_winner",
         "present next award": "next_award",
         "year end celebrations": "script_begin",
         "trying to say something": "script_someone",
@@ -2157,9 +1982,11 @@ def run_self_check():
         "neither have i": "script_neither",
         "first on the agenda": "script_agenda",
         "main host here": "script_main_host",
+        "restart the script": "script_restart",
         "tell me a joke": None,
         "sing a song": None,
         "make some noise": None,  # switched off
+        "restart the game": None,  # noise, no intent
         "the weather is nice": None,
         "high": None,
     }
@@ -2183,21 +2010,20 @@ def run_self_check():
         check(f"{hour:02d}:00", period_for(hour) == expected, f"-> {period_for(hour)}")
 
     print("Every intent has answers")
-    special = {"greet", "face_greet", "fun_awards", "next_award"} | SCRIPT_CUES
+    special = {"face_greet", "fun_awards", "next_award", "script_restart"} | SCRIPT_CUES
     for i in ALL_INTENTS:
         check(i, i in special or i in POOLS)
     for _, phrases in INTENTS:
         pass
     mapped = {i for i, _ in INTENTS}
-    handled = set(ALL_INTENTS) | {f"tambola_{c}" for c in TAMBOLA_CMDS}
-    for i in mapped:
-        check(f"mic intent '{i}' is handled", i in handled)
-    for key in KEYMAP.values():
-        check(f"key action '{key}' is handled", key in handled)
 
-    print("Tambola call sentences")
-    check("every number 1-90 has a phrase", all(n in TAMBOLA_LINGO for n in range(1, TAMBOLA_MAX + 1)))
-    check("call_sentence(32)", call_sentence(32) == "Number thirty two. Buckle My Shoe.", call_sentence(32))
+    def handled(i):
+        return i in ALL_INTENTS or i.startswith("tambola_")  # tambola runs via do()
+
+    for i in mapped:
+        check(f"mic intent '{i}' is handled", handled(i))
+    for key in KEYMAP.values():
+        check(f"key action '{key}' is handled", handled(key))
 
     print("No-repeat picker (40 picks per pool, never the same line twice in a row)")
     for key, options in POOLS.items():
@@ -2235,28 +2061,12 @@ def run_self_check():
     # |     check("arm path ends at raised", lerp_pose(REST_POSE, RAISED_POSE, 1.0) == RAISED_POSE)
 
     print("Greeting messages (Carpe Diem 2026 in chunks)")
-    for key, start in (
-        ("hello", None),
-        ("morning", "Good morning"),
-        ("afternoon", "Good afternoon"),
-        ("evening", "Good evening"),
-        ("night", "Good night"),
-    ):
-        pool = POOLS[key]
-        check(
-            f"{key}: {len(pool)} different lines",
-            len(pool) >= 4 and len(set(pool)) == len(pool),
-        )
-        if start:
-            check(
-                f"{key}: every line starts with '{start}'",
-                all(s.startswith(start) for s in pool),
-            )
-    all_greetings = " ".join(
-        s
-        for k in ("hello", "morning", "afternoon", "evening", "night")
-        for s in POOLS[k]
+    pool = POOLS["hello"]
+    check(
+        f"hello: {len(pool)} different lines",
+        len(pool) >= 4 and len(set(pool)) == len(pool),
     )
+    all_greetings = " ".join(pool)
     for piece in (
         "Carpe Diem 2026",
         "Ready to experiment with me",
@@ -2266,7 +2076,7 @@ def run_self_check():
     ):
         check(f"Carpe Diem piece used: {piece!r}", piece in all_greetings)
 
-    print("Wake word and sleep")
+    print("Wake word")
 
     class _QuietVoice:  # stands in for the speaker
         def __init__(self):
@@ -2277,19 +2087,50 @@ def run_self_check():
 
     qv = _QuietVoice()
     sleeper = Buddy(None, qv)
-    sleeper.do("hello")
-    sleeper.do("morning")
+    sleeper.do("introduce")
     check(
-        "asleep: hello / good morning are ignored",
+        "asleep: other intents are ignored",
         qv.said == [] and not sleeper.awake.is_set(),
     )
     check(
-        "keys: u = wake, s = sleep",
-        KEYMAP.get("u") == "wake" and KEYMAP.get("s") == "sleep",
+        "keys: u = wake",
+        KEYMAP.get("u") == "wake",
     )
     check(
-        "wake and sleep answers exist",
-        len(POOLS["wake"]) >= 2 and len(POOLS["sleep"]) >= 2 and len(POOLS["ack"]) >= 2,
+        "wake and ack answers exist",
+        len(POOLS["wake"]) >= 2 and len(POOLS["ack"]) >= 2,
+    )
+
+    print("Tambola")
+    gate = Buddy(None, qv)
+    check(
+        "pause, next, resume ignored before a game",
+        not any(
+            gate._tambola_allows(i)
+            for i in ("tambola_pause", "tambola_next", "tambola_resume")
+        ),
+    )
+    check(
+        "every number 1-90 has a name",
+        all(n in TAMBOLA_LINGO for n in range(1, TAMBOLA_MAX + 1)),
+    )
+    game = TambolaGame()
+    draws = [game.next()[0] for _ in range(TAMBOLA_MAX)]
+    check("draw uses 1-90 once each", sorted(draws) == list(range(1, TAMBOLA_MAX + 1)))
+    game = TambolaGame()
+    breaks = sum(game.next()[1] for _ in range(TAMBOLA_PAUSE_EVERY))
+    check("one break after 15 numbers", breaks == 1)
+    check(
+        "tambola keys set",
+        all(
+            v in KEYMAP.values()
+            for v in (
+                "tambola_start",
+                "tambola_next",
+                "tambola_pause",
+                "tambola_resume",
+            )
+        ),
     )
 
     print("Vosk vocabulary (are all grammar words known to the model?)")
@@ -2416,25 +2257,7 @@ def run_test(name, dry_run, backend, tts, no_arm=False):
             now.strftime("%Y-%m-%d %H:%M"),
             actual,
         )
-        for said in ("morning", "afternoon", "evening", "night"):
-            log.info(
-                "  say 'good %s' -> %s",
-                said,
-                (
-                    "OK (matches the clock)"
-                    if said == actual
-                    else f"CORRECTION, it is {actual}"
-                ),
-            )
-        buddy = Buddy(None, voice)
-        buddy.awake.set()  # a sleeping buddy would ignore everything
-        # |         buddy.do("time")
-        # |         time.sleep(1)
-        buddy.do("greet")
-        time.sleep(1)
-        wrong = "afternoon" if actual != "afternoon" else "morning"
-        log.info("Now a deliberately WRONG greeting: good %s", wrong)
-        buddy.do(wrong)
+
     elif name == "intents":
         arm = None if no_arm else make_arm(dry_run, backend)
         buddy = Buddy(arm, voice)
@@ -2498,11 +2321,6 @@ def main():
         default=CAMERA,
         help="camera for 'hi jet arm': 0 = USB webcam; ros:/topic on the JetArm (default: %(default)s)",
     )
-    ap.add_argument(
-        "--screen",
-        action="store_true",
-        help="serve the tambola big screen page on port %d" % TAMBOLA_PORT,
-    )
     args = ap.parse_args()
     load_content(args.content)
     logging.basicConfig(
@@ -2533,7 +2351,6 @@ def main():
     voice = Voice(args.tts)
     buddy = Buddy(arm, voice, camera=args.camera)
     stop = threading.Event()
-    server = start_tambola_web(buddy) if args.screen else None
     try:
         if START_AWAKE:
             buddy.awake.set()
@@ -2543,19 +2360,17 @@ def main():
         else:
             log.info("ASLEEP - say 'hey jet arm' (or press u) to wake me up")
         if KOKORO_PRECACHE:
-            voice.prewarm(fixed_phrases() + tambola_phrases())
+            voice.prewarm(fixed_phrases())
         threading.Thread(target=run_listener, args=(buddy, stop), daemon=True).start()
         key_loop(buddy, stop)
     except KeyboardInterrupt:
         pass
     finally:
         stop.set()
-        if server:
-            server.shutdown()
         if (
             buddy.awake.is_set()
         ):  # a sleeping arm is already folded down: nothing to say or move
-            power_down(arm, voice)
+            power_down(arm)
         if arm:
             arm.close()
 
