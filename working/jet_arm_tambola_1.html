@@ -1,276 +1,713 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>JET-ARM TOMBOLA - Big Screen</title>
-<style>
-  :root { --bg:#090b0e; --panel:#10141a; --line:#242d3a; --amber:#f59e0b; --cyan:#06b6d4;
-          --green:#10b981; --red:#ef4444; --txt:#e2e8f0; --dim:#64748b; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--txt); font-family: Inter, Arial, sans-serif;
-         min-height:100vh; display:flex; flex-direction:column; }
-  header { display:flex; justify-content:space-between; align-items:center; padding:12px 22px;
-           border-bottom:1px solid var(--line); background:#0d1117; }
-  header h1 { margin:0; font-size:22px; letter-spacing:3px; }
-  header h1 span { color:var(--amber); }
-  #status { font-family: monospace; font-size:15px; padding:6px 12px; border-radius:8px;
-            background:#181e27; border:1px solid var(--line); }
-  main { flex:1; display:grid; grid-template-columns: 1fr 1.25fr; gap:18px; padding:18px; }
-  .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; position:relative; }
-  .label { font-family: monospace; font-size:12px; letter-spacing:2px; color:var(--dim); margin-bottom:8px; }
-  .arm-svg { width:100%; height:auto; max-height:340px; }
-  #big { font-size:150px; font-weight:800; color:var(--amber); text-align:center; line-height:1;
-         font-family: monospace; margin-top:4px; text-shadow:0 0 30px rgba(245,158,11,.35); }
-  #phrase { text-align:center; font-size:30px; font-weight:700; min-height:44px; margin-top:6px; }
-  #counter { text-align:center; color:var(--dim); font-family:monospace; font-size:15px; }
-  #order { margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; min-height:60px; }
-  .chip { min-width:64px; height:56px; padding:0 10px; border-radius:12px; display:flex; align-items:center;
-          justify-content:center; font-family:monospace; font-weight:800; font-size:30px; background:#181e27;
-          border:2px solid var(--line); }
-  .chip.last { background:var(--amber); color:#0b0f14; }
-  #grid { display:grid; grid-template-columns: repeat(10, 1fr); gap:8px; }
-  .cell { aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; border-radius:8px;
-          font-family:monospace; font-weight:800; font-size:clamp(20px,2.8vw,34px); background:#181e27;
-          color:#475569; border:1px solid #242d3a; transition: all .25s; }
-  .cell.called { background: linear-gradient(135deg,#10b981,#06b6d4); color:#04130d; border-color:#34d399;
-                 text-decoration: line-through; text-decoration-thickness: 3px; }
-  .cell.current { background:var(--amber); color:#0b0f14; transform:scale(1.12);
-                  box-shadow:0 0 18px rgba(245,158,11,.7); text-decoration:none; }
-  #pause, #win { position:fixed; inset:0; display:none; align-items:center; justify-content:center;
-                 flex-direction:column; background:rgba(4,6,9,.86); z-index:10; text-align:center; }
-  #pause.show, #win.show { display:flex; }
-  #pause h2 { font-size:72px; margin:0; color:var(--cyan); letter-spacing:4px; }
-  #pause p { font-size:26px; color:var(--txt); }
-  #win h2 { font-size:80px; margin:0; color:var(--amber); }
-  #win p { font-size:32px; }
-  .clap { display:inline-block; animation: clap .4s infinite alternate; font-size:90px; }
-  @keyframes clap { from { transform: rotate(-12deg) scale(1);} to { transform: rotate(12deg) scale(1.15);} }
-  .arm-clap #jet-arm-svg { animation: sway .5s infinite alternate; }
-  @keyframes sway { from {transform:rotate(-2deg);} to {transform:rotate(2deg);} }
-  #claw-left, #claw-right { transition: transform .3s ease-out; }
-  #claw-left { transform-origin:215px 88px; } #claw-right { transform-origin:215px 112px; }
-  #arm-upper, #arm-forearm { transition: transform .4s; }
-  #arm-upper { transform-origin:65px 150px; } #arm-forearm { transform-origin:120px 65px; }
-  @media (max-width: 900px) { main { grid-template-columns:1fr; } #big { font-size:96px; } }
-</style>
-</head>
-<body>
-<header>
-  <h1>JET-ARM <span>TOMBOLA</span></h1>
-  <div id="status">STANDBY</div>
-  <div id="mic" style="font-family:monospace;font-size:15px;padding:6px 12px;border-radius:8px;background:#181e27;border:1px solid var(--line);">MIC ON</div>
-</header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JET-ARM TAMBOLA - Big Screen</title>
+    <style>
+      :root {
+        --bg: #090b0e;
+        --panel: #10141a;
+        --line: #242d3a;
+        --amber: #f59e0b;
+        --cyan: #06b6d4;
+        --green: #10b981;
+        --red: #ef4444;
+        --txt: #e2e8f0;
+        --dim: #64748b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--txt);
+        font-family: Inter, Arial, sans-serif;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 22px;
+        border-bottom: 1px solid var(--line);
+        background: #0d1117;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: 3px;
+      }
+      header h1 span {
+        color: var(--amber);
+      }
+      #status {
+        font-family: monospace;
+        font-size: 15px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        background: #181e27;
+        border: 1px solid var(--line);
+      }
+      main {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        padding: 14px;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        min-width: 0;
+      }
+      .label {
+        font-family: monospace;
+        font-size: 12px;
+        letter-spacing: 2px;
+        color: var(--dim);
+        margin-bottom: 8px;
+      }
+      .arm-svg {
+        width: 100%;
+        flex: 1 1 0;
+        min-height: 0;
+      }
+      #called-box {
+        flex: 0 0 auto;
+        margin-top: 8px;
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      #big {
+        font-size: clamp(64px, 16vh, 180px);
+        font-weight: 800;
+        color: var(--amber);
+        text-align: center;
+        line-height: 1;
+        font-family: monospace;
+        margin-top: 2px;
+        text-shadow: 0 0 30px rgba(245, 158, 11, 0.35);
+      }
+      #phrase {
+        text-align: center;
+        font-size: clamp(18px, 3.4vh, 34px);
+        font-weight: 700;
+        min-height: 1.4em;
+        margin-top: 4px;
+      }
+      #counter {
+        text-align: center;
+        color: var(--dim);
+        font-family: monospace;
+        font-size: 15px;
+      }
+      #order {
+        margin-top: 6px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        max-height: 18vh;
+        overflow: auto;
+      }
+      .chip {
+        min-width: 44px;
+        height: 38px;
+        padding: 0 8px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: monospace;
+        font-weight: 800;
+        font-size: 20px;
+        background: #181e27;
+        border: 2px solid var(--line);
+      }
+      .chip.last {
+        background: var(--amber);
+        color: #0b0f14;
+      }
+      #grid {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        grid-template-rows: repeat(9, 1fr);
+        gap: 6px;
+      }
+      .cell {
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        font-family: monospace;
+        font-weight: 800;
+        font-size: clamp(14px, 3.2vmin, 40px);
+        background: #181e27;
+        color: #475569;
+        border: 1px solid #242d3a;
+        transition: all 0.25s;
+      }
+      .cell.called {
+        background: linear-gradient(135deg, #10b981, #06b6d4);
+        color: #04130d;
+        border-color: #34d399;
+        text-decoration: line-through;
+        text-decoration-thickness: 3px;
+      }
+      .cell.current {
+        background: var(--amber);
+        color: #0b0f14;
+        transform: scale(1.12);
+        box-shadow: 0 0 18px rgba(245, 158, 11, 0.7);
+        text-decoration: none;
+      }
+      #pause,
+      #win {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        background: rgba(4, 6, 9, 0.86);
+        z-index: 10;
+        text-align: center;
+      }
+      #pause.show,
+      #win.show {
+        display: flex;
+      }
+      #pause h2 {
+        font-size: 72px;
+        margin: 0;
+        color: var(--cyan);
+        letter-spacing: 4px;
+      }
+      #pause p {
+        font-size: 26px;
+        color: var(--txt);
+      }
+      #win h2 {
+        font-size: 80px;
+        margin: 0;
+        color: var(--amber);
+      }
+      #win p {
+        font-size: 32px;
+      }
+      .clap {
+        display: inline-block;
+        animation: clap 0.4s infinite alternate;
+        font-size: 90px;
+      }
+      @keyframes clap {
+        from {
+          transform: rotate(-12deg) scale(1);
+        }
+        to {
+          transform: rotate(12deg) scale(1.15);
+        }
+      }
+      .arm-clap #jet-arm-svg {
+        animation: sway 0.5s infinite alternate;
+      }
+      @keyframes sway {
+        from {
+          transform: rotate(-2deg);
+        }
+        to {
+          transform: rotate(2deg);
+        }
+      }
+      #claw-left,
+      #claw-right {
+        transition: transform 0.3s ease-out;
+      }
+      #claw-ball {
+        opacity: 0;
+        transition: opacity 0.25s;
+      }
+      #claw-ball.show {
+        opacity: 1;
+      }
+      #claw-left {
+        transform-origin: 215px 88px;
+      }
+      #claw-right {
+        transform-origin: 215px 112px;
+      }
+      #arm-upper,
+      #arm-forearm {
+        transition: transform 0.4s;
+      }
+      #arm-upper {
+        transform-origin: 65px 150px;
+      }
+      #arm-forearm {
+        transform-origin: 120px 65px;
+      }
+      @media (max-width: 900px) {
+        body {
+          height: auto;
+          min-height: 100vh;
+          overflow: auto;
+        }
+        main {
+          grid-template-columns: 1fr;
+        }
+        .arm-svg {
+          flex: none;
+          height: auto;
+        }
+        #grid {
+          min-height: 60vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>JET-ARM <span>TAMBOLA</span></h1>
+      <div id="status">STANDBY</div>
+      <div
+        id="mic"
+        style="
+          font-family: monospace;
+          font-size: 15px;
+          padding: 6px 12px;
+          border-radius: 8px;
+          background: #181e27;
+          border: 1px solid var(--line);
+        "
+      >
+        MIC ON
+      </div>
+    </header>
 
-<main>
-  <!-- LEFT: robotic arm (animates for every number) -->
-  <section class="panel">
-    <div class="label">JET ARM PICKER</div>
-    <svg id="jet-arm-svg" viewBox="0 0 320 185" class="arm-svg">
-              <defs>
-                <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#475569" />
-                  <stop offset="50%" stop-color="#1e293b" />
-                  <stop offset="100%" stop-color="#0f172a" />
-                </linearGradient>
-                <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#f59e0b" />
-                  <stop offset="100%" stop-color="#ea580c" />
-                </linearGradient>
-                <radialGradient id="ballGlow" cx="35%" cy="35%" r="65%">
-                  <stop offset="0%" stop-color="#fef08a" />
-                  <stop offset="45%" stop-color="#f59e0b" />
-                  <stop offset="100%" stop-color="#b45309" />
-                </radialGradient>
-                <radialGradient id="chamberGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="rgba(6, 182, 212, 0.25)" />
-                  <stop offset="100%" stop-color="rgba(6, 182, 212, 0)" />
-                </radialGradient>
-              </defs>
+    <main>
+      <!-- LEFT: robotic arm (animates for every number) -->
+      <section class="panel">
+        <div class="label">JET ARM PICKER</div>
+        <svg id="jet-arm-svg" viewBox="0 0 320 185" class="arm-svg">
+          <defs>
+            <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#475569" />
+              <stop offset="50%" stop-color="#1e293b" />
+              <stop offset="100%" stop-color="#0f172a" />
+            </linearGradient>
+            <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#ea580c" />
+            </linearGradient>
+            <radialGradient id="ballGlow" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="45%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#b45309" />
+            </radialGradient>
+            <radialGradient id="chamberGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(6, 182, 212, 0.25)" />
+              <stop offset="100%" stop-color="rgba(6, 182, 212, 0)" />
+            </radialGradient>
+          </defs>
 
-              <!-- Mixing Hopper / Ball Chamber on Right -->
-              <circle cx="255" cy="115" r="52" fill="url(#chamberGlow)" />
-              <circle cx="255" cy="115" r="44" fill="#0b0f17" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 4" />
-              <!-- Decorative Ambient Balls inside Hopper -->
-              <circle cx="242" cy="134" r="9" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-              <circle cx="268" cy="136" r="10" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-              <circle cx="256" cy="122" r="9" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-              <circle cx="274" cy="114" r="8" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-              <text x="255" y="172" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono" font-size="9" font-weight="bold">MIXING CHAMBER</text>
+          <!-- Mixing Hopper / Ball Chamber on Right -->
+          <circle cx="255" cy="115" r="52" fill="url(#chamberGlow)" />
+          <circle
+            cx="255"
+            cy="115"
+            r="44"
+            fill="#0b0f17"
+            stroke="#334155"
+            stroke-width="2.5"
+            stroke-dasharray="6 4"
+          />
+          <!-- Decorative Ambient Balls inside Hopper -->
+          <circle
+            cx="242"
+            cy="134"
+            r="9"
+            fill="#1e293b"
+            stroke="#475569"
+            stroke-width="1.5"
+          />
+          <circle
+            cx="268"
+            cy="136"
+            r="10"
+            fill="#1e293b"
+            stroke="#475569"
+            stroke-width="1.5"
+          />
+          <circle
+            cx="256"
+            cy="122"
+            r="9"
+            fill="#1e293b"
+            stroke="#475569"
+            stroke-width="1.5"
+          />
+          <circle
+            cx="274"
+            cy="114"
+            r="8"
+            fill="#1e293b"
+            stroke="#475569"
+            stroke-width="1.5"
+          />
+          <text
+            x="255"
+            y="172"
+            text-anchor="middle"
+            fill="#64748b"
+            font-family="JetBrains Mono"
+            font-size="9"
+            font-weight="bold"
+          >
+            MIXING CHAMBER
+          </text>
 
-              <!-- Heavy Base Pedestal -->
-              <path d="M 25 172 L 105 172 L 95 148 L 35 148 Z" fill="url(#metalGrad)" stroke="#64748b" stroke-width="1.5" />
-              <rect x="20" y="172" width="90" height="7" rx="3" fill="#f59e0b" />
+          <!-- Heavy Base Pedestal -->
+          <path
+            d="M 25 172 L 105 172 L 95 148 L 35 148 Z"
+            fill="url(#metalGrad)"
+            stroke="#64748b"
+            stroke-width="1.5"
+          />
+          <rect x="20" y="172" width="90" height="7" rx="3" fill="#f59e0b" />
 
-              <!-- UPPER ARM ASSEMBLY (Rotates around 65, 150) -->
-              <g id="arm-upper">
-                <!-- Hydraulic Piston Strut -->
-                <line x1="48" y1="145" x2="95" y2="75" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
-                <!-- Main Boom -->
-                <path d="M 56 150 L 112 60 L 128 70 L 74 154 Z" fill="url(#metalGrad)" stroke="#94a3b8" stroke-width="1.5" />
-                <!-- Jet Thruster Nozzle on Elbow -->
-                <polygon points="106,55 86,42 92,33 114,47" fill="#334155" stroke="#f59e0b" stroke-width="1.2" />
-                <!-- Jet Flame (Hidden unless active) -->
-                <polygon id="jet-flame" points="88,39 54,22 76,44 62,48 86,42" fill="#38bdf8" class="hidden" />
+          <!-- UPPER ARM ASSEMBLY (Rotates around 65, 150) -->
+          <g id="arm-upper">
+            <!-- Hydraulic Piston Strut -->
+            <line
+              x1="48"
+              y1="145"
+              x2="95"
+              y2="75"
+              stroke="#94a3b8"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <!-- Main Boom -->
+            <path
+              d="M 56 150 L 112 60 L 128 70 L 74 154 Z"
+              fill="url(#metalGrad)"
+              stroke="#94a3b8"
+              stroke-width="1.5"
+            />
+            <!-- Jet Thruster Nozzle on Elbow -->
+            <polygon
+              points="106,55 86,42 92,33 114,47"
+              fill="#334155"
+              stroke="#f59e0b"
+              stroke-width="1.2"
+            />
+            <!-- Jet Flame (Hidden unless active) -->
+            <polygon
+              id="jet-flame"
+              points="88,39 54,22 76,44 62,48 86,42"
+              fill="#38bdf8"
+              class="hidden"
+            />
 
-                <!-- FOREARM ASSEMBLY (Rotates around 120, 65) -->
-                <g id="arm-forearm">
-                  <!-- Forearm Boom -->
-                  <rect x="120" y="57" width="95" height="16" rx="6" transform="rotate(20 120 65)" fill="url(#amberGrad)" stroke="#fde68a" stroke-width="1.2" />
-                  <!-- Wrist Servo -->
-                  <circle cx="212" cy="98" r="11" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+            <!-- FOREARM ASSEMBLY (Rotates around 120, 65) -->
+            <g id="arm-forearm">
+              <!-- Forearm Boom -->
+              <rect
+                x="120"
+                y="57"
+                width="95"
+                height="16"
+                rx="6"
+                transform="rotate(20 120 65)"
+                fill="url(#amberGrad)"
+                stroke="#fde68a"
+                stroke-width="1.2"
+              />
+              <!-- Wrist Servo -->
+              <circle
+                cx="212"
+                cy="98"
+                r="11"
+                fill="#1e293b"
+                stroke="#f59e0b"
+                stroke-width="2"
+              />
 
-                  <!-- Articulated Claw Jaws -->
-                  <path id="claw-left" d="M 215 88 Q 238 76 250 92" fill="none" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" />
-                  <path id="claw-right" d="M 215 108 Q 238 120 250 104" fill="none" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" />
+              <!-- Articulated Claw Jaws -->
+              <path
+                id="claw-left"
+                d="M 215 88 Q 238 76 250 92"
+                fill="none"
+                stroke="#e2e8f0"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <path
+                id="claw-right"
+                d="M 215 108 Q 238 120 250 104"
+                fill="none"
+                stroke="#e2e8f0"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
 
-                  <!-- Grabbed Ball Inside Claw -->
-                  <g id="claw-ball" class="opacity-0 transition-opacity duration-200">
-                    <circle cx="242" cy="98" r="14" fill="url(#ballGlow)" stroke="#fef3c7" stroke-width="1.5" />
-                    <text id="claw-ball-text" x="242" y="103" text-anchor="middle" fill="#090b0e" font-family="JetBrains Mono" font-size="12" font-weight="800">--</text>
-                  </g>
-                </g>
-
-                <!-- Elbow Joint Cap -->
-                <circle cx="120" cy="65" r="11" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5" />
-                <circle cx="120" cy="65" r="4" fill="#f59e0b" />
+              <!-- Grabbed Ball Inside Claw -->
+              <g id="claw-ball">
+                <circle
+                  cx="242"
+                  cy="98"
+                  r="14"
+                  fill="url(#ballGlow)"
+                  stroke="#fef3c7"
+                  stroke-width="1.5"
+                />
+                <text
+                  id="claw-ball-text"
+                  x="242"
+                  y="103"
+                  text-anchor="middle"
+                  fill="#090b0e"
+                  font-family="monospace"
+                  font-size="14"
+                  font-weight="800"
+                >
+                  --
+                </text>
               </g>
+            </g>
 
-              <!-- Base Shoulder Joint Cap -->
-              <circle cx="65" cy="150" r="13" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5" />
-              <circle cx="65" cy="150" r="5" fill="#f59e0b" />
-            </svg>
-    <div id="telemetry" style="font-family:monospace;font-size:13px;color:var(--dim);margin-top:6px">ROBOT: WAITING</div>
-  </section>
+            <!-- Elbow Joint Cap -->
+            <circle
+              cx="120"
+              cy="65"
+              r="11"
+              fill="#0f172a"
+              stroke="#f59e0b"
+              stroke-width="2.5"
+            />
+            <circle cx="120" cy="65" r="4" fill="#f59e0b" />
+          </g>
 
-  <!-- RIGHT: big number + board, side by side with the arm -->
-  <section class="panel">
-    <div class="label">CALLED NUMBER</div>
-    <div id="big">--</div>
-    <div id="phrase">Say “welcome” to begin</div>
-    <div id="counter">CALLED 0 / 90</div>
-    <div class="label" style="margin-top:14px">CALLED IN ORDER</div>
-    <div id="order"></div>
-    <div class="label" style="margin-top:14px">BOARD 1 – 90 (struck = called)</div>
-    <div id="grid"></div>
-  </section>
-</main>
+          <!-- Base Shoulder Joint Cap -->
+          <circle
+            cx="65"
+            cy="150"
+            r="13"
+            fill="#0f172a"
+            stroke="#94a3b8"
+            stroke-width="2.5"
+          />
+          <circle cx="65" cy="150" r="5" fill="#f59e0b" />
+        </svg>
+        <div
+          id="telemetry"
+          style="
+            font-family: monospace;
+            font-size: 13px;
+            color: var(--dim);
+            margin-top: 6px;
+          "
+        >
+          ROBOT: WAITING
+        </div>
 
-<div id="pause"><h2>PAUSED</h2><p id="pause-text">Event time – please enjoy the event</p></div>
-<div id="win"><span class="clap">👏</span><h2>WINNER!</h2><p id="win-text">Congratulations!</p></div>
+        <div id="called-box">
+          <div class="label">CALLED NUMBER</div>
+          <div id="big">--</div>
+          <div id="phrase">Say �welcome� to begin</div>
+          <div id="counter">CALLED 0 / 90</div>
+          <div class="label" style="margin-top: 8px">CALLED IN ORDER</div>
+          <div id="order"></div>
+        </div>
+      </section>
 
-<script>
-  // Build the 1-90 board
-  const grid = document.getElementById('grid');
-  for (let n = 1; n <= 90; n++) {
-    const d = document.createElement('div');
-    d.className = 'cell'; d.id = 'c' + n; d.textContent = n;
-    grid.appendChild(d);
-  }
+      <!-- RIGHT: board -->
+      <section class="panel">
+        <div class="label">BOARD 1 � 90 (struck = called)</div>
+        <div id="grid"></div>
+      </section>
+    </main>
 
-  let shownCount = 0;      // how many called numbers are on screen
-  let busy = false;
+    <div id="pause">
+      <h2>PAUSED</h2>
+      <p id="pause-text">Event time – please enjoy the event</p>
+    </div>
+    <div id="win">
+      <span class="clap">👏</span>
+      <h2>WINNER!</h2>
+      <p id="win-text">Congratulations!</p>
+    </div>
 
-  function setArm(open) {
-    document.getElementById('claw-left').style.transform  = open ? 'rotate(-18deg)' : 'rotate(2deg)';
-    document.getElementById('claw-right').style.transform = open ? 'rotate(18deg)' : 'rotate(-2deg)';
-  }
+    <script>
+      // Build the 1-90 board
+      const grid = document.getElementById("grid");
+      for (let n = 1; n <= 90; n++) {
+        const d = document.createElement("div");
+        d.className = "cell";
+        d.id = "c" + n;
+        d.textContent = n;
+        grid.appendChild(d);
+      }
 
-  // Animate the arm reaching, closing on the ball, and lifting it
-  function animateArm(n, phrase) {
-    busy = true;
-    document.getElementById('telemetry').textContent = 'ROBOT: PICKING NUMBER ' + n;
-    document.getElementById('arm-upper').style.transform   = 'rotate(16deg)';
-    document.getElementById('arm-forearm').style.transform = 'rotate(12deg)';
-    setArm(true);
-    setTimeout(() => setArm(false), 400);
-    setTimeout(() => {
-      document.getElementById('arm-upper').style.transform   = 'rotate(-8deg)';
-      document.getElementById('arm-forearm').style.transform = 'rotate(-14deg)';
-      document.getElementById('telemetry').textContent = 'ROBOT: CALLED ' + n;
-      busy = false;
-    }, 800);
-  }
+      let shownCount = 0; // how many called numbers are on screen
+      let busy = false;
+      let pickingNow = null; // number the robot is picking right now
 
-  function showNumber(n, phrase, count, order) {
-    const big = document.getElementById('big');
-    big.textContent = n;
-    document.getElementById('phrase').textContent = phrase;
-    document.getElementById('counter').textContent = 'CALLED ' + count + ' / 90';
-    document.querySelectorAll('.cell.current').forEach(c => c.classList.remove('current'));
-    const cell = document.getElementById('c' + n);
-    if (cell) { cell.classList.add('called', 'current'); }
-    const chips = document.getElementById('order');
-    chips.innerHTML = '';
-    order.forEach((x, i) => {
-      const c = document.createElement('div');
-      c.className = 'chip' + (i === order.length - 1 ? ' last' : '');
-      c.textContent = x; chips.appendChild(c);
-    });
-  }
+      function setArm(open) {
+        document.getElementById("claw-left").style.transform = open
+          ? "rotate(-18deg)"
+          : "rotate(2deg)";
+        document.getElementById("claw-right").style.transform = open
+          ? "rotate(18deg)"
+          : "rotate(-2deg)";
+      }
 
-  function clearBoard() {
-    document.querySelectorAll('.cell').forEach(c => c.className = 'cell');
-    document.getElementById('big').textContent = '--';
-    document.getElementById('phrase').textContent = 'Say “welcome” to begin';
-    document.getElementById('order').innerHTML = '';
-    document.getElementById('counter').textContent = 'CALLED 0 / 90';
-    shownCount = 0;
-  }
+      // The robot is reaching for a ball: claw open, no number shown yet
+      function startPick() {
+        busy = true;
+        document.getElementById("claw-ball").classList.remove("show");
+        document.getElementById("telemetry").textContent =
+          "ROBOT: PICKING A BALL...";
+        document.getElementById("arm-upper").style.transform = "rotate(16deg)";
+        document.getElementById("arm-forearm").style.transform =
+          "rotate(12deg)";
+        setArm(true);
+      }
 
-  function apply(s) {
-    // status light
-    let st = 'STANDBY';
-    if (s.completed) st = 'GAME COMPLETED';
-    else if (s.winner) st = 'WINNER';
-    else if (s.paused) st = 'PAUSED – EVENT';
-    else if (s.active) st = 'TOMBOLA RUNNING';
-    document.getElementById('status').textContent = st;
-    const mic = document.getElementById('mic');
-    mic.textContent = s.mic_muted ? 'MIC MUTED (i = on)' : 'MIC ON (m = mute)';
-    mic.style.color = s.mic_muted ? '#ef4444' : '#10b981';
-
-    document.getElementById('pause').classList.toggle('show', !!s.paused && !s.winner && !s.completed);
-    const win = document.getElementById('win');
-    win.classList.toggle('show', !!(s.winner || s.completed));
-    document.getElementById('win-text').textContent =
-      s.winner ? 'Congratulations to the winner!' : 'All 90 numbers called – game completed!';
-
-    const called = s.called || [];
-    if (called.length < shownCount) clearBoard();          // robot was reset
-    // Show any numbers we have not shown yet (one at a time)
-    if (called.length > shownCount) {
-      const fresh = called.slice(shownCount);
-      shownCount = called.length;
-      let delay = 0;
-      const start = called.length - fresh.length;
-      fresh.forEach((n, i) => {
-        const idx = start + i;
+      // The pick is done: claw closes on the ball, its number shows, the arm lifts it
+      function liftBall(n) {
+        busy = true;
+        setArm(false);
+        document.getElementById("claw-ball-text").textContent = n;
+        document.getElementById("claw-ball").classList.add("show");
+        document.getElementById("telemetry").textContent = "ROBOT: PICKED " + n;
         setTimeout(() => {
-          animateArm(n, '');
-          showNumber(n, LINGO[n] || '', idx + 1, called.slice(0, idx + 1));
-        }, delay);
-        delay += 1100;
-      });
-    }
-    if (called.length === 0 && !busy) {
-      document.getElementById('telemetry').textContent = 'ROBOT: WAITING';
-    }
-  }
+          document.getElementById("arm-upper").style.transform =
+            "rotate(-8deg)";
+          document.getElementById("arm-forearm").style.transform =
+            "rotate(-14deg)";
+          busy = false;
+        }, 400);
+      }
 
-  // Short phrases, same as the robot speaks (sent by the server on each state update)
-  let LINGO = {};
+      function showNumber(n, phrase, count, order) {
+        const big = document.getElementById("big");
+        big.textContent = n;
+        document.getElementById("phrase").textContent = phrase;
+        document.getElementById("counter").textContent =
+          "CALLED " + count + " / 90";
+        document
+          .querySelectorAll(".cell.current")
+          .forEach((c) => c.classList.remove("current"));
+        const cell = document.getElementById("c" + n);
+        if (cell) {
+          cell.classList.add("called", "current");
+        }
+        const chips = document.getElementById("order");
+        chips.innerHTML = "";
+        order.forEach((x, i) => {
+          const c = document.createElement("div");
+          c.className = "chip" + (i === order.length - 1 ? " last" : "");
+          c.textContent = x;
+          chips.appendChild(c);
+        });
+      }
 
-  function poll() {
-    fetch('/state').then(r => r.json()).then(s => {
-      if (s.lingo && !Object.keys(LINGO).length) LINGO = s.lingo;
-      apply(s);
-    }).catch(() => {
-      document.getElementById('status').textContent = 'ROBOT OFFLINE';
-    });
-  }
-  setInterval(poll, 300);
-  poll();
-</script>
-</body>
+      function clearBoard() {
+        document
+          .querySelectorAll(".cell")
+          .forEach((c) => (c.className = "cell"));
+        document.getElementById("big").textContent = "--";
+        document.getElementById("phrase").textContent =
+          "Say “welcome” to begin";
+        document.getElementById("order").innerHTML = "";
+        document.getElementById("counter").textContent = "CALLED 0 / 90";
+        document.getElementById("claw-ball").classList.remove("show");
+        shownCount = 0;
+      }
+
+      function apply(s) {
+        // status light
+        let st = "STANDBY";
+        if (s.completed) st = "GAME COMPLETED";
+        else if (s.winner) st = "WINNER";
+        else if (s.paused) st = "PAUSED – EVENT";
+        else if (s.active) st = "TAMBOLA RUNNING";
+        document.getElementById("status").textContent = st;
+        const mic = document.getElementById("mic");
+        mic.textContent = s.mic_muted
+          ? "MIC MUTED (x = on)"
+          : "MIC ON (x = mute)";
+        mic.style.color = s.mic_muted ? "#ef4444" : "#10b981";
+
+        document
+          .getElementById("pause")
+          .classList.toggle("show", !!s.paused && !s.winner && !s.completed);
+        const win = document.getElementById("win");
+        win.classList.toggle("show", !!(s.winner || s.completed));
+        document.getElementById("win-text").textContent = s.winner
+          ? "Congratulations to the winner!"
+          : "All 90 numbers called – game completed!";
+
+        const called = s.called || [];
+        if (called.length < shownCount) clearBoard(); // robot was reset
+        // The robot is picking: reach for the ball, the number is not shown yet
+        if (s.picking && s.picking !== pickingNow) startPick();
+        pickingNow = s.picking || null;
+        // Show any numbers we have not shown yet (one at a time)
+        if (called.length > shownCount) {
+          const fresh = called.slice(shownCount);
+          shownCount = called.length;
+          let delay = 0;
+          const start = called.length - fresh.length;
+          fresh.forEach((n, i) => {
+            const idx = start + i;
+            setTimeout(() => {
+              liftBall(n);
+              showNumber(n, LINGO[n] || "", idx + 1, called.slice(0, idx + 1));
+            }, delay);
+            delay += 1100;
+          });
+        }
+        if (called.length === 0 && !busy) {
+          document.getElementById("telemetry").textContent = "ROBOT: WAITING";
+        }
+      }
+
+      // Short phrases, same as the robot speaks (sent by the server on each state update)
+      let LINGO = {};
+
+      function poll() {
+        fetch("/state")
+          .then((r) => r.json())
+          .then((s) => {
+            if (s.lingo && !Object.keys(LINGO).length) LINGO = s.lingo;
+            apply(s);
+          })
+          .catch(() => {
+            document.getElementById("status").textContent = "ROBOT OFFLINE";
+          });
+      }
+      setInterval(poll, 300);
+      poll();
+    </script>
+  </body>
 </html>
